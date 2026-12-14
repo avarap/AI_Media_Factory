@@ -1,0 +1,8 @@
+[Unit]
+Description=Check AI Media Factory reviewed main hourly
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=amf-update.service
+[Install]
+WantedBy=timers.target

@@ -12,3 +12,10 @@ Lee AGENTS.md y BACKLOG.md primero. Carga únicamente las skills relevantes para
 | audience-analytics | Experimentos y decisiones según resultados |
 
 Estas skills son instrucciones versionadas para agentes que tengan acceso al repo; no se instalan automáticamente en ChatGPT, Claude o Hermes. No requieren credenciales. Mantenerlas cortas, actualizar únicamente cuando exista un fallo o mejora demostrable.
+
+## Integración y despliegue
+
+- `n8n-orchestration`: workflows internos.
+- `database-management`: esquema exclusivo y cola.
+- `production-monitoring`: trabajos, errores y artefactos.
+- `deployment`: Docker, actualizaciones y rollback.

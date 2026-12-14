@@ -1,0 +1,42 @@
+import hashlib
+import logging
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from factory import db
+logging.basicConfig(level=logging.INFO)
+ROOT=Path(os.environ.get('AMF_OUTPUT_DIR','/app/out')).resolve()
+RENDER=Path(__file__).resolve().parents[1]/'render.py'
+
+def execute(job):
+    if job['kind']!='render_curl_demo': raise ValueError('unsupported job kind')
+    path=ROOT/str(job['id'])/str(job['lease_token'])/'curl-demo.mp4'
+    path.parent.mkdir(parents=True,exist_ok=False)
+    subprocess.run([sys.executable,str(RENDER),'--output',str(path)],check=True,timeout=180,
+                   stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(path),'-f','null','-'],
+                   check=True,timeout=60,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    with path.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+    return {'path':str(path.relative_to(ROOT)),'sha256':digest,'bytes':path.stat().st_size,
+            'editorial_state':'DRAFT','publishable':False}
+
+def run():
+    while True:
+        try:
+            job=db.claim()
+            if not job:
+                time.sleep(3)
+                continue
+            try:
+                result=execute(job)
+            except Exception as exc:
+                accepted=db.finish(job['id'],job['lease_token'],error=type(exc).__name__)
+            else:
+                accepted=db.finish(job['id'],job['lease_token'],result=result)
+            if not accepted: logging.warning('Stale lease; output not accepted: %s',job['id'])
+        except Exception as exc:
+            logging.warning('Worker error: %s',type(exc).__name__)
+            time.sleep(10)
+if __name__=='__main__': run()

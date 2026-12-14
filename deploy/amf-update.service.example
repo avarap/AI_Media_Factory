@@ -1,0 +1,8 @@
+[Unit]
+Description=Update AI Media Factory from reviewed main
+[Service]
+Type=oneshot
+User=REPLACE_OPERATOR
+WorkingDirectory=/srv/ai-media-factory
+Environment=AMF_ENV_FILE=/srv/data/ai-media-factory/runtime.env
+ExecStart=/bin/bash /srv/ai-media-factory/scripts/update-main.sh

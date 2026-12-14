@@ -80,3 +80,7 @@ No comprar hardware. Costes iniciales 0 adicionales hasta detectar bloqueo; Suno
 
 Por video y edad: impresiones, CTR, duración media, retención, vistas, suscriptores; horas y vistas cualificadas desde pestaña Ingresos. Separar formatos, evitar causalidad con poca muestra. Medir publicaciones aprobadas, tiempo por render y por pieza, fallos y coste. Si una pieza supera resultados del canal con evidencia suficiente, probar otra pieza original del mismo tema; si retención baja, revisar gancho/claridad; si CTR bajo con suficientes impresiones, probar miniatura/título. Sin datos no inventar.
 Cada semana revisar cumplimiento de calendario, calidad, horas, subs y coste. Si no se alcanza YPP antes de febrero, reajustar a 8.000 h y continuar validando negocio; no abandonar empleo por una meta de elegibilidad sin ingresos sostenidos.
+
+## Decisión actualizada de infraestructura
+
+Se utiliza la base PostgreSQL existente `proyectos` y el esquema dedicado `ai_media_factory`, no otra base de producción. Las guías vigentes son `docs/DEPLOY_FACTORY.md`, `docs/ORCHESTRATION_STATUS.md` y `docs/AGENT_ASSIGNMENTS.md`. La infraestructura se desarrolla en paralelo con contenido y renderer; no bloquea la prueba inicial CPU.
