@@ -21,7 +21,7 @@ Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicional
 - [x] Probar API, cola y render CPU con amf_runtime en amf_test temporal.
 - [x] Preparar cronómetro de siete días en channels/MuscleInFrames/routines/.
 - [ ] P0 Revisión profesional de ejercicios y transiciones de ambos pilotos de 15 minutos.
-- [ ] P0 Instalar servicios en GEEKOM con autorización y ejecutar smoke test desde n8n y web.
+- [ ] P0 Validar integración de n8n en una fase posterior.
 - [ ] P1 Activar actualizaciones de main revisado tras prueba de rollback (Komodo o systemd, no ambos).
 - [ ] P0 Ampliar timeline, QA y licencias antes de marcar READY.
 - [x] Comparar curl 3D V1/V2 en Atlantis con detalle de agarre y resaltado ilustrativo del bíceps.
@@ -43,4 +43,7 @@ Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicional
 ## Montaje Linux en Atlantis
 - [x] Consolidar Hombros y Full Body en dos recetas y un generador común de 15 minutos.
 - [x] Preparar biblioteca con huellas SHA-256 y probar voz, montaje y mezcla en Linux sin GPU ni red.
-- [ ] Preparar la integración con la cola y la validación en GEEKOM en una fase posterior. La API actual solo acepta render_curl_demo.
+- [ ] Revisar el despliegue antes de habilitar automatizaciones de n8n.
+
+- [x] Integrar la cola de rutinas y desplegar API privada y worker en GEEKOM.
+- [x] Comparar ambos hosts con un montaje completo de Full Body en CPU.

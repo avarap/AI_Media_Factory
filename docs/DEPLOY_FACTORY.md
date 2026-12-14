@@ -1,3 +1,31 @@
+# GEEKOM · Operación de los entrenamientos
+
+Versión inicial 70bcdb0a1c18 del servicio sobre amf-longform:v1 (96a7cb5). El directorio de producción está fuera de Git. La separación permite reinstalar el código sin sobrescribir los episodios, la biblioteca ni la configuración privada.
+
+En el servidor, comprobar la versión antes de operar. No imprimir los archivos de entorno ni la configuración interpolada de Compose.
+
+    cd /srv/projects/ai-media-factory
+    export AMF_ROOT="$PWD"
+    export AMF_RELEASE="$(cat manifests/active-release)"
+    docker compose -f "code/$AMF_RELEASE/infra/docker/compose.workouts.yml" ps
+    curl -fsS http://127.0.0.1:8091/ready
+
+Desde Atlantis, usar un túnel SSH local y abrir http://127.0.0.1:8091 en el navegador mientras esté activo.
+
+    ssh -N -L 127.0.0.1:8091:127.0.0.1:8091 geekom
+
+El operador autorizado obtiene el token en el servidor desde api.env por un canal privado. No incluirlo en enlaces, tickets ni capturas. db.env está reservado a la conexión de los servicios. Ambos archivos tienen modo 600. amf_service hereda los permisos del grupo amf_runtime sin LOGIN. El rol de servicio carece de permisos de aprobación sobre episodios.
+
+La interfaz permite crear un borrador de curl, Full Body u Hombros. La API ofrece POST /v1/jobs/workout/fullbody y POST /v1/jobs/workout/hombros con idempotency_key. Usar una clave nueva por producción y repetirla solo para reintentos del mismo trabajo. GET /v1/jobs/{id}/preview sirve el MP4 del intento aceptado. La salida queda en production/exports por UUID y por intento. La biblioteca se monta en modo lectura desde library/releases/v3-7ede7e48. Solo hay un worker. Las rutinas largas usan un plazo de 20 minutos con proceso de hasta 17 min 30 s.
+
+Para reconstruir en un nuevo host, validar la biblioteca y construir primero la imagen de [montaje](LONGFORM.md) etiquetada amf-longform:v1. Compilar Dockerfile.workouts con contexto raíz y etiqueta amf-workouts correspondiente al commit. La migración 002_workouts.sql requiere transacción, revisión del esquema y copia previa. Ya está aplicada en GEEKOM. No repetirla. Las instalaciones nuevas deben pasar también por 001_core.sql y el aprovisionamiento de roles y secretos antes del arranque.
+
+Para actualizar, conservar el árbol anterior, esperar a que finalicen los trabajos activos y usar compose.workouts.yml con AMF_ROOT y la versión nueva en AMF_RELEASE. Validar con config --quiet, up -d --wait y /ready antes de registrar la versión. En caso de fallo volver a la última imagen saludable compatible. En el primer despliegue, detener únicamente el proyecto ai-media-factory si no hay versión anterior saludable. No eliminar datos ni revertir la restricción de tipos si ya hay trabajos largos.
+
+## Referencia histórica de la demo de curl
+
+El procedimiento siguiente corresponde al Compose de demostración. No usar deploy.sh ni update-main.sh para sustituir el despliegue de entrenamientos.
+
 # GEEKOM: deploy AI Media Factory
 
 ## Shared PostgreSQL

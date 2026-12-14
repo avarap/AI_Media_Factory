@@ -124,3 +124,24 @@ Ejecución con Docker Desktop Linux, imagen local amf-longform:v1, entorno descr
 Biblioteca 7ede7e483f8ef17a37f0c437e342bdcc9ef42c6dfaf2fea4ab8b57149231ffcc. Resultados locales en out/longform/runs/{hombros,fullbody}-v1/. Ambas sesiones tienen 900 segundos y 21 600 fotogramas H.264, 720p24, AAC estéreo. Decodificación completa y hash de vídeo idéntico al maestro de cada ejecución. Comparación de SRT normalizando saltos de línea frente a Windows, 112 de 112 entradas iguales incluyendo tiempos. Inspección de ocho fotogramas de cada vídeo y medición ebur128. No se verificó la locución completa de oído. Siguen en DRAFT.
 
 Pruebas locales con unittest de longform (4), Blender V3 (3), Node del cronograma semanal y Ruff. Ocho pruebas de servicio y render en Compose temporal de Atlantis, incluida la integración con PostgreSQL 16. Se retiraron los contenedores de prueba.
+
+## 2026-12-14 · Fases 6 y 7 en GEEKOM
+
+Servicio 70bcdb0a1c18 sobre el generador 96a7cb5. La primera imagen no podía leer el código extraído con umask 077. Se corregió el propietario en Dockerfile.workouts. La imagen corregida arrancó con UID 1000. Se comprobó /ready, el HTTP 401 de la cola sin token y la presencia de ambos botones. La prueba de extremo a extremo usó la API, sin automatizar la interacción del navegador.
+
+En Atlantis pasaron 10 pruebas con el Compose de pruebas y PostgreSQL 16 temporal. Se comprobó la copia privada del esquema en GEEKOM antes de la migración. El límite de tipos en projects admite los tres trabajos previstos. Se verificó el grupo sin login, la membresía única del usuario de servicio, la ausencia de permisos administrativos y el arranque en el puerto local 8091. No hubo cambios en n8n ni publicación.
+
+### Comparación aislada
+
+Una ejecución por equipo con las mismas nueve capas amd64, biblioteca, receta Full Body, 6 CPU, 4 GiB y sin GPU ni red. Se usó el comando de LONGFORM.md con un envoltorio de shell para leer cpu.stat al inicio y al final y memory.peak al final en /sys/fs/cgroup. El tiempo es el del manifiesto, con verificación y sin instalación o transferencia. CPU es la diferencia de usage_usec y el pico de memoria incluye caché del contenedor. No se midió consumo eléctrico.
+
+| Equipo | Tiempo s | CPU s | Pico bytes | SHA-256 del MP4 |
+|---|---:|---:|---:|---|
+| Atlantis | 102,61 | 307,947 | 1075433472 | 55fcddf17008a76f3ba7d6b3d3ea40204fc9ba2791736fc5c00def0956a5ec7b |
+| GEEKOM | 93,19 | 360,296 | 1115189248 | 4edb45f0bfeac2c25de94154016d342290915f80303280d3674ef4f4252612a8 |
+
+Ambos pasaron decodificación completa y validación de 900 s, H.264 720p24 y AAC estéreo. FFmpeg ssim sobre los 21 600 fotogramas dio media 0,999965 y mínimo 0,998673. Coinciden los 62 subtítulos por hash. EBU R128 midió -20,9 LUFS en ambos, pico real -2,5 dBTP en Atlantis y -2,4 dBTP en GEEKOM. Las formas de onda y los archivos no son idénticos. Inspección de seis muestras visuales de GEEKOM. Sin revisión integral de oído ni aprobación de publicación.
+
+### Producción a través de la cola
+
+Dos POST de la misma clave devolvieron el mismo trabajo dface1f6-2b80-4dc5-8f71-8b592dc6239d. Un intento, 1,354 s hasta la recogida, montaje 93,04 s, tiempo total 94,98 s. Estado succeeded, DRAFT. GET de preview devolvió HTTP 200 video/mp4, 46 439 689 bytes, misma huella que la prueba aislada de GEEKOM. La copia de Atlantis en out/longform/geekom-96a7cb5/workout.mp4 coincide con esa huella.

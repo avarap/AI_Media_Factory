@@ -31,7 +31,7 @@ Consultar BACKLOG.md y AGENTS.md antes de ampliar.
 
 ## Orquestación y web local
 
-Base PostgreSQL existente: `projects`, esquema `ai_media_factory`. Ver [guía de despliegue](docs/DEPLOY_FACTORY.md), [asignaciones](docs/AGENT_ASSIGNMENTS.md) y [estado](docs/ORCHESTRATION_STATUS.md). Los servicios no se han desplegado todavía.
+Base PostgreSQL existente: `projects`, esquema `ai_media_factory`. Ver [guía de despliegue](docs/DEPLOY_FACTORY.md), [asignaciones](docs/AGENT_ASSIGNMENTS.md) y [estado](docs/ORCHESTRATION_STATUS.md). La API y el worker de entrenamientos están desplegados en GEEKOM.
 
 ## Producción local de fitness
 La referencia actual es [V3 por capas](channels/MuscleInFrames/blender/V3.md). Los prototipos 2D y las comparativas
@@ -40,7 +40,7 @@ la aprobación editorial y técnica.
 
 ## Vídeos largos en Docker Linux
 
-El [generador de Hombros y Full Body](docs/LONGFORM.md) usa las placas V3 ya renderizadas y genera voz española, SRT, reloj, maestro, mezcla y manifiesto. Se ejecuta por separado del worker de demostración.
+El [generador de Hombros y Full Body](docs/LONGFORM.md) usa las placas V3 ya renderizadas y genera voz española, SRT, reloj, maestro, mezcla y manifiesto. Admite ejecución independiente y desde el worker de compose.workouts.yml.
 
 ## Rutinas de 15 minutos
 
