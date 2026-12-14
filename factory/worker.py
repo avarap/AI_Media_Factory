@@ -1,5 +1,6 @@
 import hashlib
 import logging
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -11,6 +12,20 @@ ROOT=Path(os.environ.get('AMF_OUTPUT_DIR','/app/out')).resolve()
 RENDER=Path(__file__).resolve().parents[1]/'channels/MuscleInFrames/renderer/render.py'
 
 def execute(job):
+    if job['kind'] in ('workout_fullbody','workout_hombros'):
+        recipe=job['kind'].removeprefix('workout_')
+        folder=ROOT/str(job['id'])/str(job['lease_token'])
+        env={k:v for k,v in os.environ.items() if k not in ('DATABASE_URL','AMF_API_TOKEN')}
+        subprocess.run([sys.executable,'-m','longform',recipe,'--output',str(folder)],
+                       timeout=1050,check=True,env=env)
+        result=json.loads((folder/'manifest.json').read_text())
+        path=folder/'workout.mp4'
+        with path.open('rb') as src:
+            digest=hashlib.file_digest(src,'sha256').hexdigest()
+        if result['state']!='DRAFT' or result['recipe']!=recipe or result['file_sha256']!=digest:
+            raise ValueError('Invalid draft manifest')
+        return {'path':str(path.relative_to(ROOT)),'sha256':digest,'bytes':path.stat().st_size,
+                'editorial_state':'DRAFT','publishable':False,'seconds':result['elapsed_seconds']}
     if job['kind']!='render_curl_demo': raise ValueError('unsupported job kind')
     path=ROOT/str(job['id'])/str(job['lease_token'])/'curl-demo.mp4'
     path.parent.mkdir(parents=True,exist_ok=False)

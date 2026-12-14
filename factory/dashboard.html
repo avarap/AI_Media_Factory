@@ -2,14 +2,16 @@
 <style>body{background:#101827;color:#e5edf6;font:16px system-ui;max-width:1000px;margin:40px auto;padding:16px}button,input{padding:10px;border-radius:6px;margin:6px;background:#23334a;color:inherit;border:1px solid #53677d}button{cursor:pointer}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #35445a;text-align:left}video{max-width:340px;width:100%;max-height:520px}small{color:#a7bacd}</style>
 <h1>AI Media Factory</h1><p>Cola de producción y previsualización. Todos los renders son borradores.</p>
 <label>Token de acceso <input type="password" id="token" autocomplete="off"></label>
-<button id="refresh">Actualizar</button><button id="create">Generar demo</button><p id="message" role="status"></p>
+<button id="refresh">Actualizar</button><button id="create">Generar demo</button><button id="fullbody">Full Body 15 min</button><button id="hombros">Hombros 15 min</button><p id="message" role="status"></p>
 <table><thead><tr><th>Trabajo</th><th>Estado</th><th>Intentos</th><th>Vista previa</th></tr></thead><tbody id="rows"></tbody></table>
 <video id="preview" controls hidden></video><p><small>Acceso local. No se publica automáticamente en YouTube.</small></p>
 <script>
-const el=id=>document.getElementById(id);let blobUrl=null,pendingKey=null;
+const el=id=>document.getElementById(id);let blobUrl=null;
 async function api(path,options={}){const r=await fetch(path,{...options,headers:{Authorization:'Bearer '+el('token').value,'Content-Type':'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r}
 function msg(s){el('message').textContent=s}
-async function refresh(){try{const jobs=await(await api('/v1/jobs')).json();el('rows').replaceChildren();for(const j of jobs){const tr=document.createElement('tr');for(const v of [j.id,j.state,j.attempts]){const td=document.createElement('td');td.textContent=v;tr.append(td)}const td=document.createElement('td');if(j.state==='succeeded'){const b=document.createElement('button');b.textContent='Ver';b.onclick=async()=>{try{const r=await api('/v1/jobs/'+j.id+'/preview');if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(await r.blob());el('preview').src=blobUrl;el('preview').hidden=false}catch(e){msg(e.message)}};td.append(b)}tr.append(td);el('rows').append(tr)}msg(jobs.length+' trabajos')}catch(e){msg(e.message)}}
+async function refresh(){try{const jobs=await(await api('/v1/jobs')).json();el('rows').replaceChildren();for(const j of jobs){const tr=document.createElement('tr');for(const v of [j.kind+" / "+j.id,j.state,j.attempts]){const td=document.createElement('td');td.textContent=v;tr.append(td)}const td=document.createElement('td');if(j.state==='succeeded'){const b=document.createElement('button');b.textContent='Ver';b.onclick=async()=>{try{const r=await api('/v1/jobs/'+j.id+'/preview');if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(await r.blob());el('preview').src=blobUrl;el('preview').hidden=false}catch(e){msg(e.message)}};td.append(b)}tr.append(td);el('rows').append(tr)}msg(jobs.length+' trabajos')}catch(e){msg(e.message)}}
 el('refresh').onclick=refresh;
-el('create').onclick=async()=>{el('create').disabled=true;try{pendingKey=pendingKey||'manual-'+crypto.randomUUID();await api('/v1/jobs/render-demo',{method:'POST',body:JSON.stringify({idempotency_key:pendingKey})});pendingKey=null;await refresh()}catch(e){msg(e.message+'; reintentar conserva la clave')}finally{el('create').disabled=false}};
+for(const id of ['create','fullbody','hombros']){
+let pendingKey=null;
+el(id).onclick=async()=>{el(id).disabled=true;try{pendingKey=pendingKey||'manual-'+crypto.randomUUID();await api(id==='create'?'/v1/jobs/render-demo':'/v1/jobs/workout/'+id,{method:'POST',body:JSON.stringify({idempotency_key:pendingKey})});pendingKey=null;await refresh()}catch(e){msg(e.message+'; reintentar conserva la clave')}finally{el(id).disabled=false}};}
 </script></html>

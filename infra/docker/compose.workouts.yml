@@ -1,0 +1,41 @@
+name: ai-media-factory
+x-service: &service
+  image: amf-workouts:${AMF_RELEASE:?release required}
+  restart: unless-stopped
+  user: "1000:1000"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [shared]
+  environment:
+    HOME: /tmp
+    AMF_OUTPUT_DIR: /app/out
+services:
+  amf-api:
+    <<: *service
+    env_file: ["${AMF_ROOT:?}/db.env", "${AMF_ROOT:?}/api.env"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
+    volumes: ["${AMF_ROOT}/production/exports:/app/out:ro"]
+    ports: ["127.0.0.1:8091:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=5)"]
+      interval: 10s
+      timeout: 7s
+      retries: 5
+  amf-worker:
+    <<: *service
+    command: ["python","-m","factory.worker"]
+    env_file: ["${AMF_ROOT:?}/db.env"]
+    tmpfs: ["/tmp:rw,exec,nosuid,nodev,size=512m"]
+    cpus: 6
+    mem_limit: 4g
+    volumes:
+      - "${AMF_ROOT}/production/exports:/app/out"
+      - "${AMF_ROOT}/library/releases/v3-7ede7e48:/library:ro"
+    depends_on:
+      amf-api:
+        condition: service_healthy
+networks:
+  shared:
+    external: true
+    name: geekom-services-shared

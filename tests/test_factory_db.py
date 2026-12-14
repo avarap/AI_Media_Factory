@@ -57,3 +57,13 @@ class QueueTest(unittest.TestCase):
             self.assertEqual(result['editorial_state'], 'DRAFT')
             self.assertFalse(result['publishable'])
             self.assertTrue(self.db.finish(job['id'], job['lease_token'], result=result))
+
+    def test_workout_queue(self):
+        for recipe in ("fullbody", "hombros"):
+            kind = "workout_" + recipe
+            row = self.db.enqueue("test-workout-" + recipe, kind)
+            job = self.db.claim()
+            self.assertEqual(job["kind"], kind)
+            self.assertEqual(job["id"], row["id"])
+            self.assertGreater((job["lease_until"] - job["updated_at"]).total_seconds(), 1050)
+            self.assertTrue(self.db.finish(job["id"], job["lease_token"], result={"ok": True}))

@@ -2,6 +2,7 @@ import os
 import secrets
 from pathlib import Path
 from uuid import UUID
+from typing import Literal
 from fastapi import FastAPI, Header, HTTPException, Depends
 from fastapi.responses import HTMLResponse, FileResponse
 from pydantic import BaseModel, Field
@@ -41,7 +42,18 @@ def dashboard():
 
 @app.post('/v1/jobs/render-demo',dependencies=[Depends(authorize)],status_code=202)
 def enqueue(request: DemoRequest):
-    return public(db.enqueue(request.idempotency_key))
+    row=db.enqueue(request.idempotency_key)
+    if row.get('kind','render_curl_demo')!='render_curl_demo':
+        raise HTTPException(409,'Key already used for a different recipe')
+    return public(row)
+
+@app.post('/v1/jobs/workout/{recipe}',dependencies=[Depends(authorize)],status_code=202)
+def workout(recipe: Literal['fullbody','hombros'], request: DemoRequest):
+    kind='workout_'+recipe
+    row=db.enqueue(request.idempotency_key,kind)
+    if row['kind']!=kind:
+        raise HTTPException(409,'Key already used for a different recipe')
+    return public(row)
 
 @app.get('/v1/jobs',dependencies=[Depends(authorize)])
 def jobs():

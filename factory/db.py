@@ -11,11 +11,11 @@ def connection():
                          options='-c search_path=pg_catalog') as conn:
         yield conn
 
-def enqueue(key):
+def enqueue(key,kind='render_curl_demo'):
     with connection() as conn:
         row=conn.execute("""INSERT INTO ai_media_factory.jobs(id,idempotency_key,kind)
-          VALUES (%s,%s,'render_curl_demo') ON CONFLICT(idempotency_key) DO NOTHING RETURNING *""",
-          (uuid4(),key)).fetchone()
+          VALUES (%s,%s,%s) ON CONFLICT(idempotency_key) DO NOTHING RETURNING *""",
+          (uuid4(),key,kind)).fetchone()
         return row or conn.execute("SELECT * FROM ai_media_factory.jobs WHERE idempotency_key=%s",(key,)).fetchone()
 
 def status(job_id):
@@ -39,7 +39,7 @@ def claim():
           SELECT id FROM ai_media_factory.jobs WHERE state='queued' AND available_at<=now() AND attempts<max_attempts
           ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT 1
         ) UPDATE ai_media_factory.jobs j SET state='running',attempts=j.attempts+1,lease_token=%s,
-          lease_until=now()+interval '5 minutes',updated_at=now(),error=NULL
+          lease_until=now()+CASE WHEN j.kind='render_curl_demo' THEN interval '5 minutes' ELSE interval '20 minutes' END,updated_at=now(),error=NULL
         FROM candidate c WHERE j.id=c.id RETURNING j.*""",(token,)).fetchone()
         if row:
             conn.execute("INSERT INTO ai_media_factory.job_runs(job_id,attempt,token) VALUES (%s,%s,%s)",

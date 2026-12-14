@@ -19,3 +19,19 @@ class ApiTest(unittest.TestCase):
                 self.assertEqual(response.status_code,202)
                 self.assertNotIn('lease_token',response.json())
                 enqueue.assert_called_once_with('test-key-1')
+
+    def test_workout_endpoint(self):
+        from fastapi.testclient import TestClient
+        from factory.api import app
+        client=TestClient(app)
+        token='b'*32
+        payload={'idempotency_key':'workout-demo'}
+        with patch.dict(os.environ,{'AMF_API_TOKEN':token}):
+            endpoint='/v1/jobs/workout/'
+            headers={'Authorization':'Bearer '+token}
+            self.assertEqual(client.post(endpoint+'fullbody',json=payload).status_code,401)
+            self.assertEqual(client.post(endpoint+'other',headers=headers,json=payload).status_code,422)
+            with patch('factory.db.enqueue',return_value={'kind':'workout_fullbody'}) as enqueue:
+                self.assertEqual(client.post(endpoint+'fullbody',headers=headers,json=payload).status_code,202)
+                enqueue.assert_called_once_with('workout-demo','workout_fullbody')
+                self.assertEqual(client.post(endpoint+'hombros',headers=headers,json=payload).status_code,409)
