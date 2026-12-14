@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuscleInFrames · Ensayo de tiempos</title>
+<style>
+*{box-sizing:border-box}body{margin:7vh auto;padding:0 5%;max-width:980px;background:#10181b;color:#f7f7ed;font:18px system-ui}
+strong,small{color:#bbf575;letter-spacing:.08em}select,button{padding:12px;border:1px solid #536467;background:#203135;border-radius:10px;color:inherit;font:inherit;max-width:100%;margin:6px 0}
+section{margin:24px 0;border-block:1px solid #485758;padding:28px 0}output{font:bold clamp(64px,15vw,150px) monospace;color:#bbf575}
+input{width:100%;accent-color:#bbf575}button{background:#bbf575;color:#10181b;font-weight:bold;cursor:pointer}p{color:#ced9db}h1{font-size:clamp(26px,5vw,46px);margin:12px 0}
+</style>
+<strong>MUSCLE IN FRAMES</strong><p>Borrador de tiempos · Principiante · Pendiente de revisión técnica</p>
+<select aria-label="Día" id="day"></select>
+<select aria-label="Material" id="gear"><option>Sin mancuernas</option><option>Con mancuernas cuando proceda</option></select>
+<section><small id="phase"></small><h1 id="move"></h1><div id="list"></div>
+<output id="clock"></output><p id="next"></p>
+<input aria-label="Posición en la rutina" id="seek" type="range" min="0" value="0">
+<button id="play">Iniciar</button> <span id="total"></span></section>
+<script src="week.js"></script>
+<script>
+const el = id => document.getElementById(id);
+week.forEach(([title]) => el("day").add(new Option(title)));
+let plan, position, anchor, running;
+const fmt = s => [Math.floor(s/60),s%60].map(n=>String(n).padStart(2,"0")).join(":");
+function paint(){
+  const time = Math.floor(position);
+  const i = plan.blocks.findIndex(b => time < b.start + b.seconds);
+  const block = plan.blocks[i];
+  el("seek").value = time;
+  el("phase").textContent = block?.label ?? "Fin";
+  el("move").textContent = block?.name ?? plan.title;
+  el("list").textContent = i===0 ? plan.moves.join("  ·  ") : "";
+  el("clock").textContent = fmt(block ? block.start+block.seconds-time : 0);
+  el("next").textContent = i>=0 && plan.blocks[i+1] ? "Después · "+plan.blocks[i+1].name : "";
+  el("total").textContent = fmt(time)+" / "+fmt(plan.duration);
+  el("play").textContent = running ? "Pausa" : block ? "Iniciar" : "Repetir";
+}
+function reset(){
+  plan=timeline(el("day").selectedIndex, el("gear").selectedIndex===1);
+  el("seek").max=plan.duration;
+  running=false; position=0; paint();
+}
+el("day").onchange=el("gear").onchange=reset;
+el("seek").oninput=()=>{position=Number(el("seek").value);anchor=performance.now();paint()};
+el("play").onclick=()=>{if(position>=plan.duration) reset();running=!running;anchor=performance.now();paint()};
+setInterval(()=>{
+  if(!running)return;
+  const now=performance.now();
+  position=Math.min(plan.duration,position+(now-anchor)/1000);anchor=now;
+  if(position>=plan.duration)running=false;
+  paint();
+},100);
+reset();
+</script></html>
