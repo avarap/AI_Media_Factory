@@ -83,4 +83,4 @@ Cada semana revisar cumplimiento de calendario, calidad, horas, subs y coste. Si
 
 ## Decisión actualizada de infraestructura
 
-Se utiliza la base PostgreSQL existente `proyectos` y el esquema dedicado `ai_media_factory`, no otra base de producción. Las guías vigentes son `docs/DEPLOY_FACTORY.md`, `docs/ORCHESTRATION_STATUS.md` y `docs/AGENT_ASSIGNMENTS.md`. La infraestructura se desarrolla en paralelo con contenido y renderer; no bloquea la prueba inicial CPU.
+Se utiliza la base PostgreSQL existente `projects` y el esquema dedicado `ai_media_factory`, no otra base de producción. Las guías vigentes son `docs/DEPLOY_FACTORY.md`, `docs/ORCHESTRATION_STATUS.md` y `docs/AGENT_ASSIGNMENTS.md`. La infraestructura se desarrolla en paralelo con contenido y renderer; no bloquea la prueba inicial CPU.

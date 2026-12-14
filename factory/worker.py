@@ -8,7 +8,7 @@ import time
 from factory import db
 logging.basicConfig(level=logging.INFO)
 ROOT=Path(os.environ.get('AMF_OUTPUT_DIR','/app/out')).resolve()
-RENDER=Path(__file__).resolve().parents[1]/'render.py'
+RENDER=Path(__file__).resolve().parents[1]/'channels/MuscleInFrames/renderer/render.py'
 
 def execute(job):
     if job['kind']!='render_curl_demo': raise ValueError('unsupported job kind')

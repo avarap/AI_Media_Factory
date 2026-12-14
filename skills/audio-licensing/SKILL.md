@@ -4,6 +4,10 @@ description: Crear audio original con Suno, voz, subtítulos y registro de derec
 ---
 # Audio and licensing
 
+- En V3 conservar WAV mono limpio por guion y voz, JSON de tiempos y SRT. Para Kokoro local registrar versión, voz, idioma, pesos y procedencia. Revisar pronunciación en cada idioma y ajustar los tiempos si cambia el texto.
+- Usar [sound](../../channels/MuscleInFrames/blender/V3.md) para mezclar música con la voz original. El crédito acompaña a cada exportación y a su descripción. Al cambiar música revisar también los créditos antiguos integrados en imagen.
+- Medir LUFS y pico real en el AAC final. Como referencia de estos Shorts usar −16 LUFS y margen de pico de 1 dB. Comprobar el principio, la transición entre repeticiones y el final.
+
 - Crear música instrumental por mood, BPM, energía, estructura y uso, sin imitar artistas ni canciones existentes. Para fitness priorizar ritmo constante y espacio para narración.
 - Suno: verificar términos oficiales aplicables al plan y a la fecha de generación. No asumir que una pista gratuita se licencia retroactivamente por pagar después. No comprar ni generar mediante cuenta del usuario sin autorización.
 - Guardar por pista identificador, prompt, fecha, proveedor, plan activo al generar, términos/justificante, restricciones, archivo y SHA256. Usar ruta local para justificantes sensibles; no publicar recibos en Git.

@@ -1,27 +1,45 @@
 # AI Media Factory
 
-Primer MVP: render procedural original de un Short de fitness, sin API ni GPU. No es un video aprobado para publicar.
+## Estructura
+
+- [MuscleInFrames](channels/MuscleInFrames/) contiene Blender V3, el renderer CPU y la marca local en brand/.
+- [factory](factory/) contiene API, cola y worker compartidos.
+- [infra](infra/) contiene Docker, SQL, despliegue, scripts y flujos de n8n.
+- tests/ cubre los servicios y el renderer. out/ guarda resultados locales.
+
+Prototipo CPU: render procedural original de un Short de fitness, sin API ni GPU. No es un video aprobado para publicar.
 
 ## Ejecutar en Linux (GEEKOM)
 
     sudo apt-get install ffmpeg fonts-dejavu-core python3-venv
     python3 -m venv .venv
     . .venv/bin/activate
-    pip install -r requirements.txt
+    pip install -r channels/MuscleInFrames/renderer/requirements.txt
     python -m unittest discover -s tests -v
-    python render.py --output out/curl-demo.mp4
+    python channels/MuscleInFrames/renderer/render.py --output out/curl-demo.mp4
 
 ## Docker
 
-    docker build -t amf:dev .
+    docker build -f infra/docker/Dockerfile -t amf:dev .
     mkdir -p out
     docker run --rm --entrypoint python amf:dev -m unittest discover -s tests -v
     docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/out:/app/out" amf:dev --output out/curl-demo.mp4
 
-Salida: MP4 H.264, 720x1280, 24 fps, 30 s, 6 repeticiones, sin audio. El render valida resolución, codec y duración con ffprobe. No incluye material ajeno salvo dependencias y fuente del sistema. Marca provisional Motion Lab, no verificada como marca disponible. Animación frontal esquemática; requiere revisión de biomecánica y mejora visual antes de publicar. No se afirma que exista aprobación ni ingresos de YouTube.
+Salida: MP4 H.264, 720x1280, 24 fps, 30 s, 6 repeticiones, sin audio. El render valida resolución, codec y duración con ffprobe. No incluye material ajeno salvo dependencias y fuente del sistema. Marca provisional Motion Lab, no verificada como marca disponible. Animación lateral con trayectoria de la mancuerna; requiere revisión de biomecánica y mejora visual antes de publicar. No se afirma que exista aprobación ni ingresos de YouTube.
 
 Consultar BACKLOG.md y AGENTS.md antes de ampliar.
 
 ## Orquestación y web local
 
-Base PostgreSQL existente: `proyectos`, esquema `ai_media_factory`. Ver [guía de despliegue](docs/DEPLOY_FACTORY.md), [asignaciones](docs/AGENT_ASSIGNMENTS.md) y [estado](docs/ORCHESTRATION_STATUS.md). Los servicios no se han desplegado todavía.
+Base PostgreSQL existente: `projects`, esquema `ai_media_factory`. Ver [guía de despliegue](docs/DEPLOY_FACTORY.md), [asignaciones](docs/AGENT_ASSIGNMENTS.md) y [estado](docs/ORCHESTRATION_STATUS.md). Los servicios no se han desplegado todavía.
+
+## Producción local de fitness
+La referencia actual es [V3 por capas](channels/MuscleInFrames/blender/V3.md). Los prototipos 2D y las comparativas
+anteriores se mantienen para reproducir resultados. V3 es una elección estética y sigue pendiente
+la aprobación editorial y técnica.
+
+## Rutinas de 15 minutos
+
+Abrir [el ensayo de tiempos](channels/MuscleInFrames/routines/preview.html) en un navegador local. Incluye siete borradores, dos vueltas de cuatro bloques y selector de material. Jueves y domingo son sin carga en ambos modos. El ensayo carece de animaciones y audio. Validar las transiciones, el equipo disponible y la técnica antes de grabar.
+
+    node --test channels/MuscleInFrames/routines/week.test.js

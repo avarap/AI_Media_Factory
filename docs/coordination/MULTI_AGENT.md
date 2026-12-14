@@ -4,12 +4,12 @@ GitHub is the shared source of truth. No agent assumes another agent is online o
 
 | Lane | Issue | Branch prefix | Exclusive scope |
 |---|---|---|---|
-| Claude / Antigravity | #3 | agent/claude/ | amf/timeline.py, renderer/, exercises/, visual and timeline tests |
-| Gemini | #4 | agent/gemini/ | content/fitness/, docs/research/ |
-| Hermes / Ollama | #5 | agent/hermes/ | scripts/local/, docs/benchmarks/ |
-| ChatGPT | #6 | agent/chatgpt/ | factory/, database/, workflows/, deploy/, integration and coordination |
+| Claude / Antigravity | #3 | agent/claude/ | channels/MuscleInFrames/blender/, visual tests |
+| Gemini | #4 | agent/gemini/ | channels/MuscleInFrames/content/, docs/research/ |
+| Hermes / Ollama | #5 | agent/hermes/ | infra/scripts/local/, docs/benchmarks/ |
+| ChatGPT | #6 | agent/chatgpt/ | factory/, infra/ except scripts/local/, channels/MuscleInFrames/routines/, integration and coordination |
 
-Open PR #2 owns initial orchestration. Do not duplicate its changes.
+Proposed visual handoff for #3: review the overlay against routines/preview.html before changing the renderer. Await acceptance.
 
 ## Start and finish protocol
 1. Read main AGENTS.md, BACKLOG.md, relevant skills and assigned issue; inspect open PRs and comments.
@@ -17,11 +17,11 @@ Open PR #2 owns initial orchestration. Do not duplicate its changes.
 3. If an interface change is needed, propose it on the issue before implementation; ChatGPT coordinates with consumers. Avoid edits to shared paths without agreement.
 4. Work on one small independently verifiable increment. Commit, run tests and open PR with issue reference, exact base, tests executed and pending, artifact path/hash and next action. No claims of actual execution without evidence. Only use Closes when all acceptance criteria are met.
 5. On handoff, comment with PR URL and unresolved blockers. Do not expose secrets, publish videos, purchase services or deploy to production without separate approval.
-6. ChatGPT reviews and integrates ready PRs under Toni's standing authorization for this repository. Require meaningful checks, no material unresolved defects or conflicts, and expected head SHA. If native auto-merge is unavailable, merge after validation; never force or bypass required checks. Drafts with critical tests pending stay open. This supersedes older blanket no-auto-merge instructions for reviewed code only.
+6. Open draft PRs for review. No automatic merge.
 
 ## Integration milestones
 A. Claude and Gemini agree a versioned timeline fixture; Gemini drafts scripts in parallel, Claude renders without depending on the service.
-B. Hermes validates CPU render and TTS in isolation; ChatGPT validates queue and API against disposable database. Use production database proyectos schema ai_media_factory only with approved setup.
+B. Hermes validates CPU render and TTS in isolation; ChatGPT validates queue and API against disposable database. Use production database projects schema ai_media_factory only with approved setup.
 C. ChatGPT integrates reviewed renderer, scripts and audio into one draft package; independently verify duration, decoding, licensing, movement technique, and preview.
 D. Human approval and publication remain separate from code merge; review metrics after publication.
 

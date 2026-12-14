@@ -15,3 +15,99 @@ Comandos:
 
 Resultados: 3 tests OK (0,053 s); render OK (10,41 s; RSS máximo 210968 KB según time); H264, 720x1280, 24 fps, 720 frames, 30,000 s, 430948 bytes. Sin audio. Estos tiempos no predicen el GEEKOM.
 Pendiente: build Docker, prueba GEEKOM, inspección visual completa y revisión técnica/biomecánica. El MP4 es un prototipo NO PUBLICABLE.
+
+## Curl de perfil en Atlantis, 2026-12-14
+
+Base 48dd87f. Python 3.12, Pillow 12.3, Arial Bold local y FFmpeg 7.1 de imageio_ffmpeg.
+Se enviaron 720 imágenes de frame(i/24, fonts) por stdin con los parámetros de render.py.
+Render en 5,59 s. Decodificación completa con ffmpeg -v error -xerror -i curl-perfil.mp4 -progress pipe:1 -f null -
+(720 cuadros, 30 s, H.264 yuv420p, 720x1280, 24 fps, sin audio).
+SHA256 A1DF7E11515B56CF58795C26F1028BF4DDBDDE9F0A26FBFCBE8C68A0EA4AE10A.
+Revisados cuadros 72, 96 y 120. El disco oculta el agarre. Pendientes revisión profesional, CLI con ffprobe, CPU/RAM, Docker y render GEEKOM.
+
+## Prototipo 3D local en Atlantis
+
+OpenGL confirmó NVIDIA GeForce RTX 4080/PCIe/SSE2. Python 3.12 con ModernGL 5.13,
+glcontext 3.2, Pillow e imageio-ffmpeg. Ejecutar python curl3d.py DIRECTORIO
+con curl-perfil.mp4 de la prueba anterior en ese directorio. --preview genera solo poses.
+Geometría procedural en curl3d.frag, 49 poses únicas reutilizadas en seis ciclos,
+composición Pillow y codificación CPU. Revisión visual de tres poses.
+Decodificación completa FFmpeg 7.1, 720 cuadros por vídeo a 24 fps, H.264 yuv420p.
+- curl-3d.mp4 720x1280 SHA256 1a6cbeeda598446a086508cff7db913117160ed1f1c5c167f0e8e62c197c7fba
+- comparativa.mp4 1440x1280 SHA256 f22289251af920085f20c2a794b6d6e77978d8270b7cd97eef45f3ddea096425
+
+El agarre queda parcialmente oculto. Pendiente revisión profesional y de licencias.
+Sin medición de recursos, ffprobe, CI ni GEEKOM para esta variante.
+
+## Curl 3D V2 en Atlantis
+La versión actual de curl3d.py requiere curl-3d.mp4 (V1) en DIRECTORIO para comparar.
+Ejecutado python curl3d.py DIRECTORIO con ModernGL en RTX 4080 y codificación CPU.
+FFmpeg decodificó V1, V2 y comparativa completas (720 cuadros cada una, H.264 yuv420p,
+30 s a 24 fps). V1 conservó su hash. Revisadas tres poses y cuadro 110 de la comparativa.
+- curl-3d-v2.mp4 720x1280 SHA256 6521f691941cfce8e30c8443b450efe77e9058596482ec367962a08c2bf845ba
+- comparativa-3d.mp4 1440x1280 SHA256 049d5bf35956c6e7d7a6c320c62c285f238a4064c7fccc19f0bab025d889156a
+
+Cuatro pruebas de test_render.py superadas (2D y ritmo). El color sigue la pose.
+Pendiente validación profesional de anatomía y agarre. Sin CI, ffprobe ni GEEKOM.
+
+## V3 en Atlantis, Docker Desktop Linux
+Comandos en blender/README.md. Blender 4.5.6 verificado por SHA256, imagen amf-blender:4.5.6.
+Prueba de cubo con CUDA solo RTX 4080 correcta. OptiX no enumerado. 98 renders Cycles
+(49 cuerpo, 49 detalle) sumaron 102,31 s según Blender. Muestra docker stats 1,556 GiB,
+1924,73% CPU multinúcleo, memoria GPU global observada hasta 4631 MiB, sin aislamiento por proceso.
+Decodificación completa y ffprobe en ambos resultados, H.264 yuv420p 24 fps, 720 cuadros, 30 s.
+- curl-3d-v3.mp4 720x1280 SHA256 5e68ad8b79c3e7647c18b531dce05cab51a344e99a08f7cad05711d0c0fbfc10
+- comparativa-v2-v3.mp4 1440x1280 SHA256 cb5cd23961d8254cb917da1254ffa81f2c32c234fbd96c07b4b2ce7c7e86d53c
+Inspección de poses y comparación. Cuatro tests de test_render.py OK. Solo local.
+
+## V4 en Atlantis
+Blender 4.5.6 Docker, Cycles CUDA RTX 4080. Comandos y licencia CC0 en blender/README.md.
+98 imágenes en 107,53 s acumulados según Blender. Muestra docker stats 861,5 MiB,
+1657,89 % CPU multinúcleo. VRAM global observada 4569 MiB. No son máximos.
+Ambos MP4 decodificados completos y validados por ffprobe, H.264 yuv420p 24 fps, 720 cuadros, 30 s.
+- curl-3d-v4.mp4 720x1280 SHA256 7a23f2d945e2ee8ec6d39aa8f9f12314794fc188d078a7aed08461fc724ec3a1
+- comparativa-v3-v4.mp4 1440x1280 SHA256 22e1cb7018155ec5407d341b2413c73c1d58e6f55a8c05ca60eea5f56aa3d275
+Inspección de poses y comparación. Cuatro pruebas del renderer 2D OK. Pendiente validar
+contacto de dedos, técnica y pieza final. Sin CI ni ejecución remota.
+
+## Shorts V3 bilingües en Atlantis, 14/12/2026
+Se reutilizaron los PNG de V3. CHARACTER=male en blender/curl.py generó 49 poses y 49 detalles
+adicionales en Cycles CUDA. blender/short_voice.py con kokoro-onnx 0.6.1 y blender/short_edit.py
+reciben el directorio short junto a v3. Créditos, SHA256, guiones y medidas en manifest.json del ZIP local.
+FFprobe y decodificación FFmpeg completas, cuatro MP4 1080x1920, 24 fps, 720 cuadros, 30 s,
+H264 yuv420p y AAC estéreo 48 kHz. LUFS / dBTP en el archivo codificado:
+f-es -15.78 / -1.79, m-es -16.54 / -1.97, f-en -16.23 / -2.01, m-en -16.30 / -1.91.
+Revisión de fragmentos de audio, rótulos, tiempos SRT y CRC del ZIP. Sin CI ni máquinas remotas.
+Música Cipher ISRC USUAN1100844 https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844
+CC BY 4.0, conservar créditos y cambios. Referencia técnica https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675
+DRAFT. Pendientes entrenador, revisión integral de voces, tipografía, derechos, declaración de síntesis y aprobación humana.
+
+## Fases 4 y 5 en Atlantis
+Comandos en blender/V3.md. Blender 4.5.6, Cycles CUDA RTX 4080 y Docker sin red.
+Se revisaron las posiciones del agarre en 49 poses por rig, ambas escenas reabiertas,
+21 huesos por personaje y transferencia de V3 mobility check en ambos sentidos.
+La primera composición reveló que la cámara de detalle apuntaba fuera del agarre.
+Se corrigió, se regeneró hand y se verificó el centro opaco de los 98 detalles.
+196 PNG transparentes verificados. Pruebas adicionales de las rutas heredada y modular
+en poses 0, 24 y 48 tras reorganizar el código.
+
+FFprobe y decodificación completa en dos maestros mudos y tres exportaciones, 30 s,
+1080x1920, H.264, 720 cuadros. Las tres mezclas llevan AAC estéreo 48 kHz.
+Femenina con música −15.78 LUFS / −1.79 dBTP y solo voz −15.61 / −1.99.
+El mismo flujo H.264 de ambas y del maestro dio SHA256 d67911a3ac16c7b9419c0cf02cc79eb615cd78528e604a172ec3cb1dddfea23d.
+Masculina con música −16.54 / −1.97. Flujo compartido con su maestro
+1e99d5d8fc65518a7a1b00a3b1844967c49bb700004dd131b05da1bdb3c7d161.
+Inspección de poses y fotogramas de ambas exportaciones. Siete pruebas locales y
+validación estructural de cuatro skills. Sin CI, PR, publicación ni ejecución en GEEKOM.
+
+## Fase 6 · 14/12/2026
+Solo Atlantis, Blender 4.5.6 Cycles CUDA RTX 4080 y Docker sin red. Procedimiento en blender/V3.md.
+Seis acciones con controles de apoyo de pies y simetría de manos en los 73 fotogramas de cada escena.
+222 placas RGBA de 768 px. Inspección de poses, encuadre y variación de altura del apoyo hasta 1 px.
+FFprobe y decodificación completa de diez MP4 H.264 yuv420p 24 fps. Seis individuales de 768x768
+y tres parejas de 1536x1024 con 216 cuadros. Montaje de 648 cuadros, 27 s. En los seis individuales
+la diferencia media de luminancia al enlazar ciclos quedó por debajo de la mediana entre cuadros.
+Archivo ZIP local con CRC verificado y SHA-256 de los MP4 y escenas. Siete pruebas de regresión
+existentes superadas. Sin validación biomecánica, CI, despliegue ni publicación.
+
+Fase 6 con resaltado muscular. Atlantis, Cycles CUDA. Comparados los 222 canales alfa con los originales, cero píxeles distintos. Color visible en todas las poses. Revisadas muestras de los tres movimientos. Decodificación FFmpeg completa de 9 MP4 de 216 cuadros y uno de 648. ZIP verificado. El tríceps queda casi oculto en la vista frontal del press. Revisión profesional pendiente.

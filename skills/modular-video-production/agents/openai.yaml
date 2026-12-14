@@ -1,0 +1,3 @@
+interface:
+  display_name: "Producción modular de vídeo"
+  short_description: "Reutiliza escenas V3 y cambia capas de imagen y audio"

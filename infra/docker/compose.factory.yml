@@ -2,15 +2,15 @@ services:
   amf-api:
     image: amf-service:${AMF_RELEASE:-local}
     build:
-      context: .
-      dockerfile: Dockerfile.service
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.service
     environment:
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
       AMF_API_TOKEN: ${AMF_API_TOKEN:?set AMF_API_TOKEN}
       AMF_OUTPUT_DIR: /app/out
     user: "${AMF_UID:-1000}:${AMF_GID:-1000}"
     volumes:
-      - "${AMF_OUTPUT_HOST:-./out}:/app/out:ro"
+      - "${AMF_OUTPUT_HOST:-../../out}:/app/out:ro"
     ports:
       - "127.0.0.1:${AMF_WEB_PORT:-8091}:8000"
     networks: [default, amf_shared]
@@ -29,7 +29,7 @@ services:
       AMF_OUTPUT_DIR: /app/out
     user: "${AMF_UID:-1000}:${AMF_GID:-1000}"
     volumes:
-      - "${AMF_OUTPUT_HOST:-./out}:/app/out"
+      - "${AMF_OUTPUT_HOST:-../../out}:/app/out"
     networks: [default, amf_shared]
     restart: unless-stopped
     depends_on:
@@ -38,4 +38,4 @@ services:
 networks:
   amf_shared:
     external: true
-    name: ${AMF_NETWORK:-amf_shared}
+    name: ${AMF_NETWORK:-geekom-services-shared}
