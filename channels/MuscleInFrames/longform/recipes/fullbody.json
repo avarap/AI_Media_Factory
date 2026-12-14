@@ -1,0 +1,385 @@
+{
+  "title": "Full Body",
+  "blocks": [
+    {
+      "scene": "intro1",
+      "seconds": 8,
+      "title": "FULL BODY    /    PRINCIPIANTE"
+    },
+    {
+      "scene": "intro2",
+      "seconds": 4,
+      "title": "FULL BODY    /    PRINCIPIANTE"
+    },
+    {
+      "scene": "intro3",
+      "seconds": 18,
+      "title": "FULL BODY    /    PRINCIPIANTE"
+    },
+    {
+      "scene": "walk",
+      "seconds": 110,
+      "title": "CALENTAMIENTO"
+    },
+    {
+      "scene": "roll",
+      "seconds": 30,
+      "title": "CALENTAMIENTO"
+    },
+    {
+      "scene": "again",
+      "seconds": 40,
+      "title": "CALENTAMIENTO"
+    },
+    {
+      "scene": "squat",
+      "seconds": 60,
+      "title": "ENSAYO    /    SENTADILLA"
+    },
+    {
+      "scene": "practice",
+      "seconds": 40,
+      "title": "ENSAYO    /    REMO"
+    },
+    {
+      "scene": "ready",
+      "seconds": 20,
+      "title": "PREPARACIÓN"
+    },
+    {
+      "scene": "squat",
+      "seconds": 40,
+      "title": "1 / 8    •    SENTADILLA"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "row",
+      "seconds": 40,
+      "title": "2 / 8    •    REMO"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "wall",
+      "seconds": 40,
+      "title": "3 / 8    •    FLEXIÓN DE PARED"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "press",
+      "seconds": 40,
+      "title": "4 / 8    •    PRESS DE HOMBROS"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "squat",
+      "seconds": 40,
+      "title": "5 / 8    •    SENTADILLA"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "row",
+      "seconds": 40,
+      "title": "6 / 8    •    REMO"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "wall",
+      "seconds": 40,
+      "title": "7 / 8    •    FLEXIÓN DE PARED"
+    },
+    {
+      "scene": "rest",
+      "seconds": 40,
+      "title": "A LA ESTERILLA"
+    },
+    {
+      "scene": "bridge",
+      "seconds": 40,
+      "title": "8 / 8    •    PUENTE DE GLÚTEOS"
+    },
+    {
+      "scene": "cool",
+      "seconds": 70,
+      "title": "VUELTA A LA CALMA"
+    },
+    {
+      "scene": "finish",
+      "seconds": 20,
+      "title": "FULL BODY    /    FIN"
+    }
+  ],
+  "speech": [
+    {
+      "start": 1,
+      "text": "Hoy entrenamos todo el cuerpo en quince minutos. Empezaremos con sentadillas."
+    },
+    {
+      "start": 6,
+      "text": "Seguiremos con remo, flexiones de pared y empuje de hombros."
+    },
+    {
+      "start": 12,
+      "text": "Terminaremos en la esterilla con el puente de glúteos."
+    },
+    {
+      "start": 17,
+      "text": "Prepara una pared despejada y, si quieres, dos mancuernas ligeras."
+    },
+    {
+      "start": 24,
+      "text": "Si notas dolor o mareo, para. Puedes pausar cuando quieras."
+    },
+    {
+      "start": 30,
+      "text": "Vamos a calentar. Camina en el sitio sin peso, con los brazos sueltos."
+    },
+    {
+      "start": 51,
+      "text": "Apoya un pie y luego el otro. Deja que los brazos acompañen el paso."
+    },
+    {
+      "start": 76,
+      "text": "Mantén un ritmo que te permita hablar con comodidad."
+    },
+    {
+      "start": 101,
+      "text": "Levanta un poco las rodillas si te resulta cómodo."
+    },
+    {
+      "start": 124,
+      "text": "Ve reduciendo el paso. Vamos a movilizar los hombros."
+    },
+    {
+      "start": 140,
+      "text": "Detén la marcha. Dibuja círculos pequeños hacia atrás con los hombros."
+    },
+    {
+      "start": 155,
+      "text": "Ahora cambia de sentido. Mantén el cuello relajado."
+    },
+    {
+      "start": 170,
+      "text": "Vuelve a caminar en el sitio. Deja que las manos se balanceen a los lados."
+    },
+    {
+      "start": 192,
+      "text": "Nos quedan dos gestos por ensayar antes de empezar."
+    },
+    {
+      "start": 210,
+      "text": "Separa los pies a una distancia cómoda. Practica unas sentadillas cortas."
+    },
+    {
+      "start": 224,
+      "text": "Lleva la cadera hacia atrás como si fueras a sentarte. Mantén los talones apoyados."
+    },
+    {
+      "start": 244,
+      "text": "Descansa unos segundos y vuelve a probar cuando quieras."
+    },
+    {
+      "start": 260,
+      "text": "Ahora vamos a preparar el remo sin peso."
+    },
+    {
+      "start": 270,
+      "text": "Flexiona un poco las rodillas e inclínate desde la cadera."
+    },
+    {
+      "start": 283,
+      "text": "Mantén la espalda larga. Lleva los codos hacia atrás y vuelve despacio."
+    },
+    {
+      "start": 300,
+      "text": "Vuelve a ponerte de pie y relaja los brazos."
+    },
+    {
+      "start": 310,
+      "text": "Haremos ocho bloques de cuarenta segundos. Descansa siempre que lo necesites."
+    },
+    {
+      "start": 320,
+      "text": "Empezamos con sentadillas sin peso. No hace falta copiar la profundidad del vídeo."
+    },
+    {
+      "start": 330,
+      "text": "Bajamos con control. Empuja el suelo con los pies para volver a subir."
+    },
+    {
+      "start": 348,
+      "text": "Procura que las rodillas sigan la dirección de los pies."
+    },
+    {
+      "start": 363,
+      "text": "Termina esta repetición sin prisa."
+    },
+    {
+      "start": 370,
+      "text": "Descansa. Para el remo, sigue a la izquierda sin peso, o a la derecha con mancuernas."
+    },
+    {
+      "start": 382,
+      "text": "Elige la opción que mejor controles."
+    },
+    {
+      "start": 390,
+      "text": "Flexiona las rodillas e inclina el tronco desde la cadera. Acerca los codos a las costillas."
+    },
+    {
+      "start": 410,
+      "text": "Mantén el tronco quieto mientras bajas las manos."
+    },
+    {
+      "start": 430,
+      "text": "Deja las mancuernas en un lugar seguro y acércate a la pared."
+    },
+    {
+      "start": 440,
+      "text": "Apoya las manos a la altura de los hombros. Cuanto más cerca estén los pies, más fácil será."
+    },
+    {
+      "start": 450,
+      "text": "Flexiona los codos y acerca el pecho a la pared. Empuja para volver."
+    },
+    {
+      "start": 471,
+      "text": "Mantén el cuerpo alineado. Evita adelantar solo la cabeza."
+    },
+    {
+      "start": 490,
+      "text": "Descansa. Aléjate de la pared. El siguiente empuje es hacia arriba."
+    },
+    {
+      "start": 501,
+      "text": "Puedes hacerlo sin peso o con las mancuernas ligeras."
+    },
+    {
+      "start": 510,
+      "text": "Empieza con las manos a la altura de los hombros. Suelta el aire al subir."
+    },
+    {
+      "start": 530,
+      "text": "Baja despacio. Evita arquear la espalda y acorta el recorrido si lo necesitas."
+    },
+    {
+      "start": 550,
+      "text": "Deja las mancuernas. Ya hemos hecho la mitad de los bloques."
+    },
+    {
+      "start": 561,
+      "text": "Volvemos a la sentadilla. Si necesitas más tiempo, pausa el vídeo."
+    },
+    {
+      "start": 570,
+      "text": "Cadera atrás y pies firmes. Elige hasta dónde bajar en cada repetición."
+    },
+    {
+      "start": 591,
+      "text": "Mantén un ritmo tranquilo, también al subir."
+    },
+    {
+      "start": 610,
+      "text": "Recupera el aliento. Vamos a repetir el remo, con o sin mancuernas."
+    },
+    {
+      "start": 630,
+      "text": "Inclínate desde la cadera. Lleva los codos hacia atrás sin encoger los hombros."
+    },
+    {
+      "start": 648,
+      "text": "Si vas sin peso, practica el recorrido sin balancear el cuerpo."
+    },
+    {
+      "start": 662,
+      "text": "Termina la repetición y vuelve a ponerte de pie."
+    },
+    {
+      "start": 670,
+      "text": "Guarda las mancuernas. Solo nos quedan las flexiones de pared y el puente."
+    },
+    {
+      "start": 681,
+      "text": "Vuelve a apoyar las manos en la pared y ajusta la distancia de los pies."
+    },
+    {
+      "start": 690,
+      "text": "Acerca el pecho al flexionar los codos y empuja la pared al volver."
+    },
+    {
+      "start": 709,
+      "text": "Respira con naturalidad. Puedes acercar los pies para reducir el esfuerzo."
+    },
+    {
+      "start": 730,
+      "text": "Descansa. Tienes cuarenta segundos para pasar a la esterilla. Pausa si necesitas más tiempo."
+    },
+    {
+      "start": 744,
+      "text": "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados."
+    },
+    {
+      "start": 757,
+      "text": "Deja los brazos a los lados y relaja el cuello. Empezamos en unos segundos."
+    },
+    {
+      "start": 770,
+      "text": "Empuja el suelo con los pies y eleva la cadera sin arquear la espalda."
+    },
+    {
+      "start": 786,
+      "text": "Apóyate en los hombros, sin empujar con la cabeza. Baja con control."
+    },
+    {
+      "start": 801,
+      "text": "Última repetición a tu ritmo. Deja la cadera en la esterilla."
+    },
+    {
+      "start": 810,
+      "text": "Hemos terminado las series. Descansa boca arriba, con los pies apoyados."
+    },
+    {
+      "start": 826,
+      "text": "Suelta el aire despacio. Relaja las manos y los hombros."
+    },
+    {
+      "start": 844,
+      "text": "Cuando estés listo, gira de lado e incorpórate con calma. No hay prisa."
+    },
+    {
+      "start": 863,
+      "text": "Tómate el tiempo que necesites antes de volver a levantarte."
+    },
+    {
+      "start": 880,
+      "text": "Has terminado la sesión. ¿Qué ejercicio te ha resultado más cómodo?"
+    },
+    {
+      "start": 891,
+      "text": "Gracias por entrenar conmigo. Hasta la próxima."
+    }
+  ]
+}

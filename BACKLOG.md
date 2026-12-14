@@ -14,13 +14,13 @@ Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicional
 
 ## Orquestación (PR dependiente)
 
-Diagnóstico del 14/12/2026 en GEEKOM: existe `projects`, falta `proyectos` y no se encontró el esquema `ai_media_factory` en `projects`. Confirmar destino antes de aprovisionar.
+Último inventario de solo lectura previo a la consolidación en Atlantis: projects.ai_media_factory ya contiene siete tablas. No se encontró amf_runtime. Revalidar antes de desplegar.
 
 - [x] Implementar base de cola, API, web, Compose, workflows n8n y reparto de agentes.
-- [ ] P0 Revisar permisos reales y copia de seguridad antes de crear projects.ai_media_factory.
+- [ ] P0 Revisar permisos y cobertura de backup del esquema existente projects.ai_media_factory antes de modificarlo.
 - [x] Probar API, cola y render CPU con amf_runtime en amf_test temporal.
 - [x] Preparar cronómetro de siete días en channels/MuscleInFrames/routines/.
-- [ ] P0 Revisar ejercicios y transiciones del piloto de hombros, completar tomas y montar 15 min en 16:9.
+- [ ] P0 Revisión profesional de ejercicios y transiciones de ambos pilotos de 15 minutos.
 - [ ] P0 Instalar servicios en GEEKOM con autorización y ejecutar smoke test desde n8n y web.
 - [ ] P1 Activar actualizaciones de main revisado tras prueba de rollback (Komodo o systemd, no ambos).
 - [ ] P0 Ampliar timeline, QA y licencias antes de marcar READY.
@@ -39,3 +39,8 @@ Diagnóstico del 14/12/2026 en GEEKOM: existe `projects`, falta `proyectos` y no
 - [x] Seis animaciones de revisión V3 en Atlantis. Sentadilla sin peso, elevaciones laterales y press de hombros con dos mancuernas en ambos personajes.
 - [ ] Esperar la revisión de estas tres acciones antes de ampliar la biblioteca. Revisión profesional de técnica pendiente.
 - [x] Movimiento de las tres pruebas aceptado visualmente por el usuario. Añadido marcado muscular ilustrativo en ambos personajes. Revisión técnica pendiente.
+
+## Montaje Linux en Atlantis
+- [x] Consolidar Hombros y Full Body en dos recetas y un generador común de 15 minutos.
+- [x] Preparar biblioteca con huellas SHA-256 y probar voz, montaje y mezcla en Linux sin GPU ni red.
+- [ ] Preparar la integración con la cola y la validación en GEEKOM en una fase posterior. La API actual solo acepta render_curl_demo.

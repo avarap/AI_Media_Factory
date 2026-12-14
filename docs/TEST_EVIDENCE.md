@@ -111,3 +111,16 @@ Archivo ZIP local con CRC verificado y SHA-256 de los MP4 y escenas. Siete prueb
 existentes superadas. Sin validación biomecánica, CI, despliegue ni publicación.
 
 Fase 6 con resaltado muscular. Atlantis, Cycles CUDA. Comparados los 222 canales alfa con los originales, cero píxeles distintos. Color visible en todas las poses. Revisadas muestras de los tres movimientos. Decodificación FFmpeg completa de 9 MP4 de 216 cuadros y uno de 648. ZIP verificado. El tríceps queda casi oculto en la vista frontal del press. Revisión profesional pendiente.
+
+## 2026-12-14 · Montaje de 15 minutos en Atlantis
+
+Ejecución con Docker Desktop Linux, imagen local amf-longform:v1, entorno descrito en [LONGFORM.md](LONGFORM.md). Dos trabajos concurrentes con tope individual de 6 CPU y 4 GiB. Las pruebas preliminares también compartieron recursos. Duraciones internas con verificación, sin construcción de imagen ni render 3D. Sin acceso a GEEKOM ni ejecución en CI.
+
+| Receta | Tiempo | Frases | LUFS integrados | Pico real dBTP | SHA-256 del MP4 |
+|---|---:|---:|---:|---:|---|
+| hombros | 116,64 s | 50 | -22,1 | -2,4 | e6e7cb5f9d21a60386efef52ae608f064ed05da8abd3b740176b7005ac5ab580 |
+| fullbody | 141,57 s | 62 | -20,9 | -2,5 | 55fcddf17008a76f3ba7d6b3d3ea40204fc9ba2791736fc5c00def0956a5ec7b |
+
+Biblioteca 7ede7e483f8ef17a37f0c437e342bdcc9ef42c6dfaf2fea4ab8b57149231ffcc. Resultados locales en out/longform/runs/{hombros,fullbody}-v1/. Ambas sesiones tienen 900 segundos y 21 600 fotogramas H.264, 720p24, AAC estéreo. Decodificación completa y hash de vídeo idéntico al maestro de cada ejecución. Comparación de SRT normalizando saltos de línea frente a Windows, 112 de 112 entradas iguales incluyendo tiempos. Inspección de ocho fotogramas de cada vídeo y medición ebur128. No se verificó la locución completa de oído. Siguen en DRAFT.
+
+Pruebas locales con unittest de longform (4), Blender V3 (3), Node del cronograma semanal y Ruff. Ocho pruebas de servicio y render en Compose temporal de Atlantis, incluida la integración con PostgreSQL 16. Se retiraron los contenedores de prueba.

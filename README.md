@@ -38,6 +38,10 @@ La referencia actual es [V3 por capas](channels/MuscleInFrames/blender/V3.md). L
 anteriores se mantienen para reproducir resultados. V3 es una elección estética y sigue pendiente
 la aprobación editorial y técnica.
 
+## Vídeos largos en Docker Linux
+
+El [generador de Hombros y Full Body](docs/LONGFORM.md) usa las placas V3 ya renderizadas y genera voz española, SRT, reloj, maestro, mezcla y manifiesto. Se ejecuta por separado del worker de demostración.
+
 ## Rutinas de 15 minutos
 
 Abrir [el ensayo de tiempos](channels/MuscleInFrames/routines/preview.html) en un navegador local. Incluye siete borradores, dos vueltas de cuatro bloques y selector de material. Jueves y domingo son sin carga en ambos modos. El ensayo carece de animaciones y audio. Validar las transiciones, el equipo disponible y la técnica antes de grabar.

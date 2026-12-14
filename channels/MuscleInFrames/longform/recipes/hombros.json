@@ -1,0 +1,332 @@
+{
+  "title": "Hombros",
+  "blocks": [
+    {
+      "scene": "introShoulders",
+      "seconds": 30,
+      "title": "HOMBROS    /    PRINCIPIANTE"
+    },
+    {
+      "scene": "walk",
+      "seconds": 110,
+      "title": "CALENTAMIENTO"
+    },
+    {
+      "scene": "roll",
+      "seconds": 30,
+      "title": "CALENTAMIENTO"
+    },
+    {
+      "scene": "again",
+      "seconds": 40,
+      "title": "CALENTAMIENTO"
+    },
+    {
+      "scene": "freepress",
+      "seconds": 60,
+      "title": "ENSAYO    /    PRESS"
+    },
+    {
+      "scene": "freelateral",
+      "seconds": 40,
+      "title": "ENSAYO    /    ELEVACIÓN"
+    },
+    {
+      "scene": "ready",
+      "seconds": 20,
+      "title": "PREPARACIÓN"
+    },
+    {
+      "scene": "freepress",
+      "seconds": 40,
+      "title": "1 / 2     •     PRESS"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "freelateral",
+      "seconds": 40,
+      "title": "1 / 2     •     ELEVACIÓN LATERAL"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "press",
+      "seconds": 40,
+      "title": "1 / 2     •     PRESS"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "lateral",
+      "seconds": 40,
+      "title": "1 / 2     •     ELEVACIÓN LATERAL"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "freepress",
+      "seconds": 40,
+      "title": "2 / 2     •     PRESS"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "freelateral",
+      "seconds": 40,
+      "title": "2 / 2     •     ELEVACIÓN LATERAL"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "press",
+      "seconds": 40,
+      "title": "2 / 2     •     PRESS"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "lateral",
+      "seconds": 40,
+      "title": "2 / 2     •     ELEVACIÓN LATERAL"
+    },
+    {
+      "scene": "rest",
+      "seconds": 20,
+      "title": "PAUSA"
+    },
+    {
+      "scene": "cool",
+      "seconds": 70,
+      "title": "VUELTA A LA CALMA"
+    },
+    {
+      "scene": "finish",
+      "seconds": 20,
+      "title": "HOMBROS    /    FIN"
+    }
+  ],
+  "speech": [
+    {
+      "start": 1,
+      "text": "Hoy trabajamos los hombros. Quince minutos, a tu ritmo."
+    },
+    {
+      "start": 7,
+      "text": "Vamos a practicar el empuje hacia arriba y las elevaciones laterales."
+    },
+    {
+      "start": 14,
+      "text": "Sigue a la izquierda sin peso, o a la derecha con dos mancuernas ligeras."
+    },
+    {
+      "start": 22,
+      "text": "Si notas dolor o mareo, para. Puedes pausar el vídeo cuando quieras."
+    },
+    {
+      "start": 30,
+      "text": "Deja las mancuernas en el suelo, fuera de tu paso. Empieza a caminar en el sitio."
+    },
+    {
+      "start": 55,
+      "text": "Deja que los brazos se balanceen de forma natural."
+    },
+    {
+      "start": 82,
+      "text": "Mantén un paso cómodo mientras calentamos."
+    },
+    {
+      "start": 110,
+      "text": "Sigue caminando. Afloja las manos y respira con calma."
+    },
+    {
+      "start": 141,
+      "text": "Ahora, haz círculos pequeños con los hombros hacia atrás."
+    },
+    {
+      "start": 155,
+      "text": "Cambia el sentido de los círculos, sin forzar."
+    },
+    {
+      "start": 171,
+      "text": "Vuelve a la marcha suave. Relaja el cuello."
+    },
+    {
+      "start": 197,
+      "text": "Nos quedan dos minutos de preparación. Vamos a ensayar los dos gestos."
+    },
+    {
+      "start": 210,
+      "text": "Detén la marcha. Sin peso, empieza con los codos flexionados."
+    },
+    {
+      "start": 222,
+      "text": "Sube las manos despacio y vuelve a la posición inicial."
+    },
+    {
+      "start": 245,
+      "text": "Haz unas pocas repeticiones. Descansa cuando lo necesites."
+    },
+    {
+      "start": 270,
+      "text": "Ahora abre los brazos hacia los lados, sin peso."
+    },
+    {
+      "start": 286,
+      "text": "Mantén los codos ligeramente flexionados. Baja con control."
+    },
+    {
+      "start": 310,
+      "text": "Descansa y prepárate. Haremos dos vueltas de cuatro bloques."
+    },
+    {
+      "start": 319,
+      "text": "Cuarenta segundos para practicar y veinte de descanso. No tienes que seguir cada repetición."
+    },
+    {
+      "start": 330,
+      "text": "Primera vuelta. Empuje hacia arriba, sin carga."
+    },
+    {
+      "start": 345,
+      "text": "Suelta el aire al subir. Toma aire al bajar."
+    },
+    {
+      "start": 363,
+      "text": "Termina con calma."
+    },
+    {
+      "start": 370,
+      "text": "Descansa. A continuación, elevaciones laterales sin peso."
+    },
+    {
+      "start": 390,
+      "text": "Abre los brazos hasta donde estés cómodo, como máximo a la altura de los hombros."
+    },
+    {
+      "start": 409,
+      "text": "Evita subir los hombros hacia las orejas."
+    },
+    {
+      "start": 430,
+      "text": "Descansa. Para el siguiente empuje puedes usar mancuernas ligeras, o seguir sin ellas."
+    },
+    {
+      "start": 450,
+      "text": "Empieza cuando estés listo. Mantén las muñecas alineadas con los antebrazos."
+    },
+    {
+      "start": 470,
+      "text": "Evita arquear la espalda. Si pierdes el control, deja el peso."
+    },
+    {
+      "start": 490,
+      "text": "Pausa. Vamos a abrir los brazos hacia los lados."
+    },
+    {
+      "start": 510,
+      "text": "Elevaciones laterales. Elige la opción que mejor controles."
+    },
+    {
+      "start": 529,
+      "text": "Sin impulso. Dedica tanto tiempo a bajar como a subir."
+    },
+    {
+      "start": 550,
+      "text": "Deja las mancuernas con cuidado. Ya has completado la primera vuelta."
+    },
+    {
+      "start": 562,
+      "text": "Si necesitas más descanso, pausa aquí."
+    },
+    {
+      "start": 570,
+      "text": "Segunda vuelta. Volvemos al empuje sin peso."
+    },
+    {
+      "start": 590,
+      "text": "Mantén la mirada al frente y respira con naturalidad."
+    },
+    {
+      "start": 610,
+      "text": "Descansa. Seguimos sin peso para las elevaciones laterales."
+    },
+    {
+      "start": 630,
+      "text": "Abre los brazos despacio. Puedes hacer el recorrido más corto."
+    },
+    {
+      "start": 652,
+      "text": "Busca un movimiento suave, sin balancear el cuerpo."
+    },
+    {
+      "start": 670,
+      "text": "Descansa. Quedan dos bloques. Las mancuernas siguen siendo opcionales."
+    },
+    {
+      "start": 690,
+      "text": "Último empuje. Sube con control, sin inclinarte hacia atrás."
+    },
+    {
+      "start": 711,
+      "text": "Si cuesta mantener la técnica, termina la serie aquí."
+    },
+    {
+      "start": 730,
+      "text": "Descansa los brazos. Nos queda una serie de elevaciones laterales."
+    },
+    {
+      "start": 750,
+      "text": "Último bloque. Mantén una ligera flexión de los codos."
+    },
+    {
+      "start": 772,
+      "text": "Baja despacio. Puedes parar antes de que termine el tiempo."
+    },
+    {
+      "start": 790,
+      "text": "Se acabaron las series. Deja las mancuernas en un lugar seguro."
+    },
+    {
+      "start": 810,
+      "text": "Camina despacio en el sitio y deja que los brazos se relajen."
+    },
+    {
+      "start": 837,
+      "text": "Reduce el paso poco a poco. Respira con calma."
+    },
+    {
+      "start": 862,
+      "text": "Si lo necesitas, sigue caminando suavemente después del vídeo."
+    },
+    {
+      "start": 880,
+      "text": "Sesión completada. Recuerda qué variante te ha permitido moverte con más control."
+    },
+    {
+      "start": 892,
+      "text": "Gracias por entrenar conmigo. Hasta la próxima."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+**
+!infra/docker/requirements-longform.txt
+!channels/MuscleInFrames/longform/**/*.py
+!channels/MuscleInFrames/longform/recipes/*.json
+**/__pycache__/**
+channels/MuscleInFrames/longform/tests/**
