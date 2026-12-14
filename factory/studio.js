@@ -23,7 +23,7 @@ const moves={
  lateral:['Elevación lateral','Hombros','#fbefcf','Hombros','Abre los brazos sin superar la altura de los hombros.']};
 const optional=id=>['press','row','lateral'].includes(id);
 const initial={title:'Full Body',moves:['squat','row','wall','press','bridge'],work:40,rest:20,music:true};
-let draft=structuredClone(initial),filter='Todos',token='',timer,toastTimer,dragIndex,blobUrl,requestKey,submitting=false;
+let draft=structuredClone(initial),filter='Todos',connected=false,timer,toastTimer,dragIndex,blobUrl,requestKey,submitting=false;
 try{const d=JSON.parse(localStorage.getItem('mif-studio-1'));if(d&&Array.isArray(d.moves)&&d.moves.every(id=>Object.hasOwn(moves,id)))draft=d}catch{}
 function save(){try{localStorage.setItem('mif-studio-1',JSON.stringify(draft))}catch{}requestKey=null}
 function toast(text){clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=text;toastTimer=setTimeout(()=>$('toast').hidden=true,3600)}
@@ -107,19 +107,41 @@ $('presets').onclick=()=>{
  }
 };
 async function api(path,body){
- const r=await fetch('/v1/jobs'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
- if(!r.ok){if(r.status===401){token='';state()}throw Error(({401:'Token incorrecto. Revisa el acceso.',422:'Comprueba el nombre y los tiempos.',409:'La clave corresponde a otra rutina.'})[r.status]||'No se pudo completar la petición ('+r.status+').')}
+ const r=await fetch('/v1/jobs'+path,{cache:'no-store',method:body?'POST':'GET',headers:{'X-AMF-Studio':'1','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+ if(!r.ok){if(r.status===401){disconnect()}throw Error(({401:'Sesión caducada. Vuelve a conectar.',422:'Comprueba el nombre y los tiempos.',409:'La clave corresponde a otra rutina.'})[r.status]||'No se pudo completar la petición ('+r.status+').')}
  return r
 }
-function state(){$('access').innerHTML=icon('lock')+(token?'Conectado':'Acceso')}
-function authenticate(next){
- if(token){next();return}
- const c=show('Acceso a GEEKOM');
- c.innerHTML='<form><p class="help">Introduce el token privado de producción. Solo se conserva en esta pestaña hasta recargar.</p><input required class="field" placeholder="Token de acceso" aria-label="Token de acceso" type="password" autocomplete="off"><p role="alert"></p><button class="primary">Conectar</button></form>';
- const input=c.querySelector('input');input.focus();
- c.firstChild.onsubmit=async e=>{e.preventDefault();token=input.value.trim();try{await api('');state();closeModal();setTimeout(next,20)}catch(err){token='';c.querySelector('[role=alert]').textContent=err.message}}
+function disconnect(){connected=false;state();home();$('jobs').replaceChildren()}
+async function session(method,secret){
+ const headers={'X-AMF-Studio':'1'};
+ if(secret)headers.Authorization='Bearer '+secret;
+ const r=await fetch('/v1/session',{method,headers,cache:'no-store'});
+ if(!r.ok)throw Error(r.status===401?'Token incorrecto.':'No se pudo actualizar la sesión.');
+ connected=(await r.json()).connected;
+ state()
 }
-$('access').onclick=()=>{if(!token)return authenticate(()=>toast('Acceso verificado'));show('Sesión de producción').append(button('Desconectar',()=>{token='';state();home();$('jobs').replaceChildren();closeModal()},'primary'))};
+function state(){$('access').innerHTML=icon('lock')+(connected?'Conectado':'Acceso')}
+function authenticate(next){
+ if(connected){next();return}
+ const c=show('Acceso a GEEKOM');
+ c.innerHTML='<form><p class="help">Introduce el token privado de producción. La sesión durará hasta 7 días en este navegador. En equipos compartidos, cierra la sesión al terminar.</p><input required class="field" placeholder="Token de acceso" aria-label="Token de acceso" type="password" autocomplete="off"><p role="alert"></p><button class="primary">Conectar</button></form>';
+ const input=c.querySelector('input');input.focus();
+ c.firstChild.onsubmit=async e=>{
+  e.preventDefault();
+  const submit=c.querySelector('button');submit.disabled=true;
+  const secret=input.value.trim();input.value='';
+  try{await session('POST',secret);closeModal();setTimeout(next,20)}
+  catch(err){c.querySelector('[role=alert]').textContent=err.message}
+  finally{submit.disabled=false}
+ }
+}
+$('access').onclick=()=>{
+ if(!connected)return authenticate(()=>toast('Acceso verificado'));
+ show('Sesión de producción').append(button('Cerrar sesión',async()=>{
+  try{await session('DELETE');disconnect();closeModal()}
+  catch(err){closeModal();toast(err.message)}
+ },'primary'))
+};
 function home(){clearTimeout(timer);$('studio').hidden=false;$('productions').hidden=true;$('create').classList.add('active');$('history').classList.remove('active')}
 $('create').onclick=home;
 function historyPage(){$('studio').hidden=true;$('productions').hidden=false;$('create').classList.remove('active');$('history').classList.add('active');refresh()}
@@ -170,3 +192,9 @@ async function refresh(){
 $('refresh').onclick=refresh;
 fetch('/ready').then(r=>{if(r.ok)$('host').classList.add('online')}).catch(()=>{});
 cards();fill();
+
+for(const id of ['access','history','generate'])$(id).disabled=true;
+session('GET').catch(()=>toast('No se pudo comprobar la sesión.')).finally(()=>{
+ for(const id of ['access','history','generate'])$(id).disabled=false;
+ render()
+});

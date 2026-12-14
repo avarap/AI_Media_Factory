@@ -1,10 +1,12 @@
 import os
 import secrets
+from threading import Lock
+from time import monotonic
 from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
@@ -16,12 +18,70 @@ app = FastAPI(title="AMF internal API", docs_url=None, redoc_url=None, openapi_u
 ROOT = Path(os.environ.get("AMF_OUTPUT_DIR", "/app/out")).resolve()
 
 
-def authorize(authorization: str = Header(default="")):
+COOKIE = "amf_studio"
+TTL = 7 * 86400
+sessions: dict[str, float] = {}
+lock = Lock()
+
+
+def bearer(authorization: str):
     token = os.environ.get("AMF_API_TOKEN", "")
     if len(token) < 32:
         raise HTTPException(503, "API token not configured")
     if not secrets.compare_digest(authorization.encode(), ("Bearer " + token).encode()):
         raise HTTPException(401, "Unauthorized")
+
+
+def studio_request(request: Request):
+    # Custom header requires a preflight across origins. No CORS is enabled.
+    if request.headers.get("X-AMF-Studio") != "1":
+        raise HTTPException(403, "Studio header required")
+
+
+def valid_session(request: Request):
+    with lock:
+        return sessions.get(request.cookies.get(COOKIE, ""), 0) > monotonic()
+
+
+def authorize(request: Request, authorization: str = Header(default="")):
+    if authorization:
+        return bearer(authorization)
+    if not valid_session(request):
+        raise HTTPException(401, "Unauthorized")
+    studio_request(request)
+
+
+@app.post("/v1/session", dependencies=[Depends(studio_request)])
+def login(request: Request, response: Response, authorization: str = Header(default="")):
+    bearer(authorization)
+    sid = secrets.token_urlsafe(32)
+    with lock:
+        now = monotonic()
+        sessions.pop(request.cookies.get(COOKIE, ""), None)
+        for key in list(sessions):
+            if sessions[key] <= now:
+                del sessions[key]
+        if len(sessions) >= 128:
+            raise HTTPException(429, "Session limit")
+        sessions[sid] = now + TTL
+    response.set_cookie(COOKIE, sid, max_age=TTL, httponly=True, samesite="strict",
+                        secure=request.url.scheme == "https", path="/v1")
+    response.headers["Cache-Control"] = "no-store"
+    return {"connected": True}
+
+
+@app.get("/v1/session", dependencies=[Depends(studio_request)])
+def session_status(request: Request, response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    return {"connected": valid_session(request)}
+
+
+@app.delete("/v1/session", dependencies=[Depends(studio_request)])
+def logout(request: Request, response: Response):
+    with lock:
+        sessions.pop(request.cookies.get(COOKIE, ""), None)
+    response.delete_cookie(COOKIE, path="/v1", httponly=True, samesite="strict")
+    return {"connected": False}
 
 
 class DemoRequest(BaseModel):

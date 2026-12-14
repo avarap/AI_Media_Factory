@@ -8,6 +8,40 @@ from uuid import uuid4
     os.getenv("AMF_TEST_SERVICE"), "requires service dependencies and httpx"
 )
 class ApiTest(unittest.TestCase):
+    def test_browser_session(self):
+        from fastapi.testclient import TestClient
+        from factory.api import app, COOKIE, TTL
+
+        url = "/v1/session"
+        token = "z" * 32
+        headers = {"Authorization": "Bearer " + token}
+        client = TestClient(app, headers={"X-AMF-Studio": "1"})
+        with patch.dict(os.environ, {"AMF_API_TOKEN": token}), patch(
+            "factory.api.db.recent", return_value=[]
+        ):
+            self.assertFalse(client.get(url).json()["connected"])
+            self.assertEqual(client.post(url).status_code, 401)
+            response = client.post(url, headers=headers)
+            cookie = response.headers["set-cookie"]
+            self.assertNotIn(token, cookie)
+            for flag in ["HttpOnly", "SameSite=strict", f"Max-Age={TTL}", "Path=/v1"]:
+                self.assertIn(flag, cookie)
+            sid = client.cookies[COOKIE]
+            self.assertTrue(client.get(url).json()["connected"])
+            self.assertEqual(client.get("/v1/jobs").status_code, 200)
+            other = TestClient(app, cookies={COOKIE: sid})
+            self.assertEqual(other.delete(url).status_code, 403)
+            self.assertEqual(other.get("/v1/jobs").status_code, 403)
+            self.assertFalse(client.delete(url).json()["connected"])
+            self.assertNotIn(COOKIE, client.cookies)
+            other.headers["X-AMF-Studio"] = "1"
+            self.assertEqual(other.get("/v1/jobs").status_code, 401)
+            with patch("factory.api.monotonic", return_value=0):
+                client.post(url, headers=headers)
+            with patch("factory.api.monotonic", return_value=TTL):
+                self.assertEqual(client.get("/v1/jobs").status_code, 401)
+            client.delete(url)
+
     def test_auth_validation_and_enqueue(self):
         from fastapi.testclient import TestClient
 
