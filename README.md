@@ -1,5 +1,7 @@
 # AI Media Factory
 
+[Abrir MuscleInFrames en GEEKOM](http://192.168.1.6:8091/) desde la LAN o desde Homepage → Desarrollo e IA. Pulsa una animación para verla y usa + para añadirla. Ajusta el orden y los tiempos o elige una plantilla de 15 minutos. Para generar y consultar producciones, consulta la [guía de acceso](docs/DEPLOY_FACTORY.md).
+
 ## Estructura
 
 - [MuscleInFrames](channels/MuscleInFrames/) contiene Blender V3, el renderer CPU y la marca local en brand/.

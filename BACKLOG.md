@@ -1,5 +1,8 @@
 # Sprint inicial — 2026-12-14
 
+- [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.
+- [ ] Revisar el estudio con el usuario antes de integrar n8n.
+
 - [x] Implementar renderer CPU original, demo vertical y validación técnica.
 - [x] Prototipo lateral de curl con trayectoria visible y revisión de tres poses en Atlantis.
 - [ ] P0 Validar agarre en vista 3/4 y técnica con un profesional. No publicar la demo.

@@ -10,13 +10,15 @@ En el servidor, comprobar la versión antes de operar. No imprimir los archivos 
     docker compose -f "code/$AMF_RELEASE/infra/docker/compose.workouts.yml" ps
     curl -fsS http://127.0.0.1:8091/ready
 
-Desde Atlantis, usar un túnel SSH local y abrir http://127.0.0.1:8091 en el navegador mientras esté activo.
+La versión aa9fa1e751df escucha en 127.0.0.1 y 192.168.1.6 por el puerto 8091. Homepage enlaza el estudio desde Desarrollo e IA. La biblioteca y el editor se pueden consultar en la LAN. El token de generación e historial se conserva en memoria hasta recargar. HTTP en la LAN transmite el token sin cifrar. Para protegerlo desde Atlantis, usar el túnel SSH y abrir http://127.0.0.1:8091 mientras esté activo.
 
     ssh -N -L 127.0.0.1:8091:127.0.0.1:8091 geekom
 
 El operador autorizado obtiene el token en el servidor desde api.env por un canal privado. No incluirlo en enlaces, tickets ni capturas. db.env está reservado a la conexión de los servicios. Ambos archivos tienen modo 600. amf_service hereda los permisos del grupo amf_runtime sin LOGIN. El rol de servicio carece de permisos de aprobación sobre episodios.
 
-La interfaz permite crear un borrador de curl, Full Body u Hombros. La API ofrece POST /v1/jobs/workout/fullbody y POST /v1/jobs/workout/hombros con idempotency_key. Usar una clave nueva por producción y repetirla solo para reintentos del mismo trabajo. GET /v1/jobs/{id}/preview sirve el MP4 del intento aceptado. La salida queda en production/exports por UUID y por intento. La biblioteca se monta en modo lectura desde library/releases/v3-7ede7e48. Solo hay un worker. Las rutinas largas usan un plazo de 20 minutos con proceso de hasta 17 min 30 s.
+El estudio ofrece rutinas personalizadas mediante POST /v1/jobs/custom y plantillas mediante POST /v1/jobs/workout/fullbody y POST /v1/jobs/workout/hombros. Usar una idempotency_key nueva por producción y repetirla solo para reintentos del mismo trabajo. GET /v1/jobs/{id}/preview sirve el MP4 del intento aceptado. La salida queda en production/exports por UUID y por intento. La biblioteca se monta en modo lectura desde library/releases/v3-7ede7e48. Solo hay un worker. Las rutinas largas usan un plazo de 20 minutos con proceso de hasta 17 min 30 s.
+
+Tras la migración 002, aplicar 003_studio.sql con copia verificada antes de iniciar el estudio en instalaciones nuevas. En GEEKOM ya está aplicada. Añade recipe JSONB y admite workout_custom sin cambiar permisos. Conservar el esquema si hay borradores personalizados.
 
 Para reconstruir en un nuevo host, validar la biblioteca y construir primero la imagen de [montaje](LONGFORM.md) etiquetada amf-longform:v1. Compilar Dockerfile.workouts con contexto raíz y etiqueta amf-workouts correspondiente al commit. La migración 002_workouts.sql requiere transacción, revisión del esquema y copia previa. Ya está aplicada en GEEKOM. No repetirla. Las instalaciones nuevas deben pasar también por 001_core.sql y el aprovisionamiento de roles y secretos antes del arranque.
 

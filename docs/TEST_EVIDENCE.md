@@ -1,5 +1,11 @@
 # Evidencia de ejecución — 2026-12-14
 
+## Estudio aa9fa1e751df
+
+GEEKOM completó Circuito inicial al primer intento en 55 s. La API devolvió HTTP 200 y 31 016 580 bytes en estado DRAFT. SHA-256 verificado también en Atlantis `b16a928dd2bbfb4647a3c7feeefba28230ab1200f81b1b270bd5baca7c2901dc`. FFmpeg identificó 12 minutos, H.264 1280×720 a 24 fps y AAC estéreo a 48 kHz. Se revisaron fotogramas de calentamiento, trabajo y cierre.
+
+Homepage devolvió la tarjeta en Desarrollo e IA. En navegador se verificaron las seis fichas, la vista de remo y la solicitud de acceso al generar. La generación autenticada se probó por API.
+
 Commit del renderer: e5fa8481c1fd7b927351ac46034a347dc016d044.
 
 Prueba en entorno Linux de ChatGPT, no GEEKOM ni Docker. Se copiaron render.py y tests/test_render.py desde el contenido de la rama y se verificaron hashes Git de ambos archivos contra el árbol remoto:
