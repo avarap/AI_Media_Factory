@@ -10,3 +10,11 @@
 - [ ] P2 Otros nichos y panel.
 
 Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicionales; RTX opcional después. No se han importado datasets o videos de terceros. La prueba funcional no equivale a aprobación editorial o biomecánica.
+
+## Orquestación (PR dependiente)
+
+- [x] Implementar base de cola, API, web, Compose, workflows n8n y reparto de agentes.
+- [ ] P0 Validar integración PostgreSQL en amf_test y roles/esquema proyectos.ai_media_factory; revisar PR.
+- [ ] P0 Instalar servicios en GEEKOM con autorización y ejecutar smoke test desde n8n y web.
+- [ ] P1 Activar actualizaciones de main revisado tras prueba de rollback (Komodo o systemd, no ambos).
+- [ ] P0 Ampliar timeline, QA y licencias antes de marcar READY.

@@ -1,0 +1,41 @@
+services:
+  amf-api:
+    image: amf-service:${AMF_RELEASE:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
+      AMF_API_TOKEN: ${AMF_API_TOKEN:?set AMF_API_TOKEN}
+      AMF_OUTPUT_DIR: /app/out
+    user: "${AMF_UID:-1000}:${AMF_GID:-1000}"
+    volumes:
+      - "${AMF_OUTPUT_HOST:-./out}:/app/out:ro"
+    ports:
+      - "127.0.0.1:${AMF_WEB_PORT:-8091}:8000"
+    networks: [default, amf_shared]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=5)"]
+      interval: 15s
+      timeout: 7s
+      retries: 5
+      start_period: 15s
+  amf-worker:
+    image: amf-service:${AMF_RELEASE:-local}
+    command: ["python","-m","factory.worker"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
+      AMF_OUTPUT_DIR: /app/out
+    user: "${AMF_UID:-1000}:${AMF_GID:-1000}"
+    volumes:
+      - "${AMF_OUTPUT_HOST:-./out}:/app/out"
+    networks: [default, amf_shared]
+    restart: unless-stopped
+    depends_on:
+      amf-api:
+        condition: service_healthy
+networks:
+  amf_shared:
+    external: true
+    name: ${AMF_NETWORK:-amf_shared}
