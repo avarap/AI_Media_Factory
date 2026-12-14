@@ -1,0 +1,14 @@
+# Skills de AI Media Factory
+
+Lee AGENTS.md y BACKLOG.md primero. Carga únicamente las skills relevantes para la tarea, en este orden si corresponde:
+
+| Skill | Cuándo usarla |
+|---|---|
+| sprint-coordination | Inicio de cada ejecución, cambios y PRs |
+| fitness-content | Diseño de rutinas y guiones |
+| visual-production | Personajes, animaciones, render y QA técnico |
+| audio-licensing | Voz, música, Suno y subtítulos |
+| publishing-qa | Revisión previa a publicación y monetización |
+| audience-analytics | Experimentos y decisiones según resultados |
+
+Estas skills son instrucciones versionadas para agentes que tengan acceso al repo; no se instalan automáticamente en ChatGPT, Claude o Hermes. No requieren credenciales. Mantenerlas cortas, actualizar únicamente cuando exista un fallo o mejora demostrable.
