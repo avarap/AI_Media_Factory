@@ -11,6 +11,7 @@ services:
       - ./test-role.sql:/docker-entrypoint-initdb.d/dedicated-role.sql:ro
       - ../database/grants.sql:/docker-entrypoint-initdb.d/grants.sql:ro
       - ../database/migrations/002_workouts.sql:/docker-entrypoint-initdb.d/workouts.sql:ro
+      - ../database/migrations/003_studio.sql:/docker-entrypoint-initdb.d/zstudio.sql:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "amf_test"]
       interval: 2s

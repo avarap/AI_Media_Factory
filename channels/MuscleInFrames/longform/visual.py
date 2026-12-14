@@ -46,7 +46,7 @@ def plate(library, move, k, i):
         return img.convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
 
 
-def draw(mode, k, library, title):
+def draw(mode, k, library, title, recipe):
     def text(x, y, s, size=24, color=dark, anchor="lm"):
         d.text((x, y), s, font=font(size), fill=color, anchor=anchor)
 
@@ -111,9 +111,9 @@ def draw(mode, k, library, title):
                 "steps",
             ),
             "ready": (
-                "OCHO BLOQUES",
+                "ANTES DE EMPEZAR",
                 "Prepárate",
-                "40 s de trabajo por bloque",
+                "Respira y prepara el espacio",
                 "rest",
             ),
             "cool": (
@@ -130,7 +130,7 @@ def draw(mode, k, library, title):
                 "circle",
             ),
             "finish": (
-                "15 MIN   /   " + title.upper(),
+                title.upper(),
                 "Sesión completada",
                 "Gracias por entrenar conmigo",
                 "end",
@@ -160,6 +160,8 @@ def draw(mode, k, library, title):
             d.ellipse((u - 17, v - 17, u + 17, v + 17), fill=teal)
         else:
             d.line([(923, 330), (980, 385), (1078, 265)], fill=teal, width=21)
+            if not recipe.get("music", True):
+                return im.convert("RGB")
             text(70, 470, "Música   ·   Cipher — Kevin MacLeod (incompetech.com)", 21)
             text(70, 506, "CC BY 4.0   ·   creativecommons.org/licenses/by/4.0/", 20)
             text(
@@ -172,7 +174,7 @@ def draw(mode, k, library, title):
     return im.convert("RGB")
 
 
-def render(plan, library, title):
+def render(plan, library, title, recipe):
     for m in dict.fromkeys(b["scene"] for b in plan):
         n = 96 if m in spec else 48
         p = sp.Popen(
@@ -207,7 +209,11 @@ def render(plan, library, title):
         )
         for t in range(n):
             pic = draw(
-                m, round(min(t, 96 - t) * 0.75) if n == 96 else t, library, title
+                m,
+                round(min(t, 96 - t) * 0.75) if n == 96 else t,
+                library,
+                title,
+                recipe,
             )
             p.stdin.write(pic.tobytes())
 

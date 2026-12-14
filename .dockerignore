@@ -5,4 +5,7 @@
 !channels/MuscleInFrames/renderer/requirements.txt
 !infra/database/**
 !infra/docker/requirements-service.txt
+!channels/MuscleInFrames/longform/**/*.py
+!channels/MuscleInFrames/longform/recipes/*.json
+channels/MuscleInFrames/longform/tests/**
 **/__pycache__/

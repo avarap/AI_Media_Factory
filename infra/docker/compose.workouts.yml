@@ -15,8 +15,8 @@ services:
     <<: *service
     env_file: ["${AMF_ROOT:?}/db.env", "${AMF_ROOT:?}/api.env"]
     tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
-    volumes: ["${AMF_ROOT}/production/exports:/app/out:ro"]
-    ports: ["127.0.0.1:8091:8000"]
+    volumes: ["${AMF_ROOT}/production/exports:/app/out:ro", "${AMF_ROOT}/library/releases/v3-7ede7e48/plates:/previews:ro"]
+    ports: ["127.0.0.1:8091:8000","192.168.1.6:8091:8000"]
     healthcheck:
       test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=5)"]
       interval: 10s

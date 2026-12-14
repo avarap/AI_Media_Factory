@@ -1,17 +1,33 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Media Factory</title>
-<style>body{background:#101827;color:#e5edf6;font:16px system-ui;max-width:1000px;margin:40px auto;padding:16px}button,input{padding:10px;border-radius:6px;margin:6px;background:#23334a;color:inherit;border:1px solid #53677d}button{cursor:pointer}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #35445a;text-align:left}video{max-width:340px;width:100%;max-height:520px}small{color:#a7bacd}</style>
-<h1>AI Media Factory</h1><p>Cola de producción y previsualización. Todos los renders son borradores.</p>
-<label>Token de acceso <input type="password" id="token" autocomplete="off"></label>
-<button id="refresh">Actualizar</button><button id="create">Generar demo</button><button id="fullbody">Full Body 15 min</button><button id="hombros">Hombros 15 min</button><p id="message" role="status"></p>
-<table><thead><tr><th>Trabajo</th><th>Estado</th><th>Intentos</th><th>Vista previa</th></tr></thead><tbody id="rows"></tbody></table>
-<video id="preview" controls hidden></video><p><small>Acceso local. No se publica automáticamente en YouTube.</small></p>
-<script>
-const el=id=>document.getElementById(id);let blobUrl=null;
-async function api(path,options={}){const r=await fetch(path,{...options,headers:{Authorization:'Bearer '+el('token').value,'Content-Type':'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r}
-function msg(s){el('message').textContent=s}
-async function refresh(){try{const jobs=await(await api('/v1/jobs')).json();el('rows').replaceChildren();for(const j of jobs){const tr=document.createElement('tr');for(const v of [j.kind+" / "+j.id,j.state,j.attempts]){const td=document.createElement('td');td.textContent=v;tr.append(td)}const td=document.createElement('td');if(j.state==='succeeded'){const b=document.createElement('button');b.textContent='Ver';b.onclick=async()=>{try{const r=await api('/v1/jobs/'+j.id+'/preview');if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(await r.blob());el('preview').src=blobUrl;el('preview').hidden=false}catch(e){msg(e.message)}};td.append(b)}tr.append(td);el('rows').append(tr)}msg(jobs.length+' trabajos')}catch(e){msg(e.message)}}
-el('refresh').onclick=refresh;
-for(const id of ['create','fullbody','hombros']){
-let pendingKey=null;
-el(id).onclick=async()=>{el(id).disabled=true;try{pendingKey=pendingKey||'manual-'+crypto.randomUUID();await api(id==='create'?'/v1/jobs/render-demo':'/v1/jobs/workout/'+id,{method:'POST',body:JSON.stringify({idempotency_key:pendingKey})});pendingKey=null;await refresh()}catch(e){msg(e.message+'; reintentar conserva la clave')}finally{el(id).disabled=false}};}
-</script></html>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuscleInFrames · Estudio</title><link rel="stylesheet" href="/studio/studio.css"><script defer src="/studio/studio.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#6248eb"/><g stroke="white" stroke-width="4" stroke-linecap="round" transform="rotate(-36 21 21)"><path d="M7 19v4m5-9v14m18-14v14m5-9v4M13 21h16"/></g></svg>Muscle<span>InFrames</span></div>
+<nav><button class="active" id="create" data-icon="grid">Estudio</button><button id="history" data-icon="film">Producciones</button></nav>
+<div class="spacer"></div><small id="host"><i></i>GEEKOM</small><button class="line" id="access" data-icon="lock">Acceso</button>
+</div></header>
+<main class="wrap">
+<div id="studio">
+<section class="library">
+<div class="headline"><h1>Biblioteca de ejercicios</h1><span id="count"></span></div>
+<div class="tools"><label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Buscar ejercicio o músculo…" aria-label="Buscar ejercicio o músculo"></label>
+<select id="equipment" aria-label="Material"><option value="">Todo el material</option><option>Sin peso</option><option>Mancuernas</option></select></div>
+<div class="chips" id="filters"></div><div id="cards"></div>
+</section>
+<aside>
+<div class="top"><h2>Mi rutina</h2><strong id="duration"></strong></div>
+<div class="name"><input id="title" maxlength="32" aria-label="Nombre de la rutina" placeholder="Nombre de la rutina"><span data-icon="edit"></span></div>
+<div class="timing"><label>Trabajo<select id="work"></select></label><label>Descanso<select id="rest"></select></label></div>
+<div class="sub"><b id="summary"></b><button id="clear">Vaciar</button></div>
+<div id="sequence"></div>
+<div class="smallnote" id="note"></div>
+<div class="sound"><span data-icon="mic">Voz en español</span><label><input id="music" type="checkbox" checked>Música</label></div>
+<button id="generate" class="primary" data-icon="play">Generar vídeo</button>
+<button id="presets" class="text" data-icon="layers">Usar una plantilla</button>
+</aside>
+</div>
+<section id="productions" hidden><div class="top"><h1>Producciones</h1><button id="refresh" class="line" data-icon="refresh">Actualizar</button></div><div id="jobs"></div></section>
+</main>
+<dialog id="modal"><div class="top"><h2 id="heading"></h2><button aria-label="Cerrar" id="close" data-icon="x"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div></body></html>

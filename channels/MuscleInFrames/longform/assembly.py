@@ -24,6 +24,7 @@ def run(*args):
 
 
 def assemble(plan, captions):
+    total = sum(b["seconds"] for b in plan)
     ass = r"""[Script Info]
  ScriptType: v4.00+
  PlayResX: 1280
@@ -72,8 +73,8 @@ def assemble(plan, captions):
                 54,
                 "79FAC8" if (30 - s if t < 30 else t + secs - s) > 3 else "88B2FF",
             )
-            line(s, s + 1, 1175, 44, mm(900 - s) + " total", 23)
-            ass += f"Dialogue: 0,{tm(s)},{tm(s + 1)},A,,0,0,0,,{{\\an7\\pos(0,83)\\p1\\c&H79FAC8&}}m 0 0 l {int((s + 1) * 1280 / 900)} 0 {int((s + 1) * 1280 / 900)} 5 0 5\n"
+            line(s, s + 1, 1175, 44, mm(total - s) + " total", 23)
+            ass += f"Dialogue: 0,{tm(s)},{tm(s + 1)},A,,0,0,0,,{{\\an7\\pos(0,83)\\p1\\c&H79FAC8&}}m 0 0 l {int((s + 1) * 1280 / total)} 0 {int((s + 1) * 1280 / total)} 5 0 5\n"
         t += secs
 
     for a, b, caption in captions:
@@ -103,7 +104,8 @@ def assemble(plan, captions):
     )
 
 
-def mix(library):
+def mix(library, duration=900, music=True):
+    level = 0.26 if music else 0
     run(
         "-i",
         "master.mp4",
@@ -117,7 +119,7 @@ def mix(library):
         "chimes.wav",
         "-filter_complex",
         "[1:a]acompressor=threshold=0.1:ratio=3:attack=6:release=100:makeup=3.0,aresample=48000[v];"
-        "[2:a]aresample=48000,volume=0.26,afade=in:d=2,afade=out:st=893:d=7[m];"
+        f"[2:a]aresample=48000,volume={level},afade=in:d=2,afade=out:st={duration - 7}:d=7[m];"
         "[v][m][3:a]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.75:latency=1:level=0[a]",
         "-map",
         "0:v",

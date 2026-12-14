@@ -23,13 +23,13 @@ def synth(recipe, library):
     )
     tts = Kokoro.from_session(session, str(library / "voices-v1.0.bin"))
     rate = 24000
-    audio = np.zeros(rate * 900, dtype="float32")
+    audio = np.zeros(rate * recipe.get("duration", 900), dtype="float32")
     captions = []
     srt = []
     cues = recipe["speech"]
     for i, cue in enumerate(cues, 1):
         t, line = cue["start"], cue["text"]
-        limit = cues[i]["start"] if i < len(cues) else 900
+        limit = cues[i]["start"] if i < len(cues) else recipe.get("duration", 900)
         samples, sr = tts.create(line, voice="ef_dora", lang="es", speed=1.01)
         end = t + len(samples) / rate
         if (
@@ -51,7 +51,7 @@ def synth(recipe, library):
             x = np.arange(3600) / rate
             t = 0
             for b in recipe["blocks"]:
-                if 330 <= t <= 810:
+                if 330 <= t <= recipe.get("duration", 900) - 90:
                     for j in [3, 2, 1, 0]:
                         audio[(t - j) * rate : (t - j) * rate + 3600] = (
                             0.09
