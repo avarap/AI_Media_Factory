@@ -2,7 +2,7 @@ FROM amf-longform:v1
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 COPY infra/docker/requirements-service.txt .
 RUN pip install --no-cache-dir -r requirements-service.txt && pip check
-COPY channels/MuscleInFrames/renderer/render.py channels/MuscleInFrames/renderer/render.py
-COPY factory/ factory/
+COPY --chown=1000:1000 channels/MuscleInFrames/renderer/render.py channels/MuscleInFrames/renderer/render.py
+COPY --chown=1000:1000 factory/ factory/
 ENTRYPOINT []
 CMD ["uvicorn","factory.api:app","--host","0.0.0.0","--port","8000"]
