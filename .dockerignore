@@ -1,5 +1,8 @@
-.git
-.venv
-out
-__pycache__
-*.mp4
+**
+!factory/**
+!tests/**
+!channels/MuscleInFrames/renderer/render.py
+!channels/MuscleInFrames/renderer/requirements.txt
+!infra/database/**
+!infra/docker/requirements-service.txt
+**/__pycache__/

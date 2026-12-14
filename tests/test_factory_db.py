@@ -11,7 +11,7 @@ class QueueTest(unittest.TestCase):
         with db.connection() as conn:
             name=conn.execute('SELECT current_database() AS name').fetchone()['name']
             if name!='amf_test':
-                raise RuntimeError('Test requires disposable database named amf_test, never proyectos')
+                raise RuntimeError('Test requires disposable database named amf_test, never projects')
             conn.execute('TRUNCATE ai_media_factory.job_runs,ai_media_factory.jobs')
 
     def test_idempotent_enqueue_and_stale_lease(self):
@@ -35,3 +35,25 @@ class QueueTest(unittest.TestCase):
         self.assertNotEqual(second['lease_token'],first['lease_token'])
         self.assertFalse(self.db.finish(a['id'],first['lease_token'],result={'old':True}))
         self.assertTrue(self.db.finish(a['id'],second['lease_token'],result={'new':True}))
+
+    @unittest.skipUnless(os.getenv('AMF_TEST_RUNTIME_URL'), 'requires isolated runtime')
+    def test_worker_with_runtime_role(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from factory import worker
+
+        with TemporaryDirectory() as output, patch.dict(os.environ, {
+            'DATABASE_URL': os.environ['AMF_TEST_RUNTIME_URL']
+        }), patch.object(worker, 'ROOT', worker.Path(output)):
+            with self.db.connection() as conn:
+                row = conn.execute("""SELECT current_database() AS db, current_user AS role,
+                    has_table_privilege('ai_media_factory.episodes','UPDATE') AS approval""").fetchone()
+                self.assertEqual(row, {'db': 'amf_test', 'role': 'amf_runtime', 'approval': False})
+            queued = self.db.enqueue('worker-test')
+            job = self.db.claim()
+            self.assertEqual(queued['id'], job['id'])
+            result = worker.execute(job)
+            self.assertGreater(result['bytes'], 0)
+            self.assertEqual(result['editorial_state'], 'DRAFT')
+            self.assertFalse(result['publishable'])
+            self.assertTrue(self.db.finish(job['id'], job['lease_token'], result=result))

@@ -36,10 +36,10 @@ if command -v docker >/dev/null 2>&1 && docker info --format '{{.ServerVersion}}
     }
     section 'DATABASES'
     check pg_query postgres 'SELECT datname FROM pg_database WHERE NOT datistemplate ORDER BY 1;'
-    section 'PROYECTOS SCHEMAS'
-    check pg_query proyectos "SELECT nspname FROM pg_namespace WHERE nspname NOT LIKE 'pg_%' AND nspname <> 'information_schema' ORDER BY 1;"
+    section 'PROJECTS SCHEMAS'
+    check pg_query projects "SELECT nspname FROM pg_namespace WHERE nspname NOT LIKE 'pg_%' AND nspname <> 'information_schema' ORDER BY 1;"
     section 'AI_MEDIA_FACTORY TABLES (EMPTY IF ABSENT)'
-    check pg_query proyectos "SELECT tablename FROM pg_tables WHERE schemaname='ai_media_factory' ORDER BY 1;"
+    check pg_query projects "SELECT tablename FROM pg_tables WHERE schemaname='ai_media_factory' ORDER BY 1;"
     section 'OLLAMA MODELS'
     check docker exec geekom-ollama ollama list
 else
