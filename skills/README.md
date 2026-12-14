@@ -6,6 +6,7 @@ Lee AGENTS.md y BACKLOG.md primero. Carga únicamente las skills relevantes para
 |---|---|
 | sprint-coordination | Inicio de cada ejecución, cambios y PRs |
 | fitness-content | Diseño de rutinas y guiones |
+| modular-video-production | Reutilizar animaciones, separar imagen y sonido y reconstruir solo las capas afectadas |
 | visual-production | Personajes, animaciones, render y QA técnico |
 | audio-licensing | Voz, música, Suno y subtítulos |
 | publishing-qa | Revisión previa a publicación y monetización |

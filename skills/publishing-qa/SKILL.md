@@ -4,6 +4,9 @@ description: Aplicar controles de calidad y políticas de YouTube antes de una p
 ---
 # Publishing QA
 
+- Por cada combinación de personaje e idioma cotejar narración, rótulos, SRT, miniatura y metadatos de idioma. Si solo cambió el audio, comparar la huella del flujo de vídeo con la del maestro mudo.
+- Validar ambos flujos con ffprobe y decodificación completa. Confirmar que el crédito y la licencia corresponden a la pista actual, incluso si se reutilizó una imagen anterior. Revisar el manifiesto DRAFT y asociar las aprobaciones al hash de la exportación final.
+
 - Verificar condiciones vigentes del YPP y políticas con fuentes oficiales: https://support.google.com/youtube/answer/72851 y https://support.google.com/youtube/answer/1311392 . Registrar fecha, región, requisitos y cambios confirmados; no asumir que un anuncio futuro es efectivo.
 - Confirmar originalidad y valor añadido de cada pieza. Evitar producción repetitiva, reclamaciones engañosas, material no autorizado y metadatos manipuladores.
 - Revisar si hace falta declaración de contenido alterado o sintético, conforme a https://support.google.com/youtube/answer/14328491 .

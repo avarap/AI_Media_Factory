@@ -1,8 +1,18 @@
+import math
 import unittest
-from render import phase, frame, FONT, W, H
+from channels.MuscleInFrames.renderer.render import phase, frame, grip, ELBOW, FONT, W, H, FPS
 from PIL import ImageFont
 
 class TimelineTests(unittest.TestCase):
+    def test_profile_arc(self):
+        points = [grip(phase(3 + i / FPS)[2]) for i in range(4 * FPS + 1)]
+        for x, y in points:
+            self.assertAlmostEqual(math.dist(ELBOW, (x, y)), 147)
+            self.assertGreater(x, ELBOW[0])
+        for i in range(2 * FPS):
+            self.assertGreater(points[i][1], points[i + 1][1])
+            self.assertAlmostEqual(math.dist(points[i], points[-1-i]), 0)
+
     def test_boundaries(self):
         self.assertEqual(phase(0), ('PREPARACION', 0, 0.0))
         self.assertEqual(phase(3), ('CURL DE BICEPS', 1, 0.0))

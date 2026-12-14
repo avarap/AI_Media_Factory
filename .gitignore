@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+/out/
+/channels/*/brand/
+*.mp4
+*.blend*
+*.wav
+*.mp3
+*.onnx
+.env.*
+!.env.factory.example
