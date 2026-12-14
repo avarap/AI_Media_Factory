@@ -10,7 +10,7 @@ En el servidor, comprobar la versión antes de operar. No imprimir los archivos 
     docker compose -f "code/$AMF_RELEASE/infra/docker/compose.workouts.yml" ps
     curl -fsS http://127.0.0.1:8091/ready
 
-La versión aa9fa1e751df escucha en 127.0.0.1 y 192.168.1.6 por el puerto 8091. Homepage enlaza el estudio desde Desarrollo e IA. La biblioteca y el editor se pueden consultar en la LAN. El token de generación e historial se conserva en memoria hasta recargar. HTTP en la LAN transmite el token sin cifrar. Para protegerlo desde Atlantis, usar el túnel SSH y abrir http://127.0.0.1:8091 mientras esté activo.
+La versión 8633fe95d5c9 escucha en 127.0.0.1 y 192.168.1.6 por el puerto 8091. Homepage enlaza el estudio desde Desarrollo e IA. La biblioteca y el editor se pueden consultar en la LAN. Recargar la web tras actualizar. Acceso intercambia el token por una cookie HttpOnly SameSite Strict durante siete días. Conectado → Cerrar sesión revoca la sesión del navegador. La API mantiene hasta 128 sesiones en un único proceso y las invalida al reiniciar. Usar siempre el mismo host para recuperar la sesión. HTTP en la LAN transmite el token sin cifrar. Para protegerlo desde Atlantis, usar el túnel SSH y abrir http://127.0.0.1:8091 mientras esté activo.
 
     ssh -N -L 127.0.0.1:8091:127.0.0.1:8091 geekom
 

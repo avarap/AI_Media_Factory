@@ -151,3 +151,7 @@ Ambos pasaron decodificación completa y validación de 900 s, H.264 720p24 y AA
 ### Producción a través de la cola
 
 Dos POST de la misma clave devolvieron el mismo trabajo dface1f6-2b80-4dc5-8f71-8b592dc6239d. Un intento, 1,354 s hasta la recogida, montaje 93,04 s, tiempo total 94,98 s. Estado succeeded, DRAFT. GET de preview devolvió HTTP 200 video/mp4, 46 439 689 bytes, misma huella que la prueba aislada de GEEKOM. La copia de Atlantis en out/longform/geekom-96a7cb5/workout.mp4 coincide con esa huella.
+
+## Sesiones 8633fe95d5c9
+
+Atlantis pasó node --check factory/studio.js y 13 pruebas de compose.test.yml. En GEEKOM se validó por HTTP con cookie el inicio, dos recargas, historial y cierre seguido de 401. Sin cambios de red ni esquema. Versión anterior aa9fa1e751df.

@@ -50,3 +50,5 @@ Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicional
 
 - [x] Integrar la cola de rutinas y desplegar API privada y worker en GEEKOM.
 - [x] Comparar ambos hosts con un montaje completo de Full Body en CPU.
+
+- [x] Sesión persistente y cierre manual en el estudio de GEEKOM.
