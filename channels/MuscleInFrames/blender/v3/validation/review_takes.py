@@ -18,7 +18,7 @@ SIDES = {
 }
 
 
-def encode(root, target, number, row, label, revision):
+def encode(root, target, number, row, label, revision, total):
     isometric = row["id"] == "iso_curl"
     indices = cycle((root / "female/48.png").exists(), isometric)
     for sex in SEXES:
@@ -28,7 +28,7 @@ def encode(root, target, number, row, label, revision):
     page = Image.new("RGB", (1280, 720), BG)
     draw = ImageDraw.Draw(page)
     draw.rectangle((0, 0, 1280, 83), fill=GREEN)
-    draw.text((30, 41), f"{number:02} / 60", font=font(22), fill=LIME, anchor="lm")
+    draw.text((30, 41), f"{number:02} / {total}", font=font(22), fill=LIME, anchor="lm")
     size = 32
     while font(size).getlength(row["es"]) > 780:
         size -= 1
@@ -81,7 +81,8 @@ def main():
     args = parser.parse_args()
     checks = []
     with args.catalog.open(encoding="utf-8-sig") as file:
-        for number, row in enumerate(csv.DictReader(file), 1):
+        rows = list(csv.DictReader(file))
+        for number, row in enumerate(rows, 1):
             move = row["id"]
             root = args.plates / move
             if not root.is_dir():
@@ -90,7 +91,7 @@ def main():
             for take, label in enumerate(labels):
                 side = "left" if take else ""
                 target = args.output / side / f"{number:02}-{move}.mp4"
-                encode(root / side, target, number, row, label, args.revision)
+                encode(root / side, target, number, row, label, args.revision, len(rows))
                 checks.append(f"{fingerprint(target)}  {target.relative_to(args.output)}\n")
     if not checks:
         parser.error("No clips to encode")

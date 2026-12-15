@@ -45,6 +45,8 @@ def make(sex, move, side):
             block((.08,y,.037),(1.02,.022,.002),"Midnight",.001)
     elif move=="side_plank":
         block((.04,0,.015),(1.38,2.32,.03),"Jade",.012)
+    elif move in {"heel_touch","floor_crunch","bridge_march"}:
+        block((-.16,0,.015),(2.08,1.04,.03),"Jade",.012)
     elif move in SUPINE | PRONE | KNEEL:
         block((-.05, 0, .015), (1.85, .78, .03), "Jade", .012)
     elif move == "knee_pushup":
@@ -148,6 +150,24 @@ def make(sex, move, side):
         pos,focus,scale=(3.8,-4.1,5.6),(-.05,0,.4),2.5
     if move=="concentration":
         pos,focus,scale=(5.7,-2.5,2.1),(-.24,0,.79),2.03
+    if move=="forward_step":
+        pos,focus=(2.7,-6,2.6),(.14,0,.99)
+    if move=="chest_open":
+        pos,scale=(5.8,-1.7,3.8),2.34
+    if move=="heel_touch":
+        pos,focus,scale=(-.14,-1.8,7),(-.16,0,.29),2.43
+    if move in ("floor_crunch","bridge_march"):
+        pos,focus,scale=(1.7,-6,2.7),(-.16,0,.43),2.55
+    if move=="bridge_march":
+        pos=(-1.5,-6,1.5)
+    if move=="goblet_squat":
+        pos,focus=(4.3,-5,2.3),(-.06,0,1.0)
+    if move=="shrug":
+        pos=(-6,-2.6,2.26)
+    if move=="cross_hammer":
+        pos=(6,-1.8,1.85)
+    if move in ("lateral_front","seated_lateral"):
+        pos,scale=(5.8,-2.9,3.1),2.42
     cam.location=pos
     cam.data.ortho_scale=scale
     aim(cam,focus)
@@ -168,7 +188,7 @@ def make(sex, move, side):
     zone = {"leg_curl":"hamstring","step_touch":"glute_zone","hip_circles":"core_zone",
             "ankle_rocks":"calf_zone","thoracic_turn":"core_zone","breathing":"chest_zone",
             "wall_slide":"shoulder_zone","close_press":"triceps_zone",
-            "clamshell":"hip_side","hip_abduction":"hip_side"}
+            "clamshell":"hip_side","hip_abduction":"hip_side","shrug":"traps"}
     apply_regions(scene,zone.get(move,GROUP[move]+"_zone"),half)
     scene.frame_set(0)
     out=Path("/out")/move/("left" if side=="L" else "")/sex

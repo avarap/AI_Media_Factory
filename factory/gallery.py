@@ -21,7 +21,12 @@ def frames(move, animated):
     if not available:
         raise HTTPException(404)
     max_frame = min(36, available[-1])
-    if animated and move == "iso_curl" and max_frame == 24:
+    if animated and 72 in available and 36 not in available:
+        sequence = [
+            offset + round(min(t, 20 - t) * 2.4)
+            for offset in (0, 48) for t in range(20)
+        ]
+    elif animated and move == "iso_curl" and max_frame == 24:
         # Match the 4 s review loop at the gallery's 10 fps.
         sequence = [round(min(t, 10, 40 - t) * 2.4) for t in range(40)]
     elif animated:

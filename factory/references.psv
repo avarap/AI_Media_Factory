@@ -58,3 +58,13 @@ hip_circles|?1364|Observa solo la parte del giro en que la pelvis se inclina ade
 ankle_rocks|?1407|Compara el ángulo del tobillo y el talón apoyado. En V3 hay balanceo con las manos en la barra.
 thoracic_turn|~2329|La ficha gira sentada y V3 de pie. Compara el giro del tronco independientemente de los apoyos.
 breathing|?1687|Observa solo el arco de los brazos. V3 mantiene los pies quietos. La imagen no permite comprobar la respiración.
+forward_step|3672|Compara el avance, el regreso y el apoyo del pie que permanece en el sitio.
+chest_open|1167|Observa la altura de los brazos y el recorrido de apertura con los pies quietos.
+heel_touch|0006|Comprueba la distancia entre cada mano y el talón de su lado, y la alternancia.
+floor_crunch|0274|Compara cómo se elevan los hombros. En V3 los brazos se extienden hacia delante.
+bridge_march|3561|Observa la altura de la pelvis cuando se eleva cada pie.
+goblet_squat|1760|Compara el agarre de la mancuerna junto al pecho y la trayectoria de la cadera.
+shrug|0406|Observa el desplazamiento de los hombros y la posición de los codos desde atrás.
+cross_hammer|0298|Compara el recorrido diagonal de cada mancuerna y el cambio de brazo.
+lateral_front|0335|Comprueba el paso desde la apertura lateral a la posición frontal y el regreso.
+seated_lateral|0396|Observa la altura de los brazos y el apoyo en el asiento durante la bajada.

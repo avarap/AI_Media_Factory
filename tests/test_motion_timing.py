@@ -5,6 +5,11 @@ from channels.MuscleInFrames.longform.visual import _cycle_frame
 
 
 class MovementTimingTests(unittest.TestCase):
+    def test_alternating_movements_use_both_sets_of_plates(self):
+        frames = [_cycle_frame("bridge_march", i, 72) for i in range(96)]
+        self.assertEqual(frames, cycle(True))
+        self.assertEqual(frames[::24], [0, 24, 48, 72])
+
     def test_isometric_curl_matches_review_for_both_characters(self):
         frames = [_cycle_frame("iso_curl", i, 24) for i in range(96)]
         self.assertEqual(frames, cycle(False, isometric=True))

@@ -26,6 +26,10 @@ GROUPS = {
     "mobility": "shoulder_circles step_touch hip_circles ankle_rocks thoracic_turn breathing",
 }
 GROUP = {m: g for g, items in GROUPS.items() for m in items.split()}
+GROUP.update(forward_step="legs", chest_open="chest", heel_touch="core",
+             floor_crunch="core", bridge_march="glute", goblet_squat="legs",
+             shrug="back", cross_hammer="biceps", lateral_front="shoulder",
+             seated_lateral="shoulder")
 WEIGHTS = set("squeeze_press supported_row reverse_fly external_rotation concentration iso_curl overhead_extension lying_extension close_press suitcase_march".split())
 SINGLE = set("supported_row external_rotation concentration overhead_extension suitcase_march".split())
 SIDE = set("clamshell hip_abduction external_rotation".split())
@@ -36,6 +40,11 @@ PRONE = {"prone_w", "prone_pull"}
 CIRCLES = {"shoulder_circles", "hip_circles"}
 ALTERNATE_LIB = {"lateral_lunge", "dead_bug", "heel_slide", "suitcase_march", "standing_cross", "shoulder_tap", "donkey_kick", "fire_hydrant"}
 SPLIT_SIDES = {"hip_abduction", "side_plank", "suitcase_march", "single_calf"}
+WEIGHTS.update(("goblet_squat","shrug","cross_hammer","lateral_front","seated_lateral"))
+SINGLE.add("goblet_squat")
+SUPINE.update(("heel_touch","floor_crunch","bridge_march"))
+SEAT.add("seated_lateral")
+ALTERNATE_LIB.update(("forward_step","heel_touch","bridge_march","cross_hammer"))
 
 
 def links(end, bias, a=.343, b=.321):
@@ -80,6 +89,21 @@ def pose(rig, m, frame, t, phase, lead=-1):
             lift = .087 * tilt
         hip = V((0,0,.205 + lift))
         a, b = solve(.59,-.07 - lift)
+        if m=="heel_touch":
+            trunk,head=-75,-68
+            a,b=solve(.36,-.07)
+        elif m=="floor_crunch":
+            trunk,head=-90+34*t,-90+43*t
+            a,b=solve(.48,-.07)
+        elif m=="bridge_march":
+            hip.z=.345
+            trunk,head=-108,-80
+            a,b=solve(.47,.145-hip.z)
+    elif m=="goblet_squat":
+        a,b,trunk,head=-58*t,21*t,24*t,9*t
+    elif m=="forward_step":
+        hip=V((-.03+.107*t,0,.91-.054*t))
+        trunk=5*t
     elif m in PRONE:
         trunk = 90
         head, a, b, foot = 88, 85, 95, 55
@@ -142,6 +166,8 @@ def pose(rig, m, frame, t, phase, lead=-1):
         head=trunk*.85 if trunk>0 else trunk
     base = X(roll)
     spine = base @ Z(yaw) @ Y(trunk)
+    if m=="heel_touch":
+        spine=Z(-lead*19*t)@spine
     if m=="side_plank":
         spine=X(-lead*degrees(beta))
     if m=="hip_abduction":
@@ -158,13 +184,21 @@ def pose(rig, m, frame, t, phase, lead=-1):
     root.keyframe_insert("location",frame=frame,group="root")
     joint("pelvis",pelvis)
     joint("spine",spine)
-    neck = spine if m in {"side_plank","hip_abduction"} else base@Z(yaw)@Y(head)
+    neck = spine if m in {"side_plank","hip_abduction","heel_touch"} else base@Z(yaw)@Y(head)
     joint("neck",neck)
     joint("head",neck)
 
     for s, suffix in [(-1,".R"),(1,".L")]:
         right = s < 0
         thigh, shin, shoe = base@Y(a),base@Y(b),base@Y(foot)
+        if m=="forward_step":
+            # The stationary ankle stays fixed as the other foot steps out and back.
+            travel=.37*t if s==lead else 0
+            lift=.085*sin(pi*t) if s==lead else 0
+            u,v=solve(travel-hip.x,.11+lift-hip.z)
+            thigh,shin=Y(u),Y(v)
+        if m=="bridge_march" and s==lead:
+            thigh,shin,shoe=Y(a-56*t),Y(b-18*t),Y(-15*t)
         if m in ("lateral_lunge","hip_circles","step_touch"):
             y = s*(.4 if m=="lateral_lunge" else .154)
             if m=="step_touch":
@@ -226,6 +260,8 @@ def pose(rig, m, frame, t, phase, lead=-1):
         joint("foot"+suffix,shoe)
 
         clav=spine
+        if m=="shrug":
+            clav=X(s*26*t)
         if m=="shoulder_circles":
             clav=X(s*19*sin(phase))@Z(-s*23*cos(phase))
         joint("clavicle"+suffix,clav)
@@ -237,7 +273,45 @@ def pose(rig, m, frame, t, phase, lead=-1):
             return down.rotation_difference(V(target))
         arm,fore=Y(0),Y(-11)
         wrist=None
-        if m in ("incline_pushup","knee_pushup","wall_extension"):
+        if m=="forward_step":
+            arm,fore=Y(s*lead*23*t),Y(-62+s*lead*31*t)
+        elif m=="chest_open":
+            angle=radians(7+90*t)
+            arm=upper((cos(angle),s*sin(angle),-.12))
+            fore=lower((cos(angle-.23),s*sin(angle-.23),-.12))
+        elif m=="heel_touch":
+            # Sweep the near hand to the outside of the heel. Keep the
+            # opposite arm outside the thigh as the ribcage moves away.
+            reach=t*(1 if s==lead else -1)
+            arm=upper((1,s*(.29-.34*reach),-.25))
+            fore=lower((1,-s*(.07+.15*reach),-.16))
+        elif m=="floor_crunch":
+            arm=upper((.87,.13*s,.45))
+            fore=lower((.82,-.18*s,.55-.35*t))
+        elif m=="bridge_march":
+            arm=upper((1,.17*s,-.21))
+            fore=Y(-90)
+        elif m=="goblet_squat":
+            # Hands cradle the upper disc on opposite sides of its centre.
+            wrist=Y(-139)@Z(90*s)
+            end=V((.32,-.13*s,-.09))-wrist@V((0,0,-.059))
+            p,q=links(end,V((0,.24*s,-1)),arm0.length)
+            arm,fore=upper(p),lower(q)
+        elif m=="shrug":
+            arm=upper((.04,.26*s,-1))
+            fore=Y(-5)@Z(90*s)
+        elif m=="cross_hammer":
+            u=t if s==lead else 0
+            arm=upper((.14+.52*u,s*(.26-.5*u),-1))
+            fore=Z(-s*71*u)@Y(-10-115*u)@Z(90*s)
+        elif m in ("lateral_front","seated_lateral"):
+            lift=t if m=="seated_lateral" else min(1,2*t)
+            sweep=0 if m=="seated_lateral" else max(0,2*t-1)
+            angle=radians(11+73*lift)
+            plane=Z(-s*(8+76*sweep))
+            arm=plane@upper((0,s*sin(angle),-cos(angle)))
+            fore=plane@lower((.18,s*sin(angle),-cos(angle)))@Z(90*s)
+        elif m in ("incline_pushup","knee_pushup","wall_extension"):
             shoulder=hip+pelvis@V((.03,0,.145))+spine@V((0,0,.405))+clav@V((0,.207*s,-.02))
             anchor={"incline_pushup":(1.235,.29*s,.91),"knee_pushup":(.91,.28*s,.042),
                     "wall_extension":(.864,.24*s,1.53)}[m]
@@ -387,6 +461,12 @@ def pose(rig, m, frame, t, phase, lead=-1):
         joint("forearm"+suffix,fore)
         if wrist is not None:
             joint("hand"+suffix,wrist)
+        if m=="goblet_squat" and right:
+            joint("grip.R",X(90))
+            grip=rig.pose.bones["grip.R"]
+            ref=grip.bone.matrix_local.to_quaternion()
+            grip.location=ref.inverted()@wrist.inverted()@V((0,.077,-.112))
+            grip.keyframe_insert("location",frame=frame,group="grip.R")
 
 
 def animate(scene, rig, move, half, side="R"):

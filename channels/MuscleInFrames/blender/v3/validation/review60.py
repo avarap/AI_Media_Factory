@@ -121,7 +121,8 @@ def combine(name, clips):
 def main():
     OUT.mkdir(exist_ok=True)
     with open("motion_catalog.csv", encoding="utf-8-sig") as file:
-        rows=list(csv.DictReader(file))
+        # This historical montage covers only the original sixty movements.
+        rows=list(csv.DictReader(file))[:60]
     assert len(rows)==len({r["id"] for r in rows})==60
     clips=[]
     overview=Image.new("RGB",(1600,12*188),BG)

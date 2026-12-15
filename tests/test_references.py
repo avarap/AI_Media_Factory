@@ -11,7 +11,9 @@ from factory import references
 class ExerciseReferences(unittest.TestCase):
     def test_complete_mapping(self):
         rows = references.links()
-        self.assertEqual(len(rows), 60)
+        self.assertEqual(len(rows), 70)
+        self.assertEqual(rows["heel_touch"]["id"], "0006")
+        self.assertEqual(rows["seated_lateral"]["id"], "0396")
         self.assertEqual(rows["curl"]["id"], "0294")
         self.assertEqual(rows["side_plank"]["kind"], "variant")
         self.assertEqual(rows["self_curl"]["kind"], "partial")

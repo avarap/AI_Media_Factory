@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0,"/src")
 from v3.motion.library import ALTERNATE_LIB, GROUP, WEIGHTS, SINGLE, SPLIT_SIDES
 
-assert len(GROUP) == 44
+assert len(GROUP) == 54
 
 
 def check_take(move, side):
@@ -78,6 +78,17 @@ def check_take(move, side):
             assert trace[24][ankle].z - trace[0][ankle].z > .3
         if move == "single_calf":
             assert max((f[k]-trace[0][k]).length for f in trace for k in (2,3)) < .002
+        if move in {"forward_step","bridge_march","cross_hammer","heel_touch"}:
+            assert gap(trace[0],trace[48]) < .0001
+            assert gap(trace[24],trace[72]) > .12
+        if move in {"forward_step","bridge_march"}:
+            for start, fixed in ((0,0),(48,1)):
+                assert max((f[fixed]-trace[0][fixed]).length for f in trace[start:start+49]) < .002
+        if move == "goblet_squat":
+            assert trace[0][7].z - trace[24][7].z > .15
+            assert max(abs((f[2]-f[3]).length - .136) for f in trace) < .003
+        if move in {"goblet_squat","shrug","floor_crunch","seated_lateral","lateral_front","heel_touch"}:
+            assert max((f[k]-trace[0][k]).length for f in trace for k in (0,1)) < .002
         traces.append(trace)
     assert max(gap(a,b) for a,b in zip(*traces)) < .0001
     print("PAIR OK",move,side,round(peak,4),flush=True)

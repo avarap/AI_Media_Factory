@@ -3,6 +3,8 @@
 
 def regions(move, obj):
     name = obj.data.name.split(".")[0]
+    if move == "traps" and name in ("Singlet", "Top"):
+        return [((-.09, .077, 1.457), (.101, .112, .09))]
     if move == "back_zone" and name in ("Singlet", "Top"):
         return [((-.116, .086, 1.383), (.099, .14, .16))]
     if move == "core_zone" and name in ("Core", "Singlet"):
