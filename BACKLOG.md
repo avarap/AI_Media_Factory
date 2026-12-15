@@ -2,7 +2,8 @@
 
 - [x] Inventario V3 y [catálogo de 60 movimientos](channels/MuscleInFrames/MOTION_LIBRARY.md) para GEEKOM.
 - [x] Piloto CPU revisado por el usuario. [60 movimientos V3](channels/MuscleInFrames/blender/CATALOG_REVIEW.md) en dos personajes para revisión privada.
-- [ ] Recoger correcciones de los 60 clips y preparar variantes antes de integrar en el estudio (51/60 aprobados e integrados en `Estudio`; 9 pendientes de corrección).
+- [x] Comparador privado de referencias en Revisión y montaje de las nueve correcciones V3 en GEEKOM.
+- [ ] Revisar `Comparativa-V3-09.mp4` (21, 22, 28, 39, 41, 45, 46, 48, 49). Los originales siguen en Revisión y hay 51/60 aprobados en Estudio. Promover solo las propuestas aceptadas, tras verificar el clip que se va a aprobar.
 
 - [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.
 - [ ] Revisar el estudio con el usuario antes de integrar n8n.
@@ -17,7 +18,7 @@
 - [ ] P1 Miniaturas, metadatos, revisión humana y métricas de audiencia.
 - [ ] P2 Otros nichos y panel.
 
-Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicionales; RTX opcional después. No se han importado datasets o videos de terceros. La prueba funcional no equivale a aprobación editorial o biomecánica.
+Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comparador privado usa fichas de texto externas. Los vídeos proceden de escenas propias. La prueba funcional no equivale a aprobación editorial o biomecánica.
 
 ## Orquestación (PR dependiente)
 

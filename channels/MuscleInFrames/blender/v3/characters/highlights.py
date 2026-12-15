@@ -118,9 +118,10 @@ def apply_regions(scene, move, half):
         accent.inputs["Base Color"].default_value = (1, 0.053, 0.012, 1)
         accent.inputs["Emission Color"].default_value = (1, 0.035, 0.004, 1)
         glow = accent.inputs["Emission Strength"]
-        for k, value in [(0, 0.05), (half, 0.54), (2 * half, 0.05)]:
-            glow.default_value = value
-            glow.keyframe_insert("default_value", frame=k)
+        steps = 4 if scene.frame_end == 4 * half else 2
+        for step in range(steps + 1):
+            glow.default_value = 0.54 if step % 2 else 0.05
+            glow.keyframe_insert("default_value", frame=step * half)
         mix = nodes.new("ShaderNodeMixShader")
         mix.location = (410, 400)
         link(mask, mix.inputs[0])

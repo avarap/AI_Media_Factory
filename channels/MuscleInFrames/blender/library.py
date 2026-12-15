@@ -29,14 +29,24 @@ def make(sex, move):
     scene=configure()
     rig=bilateral(scene,sex=="male",move in WEIGHTS)
     for o in list(scene.objects):
-        if move in SINGLE and o.get("segment")==("grip.R" if move=="external_rotation" else "grip.L"):
+        if move=="suitcase_march" and o.get("segment","").startswith("grip."):
+            for frame in (0,48,96):
+                o.hide_render = (o["segment"]=="grip.L") != (frame==48)
+                o.keyframe_insert("hide_render",frame=frame)
+        elif move in SINGLE and o.get("segment")==("grip.R" if move=="external_rotation" else "grip.L"):
             bpy.data.objects.remove(o,do_unlink=True)
         elif GROUP[move]=="biceps" and o.get("segment","").startswith("upper_arm") and not o.data.name.startswith("Upper arm"):
             o.data.materials[0]=bpy.data.materials["Flex"]
     floor,cam,detail=studio()
     floor.hide_render=True
     bpy.data.objects.remove(detail,do_unlink=True)
-    if move in SUPINE | PRONE | KNEEL | {"knee_plank"}:
+    if move=="knee_plank":
+        block((.43,0,.015),(2.14,.83,.03),"Jade",.012)
+    elif move=="hip_abduction":
+        block((0,0,.015),(.84,2.38,.03),"Jade",.012)
+    elif move=="side_plank":
+        block((.16,-.16,.015),(1.04,2.08,.03),"Jade",.012)
+    elif move in SUPINE | PRONE | KNEEL:
         block((-.05, 0, .015), (1.85, .78, .03), "Jade", .012)
     elif move == "knee_pushup":
         block((.15, 0, .015), (1.95, .78, .03), "Jade", .012)
@@ -64,7 +74,7 @@ def make(sex, move):
     if move in KNEEL:
         pos,focus=(1.8,-6,2.4),(.05,0,.52)
     if move=="fire_hydrant":
-        pos=(-4,-4,4.7)
+        pos=(-5.8,-1.2,3.8)
     if move=="shoulder_tap":
         pos=(5,-3,1.4)
     if move=="dead_bug":
@@ -117,6 +127,18 @@ def make(sex, move):
         pos=(6,-1.8,1.73)
     if move=="step_touch":
         pos=(-6,-1.8,1.73)
+    if move=="hip_abduction":
+        pos,focus,scale=(4.8,-.25,4.6),(0,0,.33),2.88
+    if move=="side_plank":
+        pos,focus,scale=(5.8,-.7,2.2),(.1,-.15,.42),2.64
+    if move=="knee_plank":
+        pos,focus,scale=(.75,-6,1.8),(.43,0,.42),2.64
+    if move=="pelvic_tilt":
+        pos,focus,scale=(.1,-6,1.08),(-.12,0,.35),2.36
+    if move=="close_press":
+        pos,focus,scale=(3.8,-4.1,5.6),(-.05,0,.4),2.5
+    if move=="concentration":
+        pos,focus,scale=(5.7,-2.5,2.1),(-.24,0,.79),2.03
     cam.location=pos
     cam.data.ortho_scale=scale
     aim(cam,focus)
@@ -145,7 +167,7 @@ def make(sex, move):
     scene.render.filepath="//"
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"motion.blend"))
     if preview:
-        frames = [0, 12, 24]
+        frames = [0, 12, 24] + ([72] if move in ALTERNATE_LIB else [])
     elif move in CIRCLES:
         frames = range(48)
     elif move in ALTERNATE_LIB:

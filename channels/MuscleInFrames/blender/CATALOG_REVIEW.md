@@ -39,4 +39,17 @@ Si se corrige una acción, renderizarla en una carpeta nueva con ONLY. Para cada
 
 ## Revisión antes de activar
 
+En GEEKOM, la pestaña **Revisión** del estudio muestra los originales activos. El botón de referencia abre GitHub para contraste manual. Mientras se revisa el montaje de propuestas, aprobar en el estudio afecta al **original**. Las propuestas se mantienen aparte hasta decidir cuáles utilizar.
+
+Para repetir el montaje con borradores aislados de 24 fps, indicar los mismos movimientos en `ONLY` al renderizar y al ejecutar `check60.py`. Montar el catálogo y las placas en solo lectura y usar una salida nueva. El comparador admite originales de 96 fotogramas de 1280 × 720 y ciclos de ida y vuelta con placas 00–24 más 48–72 si alternan. No admite movimientos circulares ni los ciclos de 36 fotogramas por mitad.
+
+```bash
+python -B /src/v3/validation/compare_v3.py /catalog/motion_catalog.csv /catalog/screening /draft/full /out/Comparativa-V3-09.mp4
+ffmpeg -nostdin -v error -xerror -i /out/Comparativa-V3-09.mp4 -f null -
+```
+
+En el montaje del 15 de diciembre la fila superior es el original y la inferior es la propuesta. Cada bloque dura cuatro segundos. El orden es curl concentrado, curl con resistencia manual, press cerrado en el suelo, abducción de lado, abducción en cuadrupedia, plancha de rodillas, plancha lateral de rodillas, basculación pélvica y marcha con carga unilateral.
+
+### Índice estático del lote inicial
+
 Abrir index.html con los MP4 y poses.jpg en la misma carpeta. Comprobar el apoyo de manos, pies y muebles, posibles intersecciones, recorrido, oclusiones y legibilidad de la zona muscular. Anotar ejercicio, lado, segundo y personaje al solicitar correcciones. Para la incorporación posterior faltan la aprobación visual del usuario, la validación profesional, las variantes y el montaje de entrenamiento. Nada en el índice envía datos ni activa trabajos de producción.
