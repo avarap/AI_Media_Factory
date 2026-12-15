@@ -232,7 +232,7 @@ def pose(rig, m, frame, t, phase, lead=-1):
                 arm=upper((-.1,.15*s,1))
                 fore=Y(-250+72*t)@Z(90*s)
             elif m=="close_press":
-                p,q=links(V((.08,.22*s,.15+.55*t)),V((-1,.2*s,0)))
+                p,q=links(V((.08,.18*s,.15+.44*t)),V((-1,.2*s,0)))
                 arm,fore=upper(p),lower(q)@Z(90*s)
             else:
                 arm=upper((.95*(1-t),.22*s-.53*s*t,.12+.88*t))
