@@ -165,3 +165,10 @@ Dos POST de la misma clave devolvieron el mismo trabajo dface1f6-2b80-4dc5-8f71-
 ## Sesiones 8633fe95d5c9
 
 Atlantis pasó node --check factory/studio.js y 13 pruebas de compose.test.yml. En GEEKOM se validó por HTTP con cookie el inicio, dos recargas, historial y cierre seguido de 401. Sin cambios de red ni esquema. Versión anterior aa9fa1e751df.
+
+## 2026-12-15 · Revisión, catálogo dinámico y QA (`3707d5a4594b`)
+
+- **Local (Windows):** `python -m unittest discover -s tests -v` → **9 OK** (`test_catalog`, `test_qa`, `test_render`, `test_screening`), **10 skipped** (`test_factory_api` y `test_factory_db` requieren `httpx`/DB temporal `amf_test`). `node --check factory/studio.js` → **OK**.
+- **GEEKOM (`amf-workouts:3707d5a4594b`):** Contenedores `amf-api` y `amf-worker` **healthy**; `/health`, `/ready`, `GET /catalog` (39 ejercicios en el momento del check; posteriormente 51 tras la segunda ronda de aprobaciones) y `GET /gallery/*` → **HTTP 200**; rutas `/v1/screening*` protegidas (**HTTP 401** sin sesión).
+- **Blender V3 en GEEKOM (`amf-blender:4.5.6-cpu`):** Re-renderizado de los lotes de corrección (32 clips en ronda 1 y 21 clips en ronda 2 en 6m17s) con recomposición y decodificación completa `ffmpeg -v error -xerror` sin errores. Resultado de revisión humana: **51 aprobados** (en `final/` y `Estudio`), **9** marcados para corrección y **0 pendientes**.
+- **Base de datos (`projects.ai_media_factory`):** Creado esquema (7 tablas) y registrada línea base de YouTube Studio (`muscle-in-frames`, 3 episodios, `2026-12-15`).

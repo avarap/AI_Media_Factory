@@ -2,7 +2,7 @@
 
 - [x] Inventario V3 y [catálogo de 60 movimientos](channels/MuscleInFrames/MOTION_LIBRARY.md) para GEEKOM.
 - [x] Piloto CPU revisado por el usuario. [60 movimientos V3](channels/MuscleInFrames/blender/CATALOG_REVIEW.md) en dos personajes para revisión privada.
-- [ ] Recoger correcciones de los 60 clips y preparar variantes antes de integrar en el estudio.
+- [ ] Recoger correcciones de los 60 clips y preparar variantes antes de integrar en el estudio (51/60 aprobados e integrados en `Estudio`; 9 pendientes de corrección).
 
 - [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.
 - [ ] Revisar el estudio con el usuario antes de integrar n8n.
@@ -56,3 +56,6 @@ Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicional
 - [x] Comparar ambos hosts con un montaje completo de Full Body en CPU.
 
 - [x] Sesión persistente y cierre manual en el estudio de GEEKOM.
+- [x] Pestaña **Revisión** en el estudio (`final/` automático al aprobar, etiquetas estándar de error y catálogo dinámico en **Estudio** con 51 ejercicios aprobados).
+- [x] Puerta programática de QA y licencias (`factory/qa.py`) y skill `motion-catalog-review`.
+- [x] Línea base inicial de YouTube Studio (`muscle-in-frames`, 3 episodios, `2026-12-15`) registrada en `projects.ai_media_factory.video_metrics`.
