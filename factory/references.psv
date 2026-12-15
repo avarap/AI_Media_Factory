@@ -1,0 +1,60 @@
+wall|0659|Compara la altura de las manos y el acercamiento del pecho a la pared.
+incline_pushup|0493|Comprueba que ambas manos se apoyen en la superficie durante todo el ciclo.
+knee_pushup|~3211|La ficha menciona los pies como apoyo pese al título. Verifica las rodillas de V3 por separado.
+floor_press|~0289|La referencia usa banco. En V3 el suelo limita el descenso de los codos.
+squeeze_press|~0296|La referencia de agarre cerrado usa banco. Comprueba el contacto entre las mancuernas de V3.
+palm_press|~1297|La ficha extiende los brazos. V3 acerca las manos al pecho con los codos flexionados.
+row|~0293|La referencia lleva mancuernas. En el clip sin carga compara solo el tronco y el recorrido de los codos.
+supported_row|~0292|Observa la mano libre y su contacto con el soporte añadido en V3.
+reverse_fly|0383|La ficha destaca deltoides y V3 marca la espalda. Revisa qué zona quieres destacar.
+prone_w||Comprueba la forma de W y si los dos codos se elevan de forma visible.
+prone_pull||Revisa si las manos y los codos se distinguen al acercarse al tronco.
+wall_slide||Compara el contacto de la espalda y los brazos con la pared en ambos personajes.
+press|0426|Observa el inicio a la altura de los hombros y la orientación de las palmas al elevar la carga.
+lateral|0334|Compara la altura de ambas manos y el arco de subida en vista frontal.
+front_raise|~0310|Revisa la orientación de las mancuernas. La ficha empieza con las palmas hacia los muslos.
+scaption|~0311|La ficha usa mancuernas. Verifica que la trayectoria de V3 se distinga de una elevación lateral.
+external_rotation|~0863|La ficha usa banco. En el suelo comprueba el apoyo del codo y el eje de giro.
+shoulder_tap|~3239|La ficha pasa al apoyo de pies. V3 mantiene las rodillas apoyadas. Revisa el contacto de cada mano.
+curl|0294|Compara el agarre supino y la posición del codo en todo el recorrido.
+hammer|0313|Observa si las palmas siguen enfrentadas y el agarre se distingue del curl clásico.
+concentration|0297|La ficha describe el codo apoyado en la cara interna del muslo. Mira si hay contacto o queda flotando al flexionar.
+self_curl||En V3 la mano que ofrece resistencia tiene un destino fijo. Comprueba si pierde contacto con la muñeca que sube.
+iso_curl|~0294|El curl de la ficha es dinámico. Revisa si la pausa isométrica se aprecia realmente en el vídeo.
+kickback|0333|Comprueba si se mantiene la posición del brazo mientras se extiende el codo.
+overhead_extension|0423|Observa si la mancuerna pasa detrás de la cabeza sin atravesarla.
+lying_extension|~0351|La ficha describe un banco. V3 se tumba en el suelo. Compara la trayectoria de los antebrazos.
+wall_extension||Verifica la distancia entre la frente y la pared y el apoyo de las manos.
+close_press|~0296|La ficha usa banco y V3 usa suelo. Comprueba el espacio entre las pesas, la orientación del agarre y la distancia entre codos y torso.
+squat|~0413|La referencia tiene mancuernas. Compara solo el desplazamiento de caderas y rodillas.
+sit_stand||Comprueba si el cuerpo toca el asiento antes de volver a levantarse.
+reverse_lunge|~0381|La referencia añade peso. En V3 revisa el paso atrás y el cambio de pierna.
+lateral_lunge||Observa si los pies conservan sus posiciones mientras el peso cambia de lado.
+wall_sit||Comprueba si se conserva el contacto con la pared y se aprecia la pausa.
+rdl|1459|La ficha destaca glúteos y V3 marca también isquiotibiales. Compara el giro de la cadera y el recorrido de las pesas.
+knee_extension||Sigue el muslo sobre la silla y el arco del pie al extender la rodilla.
+leg_curl|~0795|La ficha coloca las manos en las caderas. V3 usa barra de apoyo. Observa el talón al subir.
+bridge|3013|Compara la elevación de la pelvis y el apoyo de los pies y los hombros.
+clamshell||Observa si los talones quedan juntos al separar las rodillas.
+hip_abduction|1427|Revisa la posición de la esterilla al cambiar de lado. Comprueba que cabeza, cadera y piernas queden encuadradas.
+donkey_kick||Revisa la alternancia y si el ángulo de la rodilla se mantiene al elevar el muslo.
+fire_hydrant||Mira la separación lateral de la rodilla respecto al tronco. La perspectiva puede ocultar la amplitud en uno de los lados.
+standing_extension|~0980|La referencia usa una banda y mayor inclinación. Contrasta únicamente la dirección de la pierna.
+dead_bug|0276|Comprueba si se alargan el brazo y la pierna contrarios en las dos mitades del ciclo.
+bird_dog||Observa la coincidencia entre brazo y pierna opuestos y la estabilidad de la mano apoyada.
+knee_plank||Comprueba si los antebrazos y las rodillas caen dentro de la esterilla en ambos personajes.
+side_plank|~0705|La referencia estira las piernas. V3 apoya las rodillas. Revisa el contacto entre codo, rodilla y suelo al elevar la cadera.
+heel_slide||Sigue el talón al alejarse y volver. Comprueba que se distinga de una elevación de pierna.
+pelvic_tilt|3147|Compara el giro de la pelvis con la ficha. Mira si cambia la curva lumbar o si parece un puente de glúteos.
+suitcase_march||El ciclo alterna piernas. Comprueba por separado si la mancuerna cambia de mano al cambiar de lado, como indica la nota de revisión.
+standing_cross||Observa si se aproximan el codo y la rodilla contrarios sin atravesarse.
+calf_raise|~1373|La ficha propone apoyo con las manos. En V3 observa el contacto del antepié al elevar ambos talones.
+seated_calf|~1379|La ficha usa peso en los muslos y un escalón. V3 está sentado sin carga.
+single_calf|1387|Comprueba la elevación de un solo talón y la estabilidad de las manos en el apoyo.
+march||Comprueba la coordinación entre brazo y pierna contrarios y la transición entre pasos.
+shoulder_circles||Sigue el recorrido completo de cada hombro y revisa que el giro sea visible.
+step_touch||Observa si el segundo pie acompaña al primero antes de volver al otro lado.
+hip_circles||Sigue el movimiento de la pelvis a lo largo del círculo y los apoyos de los pies.
+ankle_rocks||Comprueba el contacto de las manos con la barra y el cambio de ángulo en los tobillos.
+thoracic_turn|~2329|La ficha gira sentada y V3 de pie. Compara el giro del tronco independientemente de los apoyos.
+breathing||Revisa si se aprecia el ascenso y descenso de los brazos. La respiración no puede verificarse solo con la imagen.

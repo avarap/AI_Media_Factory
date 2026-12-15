@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MuscleInFrames · Estudio</title><link rel="stylesheet" href="/studio/studio.css"><script defer src="/studio/studio.js"></script></head>
+<title>MuscleInFrames · Estudio</title><link rel="stylesheet" href="/studio/studio.css"><script defer src="/studio/references.js"></script><script defer src="/studio/studio.js"></script></head>
 <body>
 <header><div class="wrap bar">
 <div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#6248eb"/><g stroke="white" stroke-width="4" stroke-linecap="round" transform="rotate(-36 21 21)"><path d="M7 19v4m5-9v14m18-14v14m5-9v4M13 21h16"/></g></svg>Muscle<span>InFrames</span></div>
@@ -51,6 +51,26 @@
 </div>
 </div>
 <div class="rev-side">
+<section class="card comparison" id="comparison" hidden aria-label="Comparar ejercicio">
+<div class="ref-heading"><strong>Referencia técnica</strong><span id="refMatch"></span></div>
+<p id="refCheck" aria-live="polite"></p>
+<div id="refBody" hidden>
+<div class="ref-heading"><b id="refName"></b><a id="refLink" target="_blank" rel="noopener noreferrer">Ver GIF en GitHub ↗</a></div>
+<p id="refMuscles"></p>
+<details id="refSteps"><summary>Instrucciones de la ficha</summary>
+<select id="refLang" aria-label="Idioma de las instrucciones"><option value="es">Español</option><option value="en">English</option></select>
+<ol id="refInstructions"></ol></details>
+</div>
+<details id="refSearch"><summary>Buscar otra referencia</summary>
+<input type="search" class="field" placeholder="Nombre en inglés o ID" id="refQuery" aria-label="Buscar ficha">
+<select id="refOptions" size="4" aria-label="Resultados"></select>
+<button id="refReset" class="line" type="button">Restaurar sugerencia</button>
+<small>La elección manual es temporal. No cambia la revisión.</small></details>
+<details id="refCredit"><summary>Fuentes y licencia</summary>
+<a id="refSource" target="_blank" rel="noopener noreferrer">Exercises Dataset ↗</a>
+<p>GIF externos © Gym visual — <a href="https://gymvisual.com/" target="_blank" rel="noopener noreferrer">gymvisual.com</a>. Solo se abren al pulsar el enlace.</p>
+<pre id="refLicense"></pre></details>
+</section>
 <div class="chips" id="revFilters"></div>
 <div id="revList"></div>
 </div>

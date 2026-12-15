@@ -5,6 +5,7 @@ COPY channels/MuscleInFrames/renderer/requirements.txt infra/docker/requirements
 RUN pip install --no-cache-dir -r requirements.txt -r requirements-service.txt
 COPY channels/MuscleInFrames/renderer/render.py channels/MuscleInFrames/renderer/render.py
 COPY factory/ factory/
+COPY channels/MuscleInFrames/motion_catalog.csv channels/MuscleInFrames/motion_catalog.csv
 COPY infra/database/ infra/database/
 FROM service AS tests
 RUN pip install --no-cache-dir 'httpx>=0.27,<0.29'
