@@ -1,5 +1,9 @@
 # Evidencia de ejecución — 2026-12-14
 
+## Piloto V3 en GEEKOM · 2026-12-15
+
+[Comandos](../channels/MuscleInFrames/MOTION_LIBRARY.md). Blender 4.5.6 LTS con descarga verificada por SHA-256, Cycles CPU en Ryzen AI 9 HX 370, seis hilos y límite de 5 GiB. Las 18 poses tardaron 23,843 s. Los seis ciclos de tres ejercicios tardaron 207,262 s de render. Se conservaron seis escenas y 222 PNG con hashes verificados. Las cuatro secuencias comparables con v3-7ede7e48 dieron una diferencia media absoluta de alfa menor de 0,00005 sobre 255 por secuencia. Sin referencia para elevaciones y press femeninos con carga. Revisión visual de poses, sin validación profesional. MP4 de revisión H.264 yuv420p de 432 fotogramas, 18 s, SHA-256 c383596b5122a5e25f168912320dc1e491cb1fa81c02975bbcf163956d388715. Sin cambios en producción.
+
 ## Estudio aa9fa1e751df
 
 GEEKOM completó Circuito inicial al primer intento en 55 s. La API devolvió HTTP 200 y 31 016 580 bytes en estado DRAFT. SHA-256 verificado también en Atlantis `b16a928dd2bbfb4647a3c7feeefba28230ab1200f81b1b270bd5baca7c2901dc`. FFmpeg identificó 12 minutos, H.264 1280×720 a 24 fps y AAC estéreo a 48 kHz. Se revisaron fotogramas de calentamiento, trabajo y cierre.
