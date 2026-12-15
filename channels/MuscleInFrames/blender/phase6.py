@@ -52,6 +52,9 @@ def make(sex, move):
         bpy.ops.render.render(write_still=True)
 
 
-for move in MOVES:
+selected = os.getenv("MOVE")
+if selected and selected not in MOVES:
+    raise ValueError(f"Unknown move: {selected}")
+for move in (selected,) if selected else MOVES:
     for sex in ["female", "male"]:
         make(sex, move)

@@ -7,6 +7,10 @@ def configure():
     scene.render.engine = 'CYCLES'
     prefs = bpy.context.preferences.addons['cycles'].preferences
     backend = os.getenv('BACKEND', 'CUDA')
+    if backend == 'CPU':
+        scene.cycles.device = 'CPU'
+        print('CYCLES CPU', bpy.app.version_string, flush=True)
+        return scene
     prefs.compute_device_type = backend
     prefs.refresh_devices()
     enabled = []
