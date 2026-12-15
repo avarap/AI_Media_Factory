@@ -1,4 +1,4 @@
-"""Read-only, pinned exercise text for human review. Never fetch remote media."""
+"""Pinned review metadata. Only the viewer's browser loads the selected GIF."""
 from functools import lru_cache
 import hashlib
 import json
@@ -10,6 +10,7 @@ from factory import catalog
 BASE = Path("/motion_plates/comparison/v1")
 REV = "7455efae41b330c265e7cd4b78dfa848e7ce5ebd"
 SOURCE = "https://github.com/avarap/exercises-dataset/blob/" + REV + "/"
+GIF_ROOT = "https://raw.githubusercontent.com/avarap/exercises-dataset/" + REV + "/videos/"
 CHECKSUM = "656634224b8977b99a6d765470ee123260d4979715eaa4e7c0b7c8bb0d79f93d"
 
 
@@ -49,6 +50,7 @@ def _load():
             "target": row["target"], "secondary": row["secondary_muscles"],
             "steps": {lang: row["instruction_steps"][lang] for lang in ("es", "en")},
             "url": SOURCE + path,
+            "gif": GIF_ROOT + path.removeprefix("videos/"),
         }
     mapping = links()
     if len(items) != 1324 or any(m["id"] and m["id"] not in items for m in mapping.values()):

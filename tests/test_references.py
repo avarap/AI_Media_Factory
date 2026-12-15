@@ -45,6 +45,8 @@ class ExerciseReferences(unittest.TestCase):
                 row = references.detail("0294")
                 self.assertEqual(row["steps"]["es"], ["uno"])
                 self.assertEqual(row["url"], references.SOURCE + "videos/0294-abc.gif")
+                self.assertEqual(row["gif"], "https://raw.githubusercontent.com/avarap/exercises-dataset/"
+                                 + references.REV + "/videos/0294-abc.gif")
                 self.assertNotIn("image", row)
                 self.assertIsNone(references.detail("../secret"))
             references._load.cache_clear()

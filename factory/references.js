@@ -1,4 +1,4 @@
-// Private review helper. Opening a GitHub page is the only media interaction.
+// Only the selected reference appears in the private review panel.
 const references = (() => {
   const el = id => document.getElementById(id);
   const route = '/v1/screening/references';
@@ -42,6 +42,18 @@ const references = (() => {
     }
     list.scrollTop=0;
   }
+  function showGif(row, request) {
+    const box=el('refAnimation');
+    box.textContent='Cargando GIF…';
+    const img=new Image(180,180);
+    img.alt='Referencia animada de '+row.name;
+    img.referrerPolicy='no-referrer';
+    img.onload=()=>{if(request===generation) box.replaceChildren(img)};
+    img.onerror=()=>{
+      if(request===generation) box.textContent='No se pudo cargar el GIF. Puedes abrirlo en GitHub.';
+    };
+    img.src=row.gif;
+  }
   async function choose(id, manual=false) {
     const request = ++generation;
     const kind = manual?'manual':selected.kind;
@@ -50,6 +62,7 @@ const references = (() => {
     badge.textContent=labels[kind];
     el('refCheck').textContent=selected.check;
     el('refBody').hidden=true;
+    el('refAnimation').replaceChildren();
     current=null;
     if(!id) return;
     try {
@@ -58,6 +71,7 @@ const references = (() => {
       current=row;
       el('refName').textContent=row.id+' · '+row.name;
       el('refLink').href=row.url;
+      showGif(row, request);
       const muscles = [row.target,...row.secondary].map(x=>terms[x]||x);
       el('refMuscles').textContent=(terms[row.equipment]||row.equipment)+' · Principal: '+muscles[0]+
         (muscles.length>1?' · Secundarios: '+muscles.slice(1).join(', '):'');
@@ -71,7 +85,7 @@ const references = (() => {
     generation++;
     index=selected=current=null;
     el('comparison').hidden=true;
-    for(const id of ['refName','refCheck','refMuscles','refInstructions','refLicense','refOptions']) el(id).replaceChildren();
+    for(const id of ['refName','refCheck','refAnimation','refMuscles','refInstructions','refLicense','refOptions']) el(id).replaceChildren();
     el('refLink').removeAttribute('href');
     el('refQuery').value='';
   }

@@ -116,7 +116,11 @@ def dashboard():
         headers={
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+            "Content-Security-Policy": (
+                "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                f"img-src 'self' data: {references.GIF_ROOT}; connect-src 'self'; "
+                "media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+            ),
         },
     )
 
