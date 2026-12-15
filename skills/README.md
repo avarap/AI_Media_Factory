@@ -10,6 +10,7 @@ Lee AGENTS.md y BACKLOG.md primero. Carga únicamente las skills relevantes para
 | visual-production | Personajes, animaciones, render y QA técnico |
 | audio-licensing | Voz, música, Suno y subtítulos |
 | publishing-qa | Revisión previa a publicación y monetización |
+| motion-catalog-review | Pre-validación de lotes V3, revisión humana y promoción al estudio |
 | audience-analytics | Experimentos y decisiones según resultados |
 
 Estas skills son instrucciones versionadas para agentes que tengan acceso al repo; no se instalan automáticamente en ChatGPT, Claude o Hermes. No requieren credenciales. Mantenerlas cortas, actualizar únicamente cuando exista un fallo o mejora demostrable.
