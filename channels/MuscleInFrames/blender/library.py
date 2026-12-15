@@ -136,7 +136,14 @@ def make(sex, move):
     bpy.context.preferences.filepaths.save_version=0
     scene.render.filepath="//"
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"motion.blend"))
-    frames = [0, 12, 24] if preview else range(48 if (move in CIRCLES or move in ALTERNATE_LIB) else 25)
+    if preview:
+        frames = [0, 12, 24]
+    elif move in CIRCLES:
+        frames = range(48)
+    elif move in ALTERNATE_LIB:
+        frames = list(range(half + 1)) + list(range(2 * half, 3 * half + 1))
+    else:
+        frames = range(half + 1)
     for i in frames:
         scene.frame_set(i)
         scene.render.filepath=str(out/f"{i:02}.png")
