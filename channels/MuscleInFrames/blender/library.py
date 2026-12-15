@@ -40,7 +40,9 @@ def make(sex, move, side):
     if move=="knee_plank":
         block((.43,0,.015),(2.14,.83,.03),"Jade",.012)
     elif move in {"hip_abduction","external_rotation"}:
-        block((0,0,.015),(.97,2.76,.03),"Jade",.012)
+        block((.08,0,.018),(1.08,2.78,.036),"Jade",.012)
+        for y in (-1.30,1.30):
+            block((.08,y,.037),(1.02,.022,.002),"Midnight",.001)
     elif move=="side_plank":
         block((.04,0,.015),(1.38,2.32,.03),"Jade",.012)
     elif move in SUPINE | PRONE | KNEEL:
@@ -131,7 +133,9 @@ def make(sex, move, side):
     if move=="iso_curl":
         pos,focus,scale=(4.8,-4.6,1.7),(.1,0,1.04),2.38
     if move in {"hip_abduction","external_rotation"}:
-        pos,focus,scale=(5.6,0,3.8),(0,0,.33),3.02
+        pos,focus,scale=(5.6,0,2.65),(.08,0,.37),3.04
+    if move=="external_rotation":
+        pos,focus,scale=(5.4,-1.55,4.7),(.08,0,.30),3.22
     if move=="side_plank":
         pos,focus,scale=(4.8,-2.35 if side=="R" else 2.35,3.35),(.04,0,.42),2.94
     if move=="knee_plank":

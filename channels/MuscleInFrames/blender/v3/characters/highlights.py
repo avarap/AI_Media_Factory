@@ -120,7 +120,8 @@ def apply_regions(scene, move, half):
         glow = accent.inputs["Emission Strength"]
         steps = 4 if scene.frame_end == 4 * half else 2
         for step in range(steps + 1):
-            glow.default_value = 0.54 if step % 2 else 0.05
+            hold = scene.get("isometric_hold", False) and 0 < step < steps
+            glow.default_value = 0.54 if step % 2 or hold else 0.05
             glow.keyframe_insert("default_value", frame=step * half)
         mix = nodes.new("ShaderNodeMixShader")
         mix.location = (410, 400)

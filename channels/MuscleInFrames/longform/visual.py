@@ -199,6 +199,13 @@ def _max_frame(library, m):
     return 36
 
 
+def _cycle_frame(move, t, max_k):
+    # One second up, two seconds at full tension, one second down at 24 fps.
+    if move == "iso_curl":
+        return round(min(t, 24, 96 - t) * (max_k / 24))
+    return round(min(t, 96 - t) * (max_k / 48))
+
+
 def render(plan, library, title, recipe):
     for m in dict.fromkeys(b["scene"] for b in plan):
         is_move = m in spec or (_resolve_plate_dir(library, m) / "female" / "00.png").is_file()
@@ -237,7 +244,7 @@ def render(plan, library, title, recipe):
         for t in range(n):
             pic = draw(
                 m,
-                round(min(t, 96 - t) * (max_k / 48)) if n == 96 else t,
+                _cycle_frame(m, t, max_k) if is_move else t,
                 library,
                 title,
                 recipe,

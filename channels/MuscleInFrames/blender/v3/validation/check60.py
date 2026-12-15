@@ -13,12 +13,12 @@ assert len(GROUP) == 44
 
 def check_take(move, side):
     assert move in GROUP
-    end = 96 if move in ALTERNATE_LIB else 48
+    end = 96 if move in ALTERNATE_LIB or move == "iso_curl" else 48
     traces = []
     for sex in ("female", "male"):
         folder = Path("/full", move, "left" if side=="L" else "", sex)
         deadline = time.monotonic() + 1200
-        while not (folder / ("72.png" if end == 96 else "24.png")).exists():
+        while not (folder / ("72.png" if move in ALTERNATE_LIB else "24.png")).exists():
             if time.monotonic() > deadline:
                 raise TimeoutError(move)
             time.sleep(4)
@@ -47,10 +47,14 @@ def check_take(move, side):
             return max((x-y).length for x,y in zip(a,b))
         assert gap(trace[0],trace[-1]) < .0001, (move,sex,"loop")
         peak = max(gap(trace[i-1],trace[i]) for i in range(1,end+1))
-        if move in {"iso_curl", "wall_sit", "knee_plank"}:
+        if move in {"wall_sit", "knee_plank"}:
             assert max(gap(trace[0],f) for f in trace) < .0001, (move,sex,peak)
         else:
             assert .0001 < peak < .23, (move,sex,peak)
+        if move == "iso_curl":
+            assert scene["isometric_hold"]
+            assert max(gap(trace[24], f) for f in trace[24:73]) < .0001
+            assert all(trace[24][k].z - trace[0][k].z > .25 for k in (2, 3))
         if move == "supported_row":
             assert trace[24][2].z - trace[0][2].z > .25
             assert max((f[3]-trace[0][3]).length for f in trace) < .002

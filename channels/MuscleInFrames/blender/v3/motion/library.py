@@ -86,7 +86,7 @@ def pose(rig, m, frame, t, phase, lead=-1):
         hip = V((0,0,.165))
     elif m in SIDE:
         roll = 90 * (-lead if m == "hip_abduction" else 1)
-        hip = V((0,0,.21))
+        hip = V((0,0,.21 if m=="clamshell" else .237))
         if m == "clamshell":
             a,b = -45,75
     elif m in KNEEL:
@@ -144,6 +144,10 @@ def pose(rig, m, frame, t, phase, lead=-1):
     spine = base @ Z(yaw) @ Y(trunk)
     if m=="side_plank":
         spine=X(-lead*degrees(beta))
+    if m=="hip_abduction":
+        spine=X(-lead*64)
+    if m=="external_rotation":
+        spine=X(77)
     if m=="pelvic_tilt":
         # Counter-rotate the spine to keep the shoulders on the mat.
         spine=Y(-98-6*tilt)
@@ -154,8 +158,9 @@ def pose(rig, m, frame, t, phase, lead=-1):
     root.keyframe_insert("location",frame=frame,group="root")
     joint("pelvis",pelvis)
     joint("spine",spine)
-    joint("neck",spine if m=="side_plank" else base@Z(yaw)@Y(head))
-    joint("head",spine if m=="side_plank" else base@Z(yaw)@Y(head))
+    neck = spine if m in {"side_plank","hip_abduction"} else base@Z(yaw)@Y(head)
+    joint("neck",neck)
+    joint("head",neck)
 
     for s, suffix in [(-1,".R"),(1,".L")]:
         right = s < 0
@@ -196,7 +201,9 @@ def pose(rig, m, frame, t, phase, lead=-1):
                 q=X(-18)@Quaternion(direction.normalized(),radians(-45*t))
                 thigh,shin,shoe=base@q@Y(a),base@q@Y(b),base@q
         if m=="hip_abduction" and s != lead:
-            thigh=shin=shoe=base@X(38*t*(-lead))
+            thigh=shin=shoe=base@X((41*t-10)*(-lead))
+        if m=="external_rotation" and not right:
+            thigh=shin=shoe=base@X(-10)
         if m=="dead_bug":
             active = s == lead
             thigh,shin,shoe=Y(-161+85*t*active),Y(-85+7*t*active),Y(-67)
@@ -277,11 +284,26 @@ def pose(rig, m, frame, t, phase, lead=-1):
             angle=radians(12+(80 if m=="scaption" else 141)*t)
             v=(.48*sin(angle),.88*s*sin(angle),-cos(angle))
             arm,fore=upper(v),lower(v)
-        elif m=="external_rotation" and not right:
-            arm=base@Y(-5)
-            fore=base@X(0)@Z(65*t)@Y(-90)
+        elif m=="external_rotation":
+            if right:
+                # The lower arm lies along the mat, under the head.
+                arm=upper((.22,-1,-.06))
+                fore=lower((.42,-1,0))
+            else:
+                arm=upper((.04,1,-.30))
+                fore=base@Z(65*t)@Y(-90)
+        elif m=="hip_abduction":
+            shoulder=hip+pelvis@V((.03,0,.145))+spine@V((0,.207*s,.385))
+            if s==lead:
+                # Rest the elbow on the mat, with the palm under the temple.
+                arm=upper((.22,s,-.36))
+                fore=lower((.04,-.36*s,1))
+                wrist=lower((0,-s,.4))
+            else:
+                p,q=links(V((.34,-.40*s,.085))-shoulder,V((.5,.8*s,.1)),arm0.length)
+                arm,fore,wrist=upper(p),lower(q),Y(-90)
         elif m in SIDE:
-            if s == (lead if m == "hip_abduction" else -1):
+            if right:
                 arm=base@Y(-155)
                 fore=base@Y(-208)
             else:
@@ -312,7 +334,7 @@ def pose(rig, m, frame, t, phase, lead=-1):
                 arm,fore=upper(p),lower(q)
                 wrist=X(-90)
         elif m=="iso_curl":
-            fore=Y(-94)
+            fore=Y(-12-82*t)
         elif m=="overhead_extension":
             if right:
                 arm=Y(-172)
@@ -364,10 +386,13 @@ def pose(rig, m, frame, t, phase, lead=-1):
 
 
 def animate(scene, rig, move, half, side="R"):
-    end = half * (4 if move in ALTERNATE_LIB else 2)
+    end = half * (4 if move in ALTERNATE_LIB or move=="iso_curl" else 2)
+    scene["isometric_hold"] = move=="iso_curl"
     scene.frame_start,scene.frame_end,scene.render.fps=0,end,24
     for i in range(end+1):
         phase=pi*i/half
+        if move=="iso_curl":
+            phase=pi*min(i,half,end-i)/half
         lead = -1 if i<2*half or i==end else 1
         if move in SPLIT_SIDES and move != "suitcase_march":
             lead = -1 if side == "R" else 1

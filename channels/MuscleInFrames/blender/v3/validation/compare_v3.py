@@ -13,7 +13,9 @@ SIZE = (1280, 1400)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
-def cycle(alternate):
+def cycle(alternate, isometric=False):
+    if isometric:
+        return [min(t, HALF, 4 * HALF - t) for t in range(4 * HALF)]
     rep = list(range(HALF + 1)) + list(range(HALF - 1, 0, -1))
     return rep + [i + (48 if alternate else 0) for i in rep]
 
@@ -39,7 +41,7 @@ def backdrop(number, title, index, count):
 
 
 def frames(source, folder, surface):
-    indices = cycle((folder / "female/48.png").exists())
+    indices = cycle((folder / "female/48.png").exists(), folder.name == "iso_curl")
     for sex in SEXES:
         files = {f.name for f in (folder / sex).glob("*.png")}
         if files != {f"{i:02}.png" for i in indices}:

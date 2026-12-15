@@ -19,7 +19,8 @@ SIDES = {
 
 
 def encode(root, target, number, row, label):
-    indices = cycle((root / "female/48.png").exists())
+    isometric = row["id"] == "iso_curl"
+    indices = cycle((root / "female/48.png").exists(), isometric)
     for sex in SEXES:
         folder = root / sex
         if {p.name for p in folder.glob("*.png")} != {f"{i:02}.png" for i in indices}:
@@ -35,7 +36,7 @@ def encode(root, target, number, row, label):
     draw.text((1245, 41), label, font=font(22), fill=LIME, anchor="rm")
     draw.line((640, 110, 640, 650), fill="#d1d9cf", width=2)
     draw.text((32, 690), "MUSCLE IN FRAMES", font=font(16), fill=GREEN, anchor="lm")
-    draw.text((1248, 690), "V3    /    REV. 5", font=font(16), fill=GREEN, anchor="rm")
+    draw.text((1248, 690), "V3    /    REV. 6", font=font(16), fill=GREEN, anchor="rm")
     target.parent.mkdir(exist_ok=True, parents=True)
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-n", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", "1280x720", "-r", "24", "-i", "-", "-c:v", "libx264", "-threads", "3",
@@ -52,6 +53,10 @@ def encode(root, target, number, row, label):
                         raise ValueError(f"Check frame boundaries: {path} {box}")
                     view.paste(plate, (32 + col*640, 88), plate)
             bar = ImageDraw.Draw(view)
+            if isometric:
+                phase = "SUBE" if tick <= 24 else "MANTÉN" if tick <= 72 else "BAJA"
+                bar.rounded_rectangle((562, 333, 718, 389), 14, GREEN)
+                bar.text((640, 361), phase, font=font(22), fill=LIME, anchor="mm")
             bar.rounded_rectangle((310, 687, 970, 694), 3, "#dbe0d9")
             bar.rounded_rectangle((310, 687, 310 + 660*tick//len(indices), 694), 3, "#178a79")
             encoder.stdin.write(view.tobytes())

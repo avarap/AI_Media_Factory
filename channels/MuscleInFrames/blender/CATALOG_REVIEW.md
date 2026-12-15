@@ -39,11 +39,13 @@ Si se corrige una acción, renderizarla en una carpeta nueva con ONLY. Para cada
 
 ## Revisión antes de activar
 
-En GEEKOM, **Revisión → Pendientes** muestra nueve ejercicios con el pie **V3 / REV. 5**. En 39, 46, 49 y 53 se elige derecho o izquierdo. El lado indica, respectivamente, la pierna elevada, el antebrazo apoyado, la mano que sostiene la pesa y el pie de apoyo. Ambos vídeos comparten valoración, nota y etiquetas. La comparativa de la REV. 3 es histórica.
+La **REV. 6** de GEEKOM devuelve 17, 23 y 39 a **Revisión → Pendientes**. El 17 muestra la esterilla y el brazo inferior. El 23 indica un segundo de subida, dos de pausa y uno de bajada. El 39 muestra la cabeza apoyada en la mano y el codo sobre la esterilla.
+
+En 39, 46, 49 y 53 se elige derecho o izquierdo. El lado indica, respectivamente, la pierna elevada, el antebrazo apoyado, la mano que sostiene la pesa y el pie de apoyo. Ambos vídeos comparten valoración, nota y etiquetas. La comparativa de la REV. 3 es histórica.
 
 Las tomas derechas usan la ruta habitual y las izquierdas se guardan en `full/<movimiento>/left/<personaje>` y `screening/left/<archivo>.mp4`. La interfaz solicita la toma con `?side=R` o `?side=L`. Ambas se conservan al aprobar, con sus respectivas huellas en el manifiesto final. El selector solo afecta a la revisión. El montaje largo sigue leyendo la toma principal.
 
-Para repetir el montaje de esta ronda se usa `ONLY="supported_row external_rotation iso_curl wall_sit hip_abduction side_plank pelvic_tilt suitcase_march single_calf"` en el render y en `check60.py`. En el contenedor de composición, montar las placas y el código en solo lectura y utilizar una salida vacía.
+Para repetir la REV. 6 se usa `ONLY="external_rotation iso_curl hip_abduction"` en el render y en `check60.py`. En el contenedor de composición, montar las placas y el código en solo lectura y utilizar una salida vacía.
 
 ```bash
 python -B /src/v3/validation/review_takes.py /catalog/motion_catalog.csv /full /out

@@ -21,7 +21,10 @@ def frames(move, animated):
     if not available:
         raise HTTPException(404)
     max_frame = min(36, available[-1])
-    if animated:
+    if animated and move == "iso_curl" and max_frame == 24:
+        # Match the 4 s review loop at the gallery's 10 fps.
+        sequence = [round(min(t, 10, 40 - t) * 2.4) for t in range(40)]
+    elif animated:
         seq = [i for i in range(0, max_frame + 1, 2) if (female_dir / f"{i:02}.png").is_file()]
         sequence = seq + list(reversed(seq[1:-1]))
     else:

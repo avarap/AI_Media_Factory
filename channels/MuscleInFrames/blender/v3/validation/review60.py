@@ -8,6 +8,7 @@ import time
 from PIL import Image, ImageDraw, ImageFont
 
 from review10 import MOVES, verify
+from compare_v3 import cycle
 
 OUT = Path("screening")
 SEXES = ("female", "male")
@@ -89,8 +90,11 @@ def encode(row, number, path):
             page.paste(plate,(30+k*640,88),plate)
         frames.append(page)
     assert all(len(group)>5 for group in fingerprints)
-    indices=list(range(n)) if circle else list(range(half+1))+list(range(half-1,0,-1))
-    indices*=2
+    if move == "iso_curl":
+        indices = cycle(False, isometric=True)
+    else:
+        indices=list(range(n)) if circle else list(range(half+1))+list(range(half-1,0,-1))
+        indices*=2
     process=sp.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1280x720",
                       "-r","24","-i","-","-c:v","libx264","-threads","3","-pix_fmt","yuv420p",
                       "-crf","17","-movflags","+faststart",str(path)],stdin=sp.PIPE)
