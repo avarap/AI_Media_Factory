@@ -75,6 +75,7 @@ def list_clips() -> dict:
                     "slug": slug,
                     "title": f"{num} · {slug.replace('_', ' ')}",
                     "filename": entry.name,
+                    "has_left": resolve_video(entry.name, "L") is not None,
                     "status": status,
                     "tags": [t for t in rev.get("tags", []) if t in STANDARD_TAGS],
                     "note": str(rev.get("note", "")),
@@ -111,12 +112,13 @@ def list_clips() -> dict:
     return {"items": items, "summary": summary, "final": final_info}
 
 
-def resolve_video(filename: str) -> Path | None:
-    if not CLIP_RE.match(filename):
+def resolve_video(filename: str, side: str = "R") -> Path | None:
+    if not CLIP_RE.fullmatch(filename) or side not in ("L", "R"):
         return None
     root = screening_dir()
-    candidate = (root / filename).resolve()
-    if not candidate.is_relative_to(root) or not candidate.is_file():
+    folder = root / "left" if side == "L" else root
+    candidate = (folder / filename).resolve()
+    if candidate.parent != folder or not candidate.is_file():
         return None
     return candidate
 
@@ -161,6 +163,11 @@ def promote_approved() -> dict:
         for existing in final_dir.glob("*.mp4"):
             if existing.name not in keep_files:
                 existing.unlink()
+        left_dir = final_dir / "left"
+        keep_left = {item["filename"] for item in approved if item["has_left"]}
+        for existing in left_dir.glob("*.mp4"):
+            if CLIP_RE.fullmatch(existing.name) and existing.name not in keep_left:
+                existing.unlink()
         entries = []
         promoted_at = datetime.now(timezone.utc).isoformat()
         for item in approved:
@@ -168,12 +175,15 @@ def promote_approved() -> dict:
             if not src.is_file():
                 continue
             dst = final_dir / item["filename"]
-            if not dst.is_file() or dst.stat().st_size != src.stat().st_size:
-                shutil.copy2(src, dst)
-            with src.open("rb") as fh:
-                digest = hashlib.file_digest(fh, "sha256").hexdigest()
+            digest = _copy_verified(src, dst)
+            extra = {}
+            if item["has_left"]:
+                left_dir.mkdir(exist_ok=True)
+                extra["left_sha256"] = _copy_verified(root / "left" / src.name, left_dir / src.name)
+                extra["left_filename"] = "left/" + src.name
             entries.append(
                 {
+                    **extra,
                     "id": item["id"],
                     "number": item["number"],
                     "slug": item["slug"],
@@ -192,3 +202,18 @@ def promote_approved() -> dict:
         tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         os.replace(tmp, manifest_path)
     return payload
+
+
+def _copy_verified(src: Path, dst: Path) -> str:
+    def sha256(path):
+        with path.open("rb") as fh:
+            return hashlib.file_digest(fh, "sha256").hexdigest()
+
+    digest = sha256(src)
+    if not dst.is_file() or sha256(dst) != digest:
+        tmp = dst.with_suffix(".tmp")
+        shutil.copy2(src, tmp)
+        if sha256(tmp) != digest:
+            raise OSError("Screening copy mismatch")
+        os.replace(tmp, dst)
+    return digest

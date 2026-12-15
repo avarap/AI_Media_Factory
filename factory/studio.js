@@ -190,13 +190,30 @@ function selectClip(id){
  const badge=$('revBadge');badge.className='rev-badge '+item.status;badge.textContent=revLabel(item.status);
  $('revNote').value=item.note||'';
  revSelectedTags=new Set(item.tags||[]);renderRevTags();
- const v=$('revVideo');
- if(v.dataset.clip!==item.id){v.dataset.clip=item.id;v.src='/v1/screening/video/'+item.filename;v.playbackRate=Number($('revSpeed').value);v.loop=$('revLoop').checked}
+ $('revSides').hidden=!item.has_left;
+ $('revApprove').textContent=item.has_left?'Aprobar ambos lados':'Aprobar';
+ playReviewSide('R');
  $('revList').querySelectorAll('.rev-item').forEach((el,idx)=>{
   const list=revItems.filter(i=>revFilter==='all'||i.status===revFilter);
   el.classList.toggle('active',list[idx]?.id===item.id)
  });
 }
+function playReviewSide(side){
+ if(!revCurrent||(!revCurrent.has_left&&side==='L'))return;
+ for(const [id,value] of [['revLeft','L'],['revRight','R']]){
+  $(id).classList.toggle('selected',side===value);
+  $(id).setAttribute('aria-pressed',String(side===value));
+ }
+ const v=$('revVideo');
+ const key=revCurrent.id+'-'+side;
+ if(v.dataset.clip===key)return;
+ v.dataset.clip=key;
+ v.src='/v1/screening/video/'+revCurrent.filename+'?side='+side;
+ v.defaultPlaybackRate=v.playbackRate=Number($('revSpeed').value);
+ v.loop=$('revLoop').checked;
+}
+$('revLeft').onclick=()=>playReviewSide('L');
+$('revRight').onclick=()=>playReviewSide('R');
 function updateFinalInfo(finalData,approvedCount){
  const count=finalData?.count||0;
  const upToDate=Boolean(finalData?.up_to_date);
@@ -227,7 +244,13 @@ async function saveClipReview(status){
   $('revSummary').textContent=(s.approved||0)+' aprobados · '+(s.needs_fix||0)+' a corregir · '+(s.pending||0)+' pendientes ('+(s.total||0)+' total)';
   updateFinalInfo(data.final,s.approved||0);
   if(status==='approved')loadCatalog();
-  toast(data.item.title+' · '+revLabel(status));renderScreening();selectClip(data.item.id);
+  toast(data.item.title+' · '+revLabel(status));
+  if(revFilter!=='all' && revFilter!==data.item.status){
+   const next=revItems.slice(idx+1).concat(revItems.slice(0,idx)).find(item=>item.status===revFilter);
+   if(next)revCurrent=next;
+   else revFilter='all';
+  }
+  renderScreening();selectClip(revCurrent.id);
  }catch(err){toast(err.message)}
 }
 $('revPrev').onclick=()=>{const list=revItems.filter(i=>revFilter==='all'||i.status===revFilter);const i=list.findIndex(x=>x.id===revCurrent?.id);if(i>0)selectClip(list[i-1].id)};

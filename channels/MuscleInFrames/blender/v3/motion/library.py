@@ -1,5 +1,5 @@
 """Additional V3 review actions. Model-space angles, metres, and two-link reach."""
-from math import asin, cos, degrees, sin, pi, sqrt, radians
+from math import acos, asin, atan2, cos, degrees, hypot, sin, pi, sqrt, radians
 from mathutils import Vector as V, Quaternion
 from .batch10 import pitch as Y, legs, solve
 from .phase6 import rot
@@ -34,7 +34,8 @@ KNEEL = set("donkey_kick fire_hydrant shoulder_tap".split())
 SEAT = set("concentration seated_calf knee_extension sit_stand".split())
 PRONE = {"prone_w", "prone_pull"}
 CIRCLES = {"shoulder_circles", "hip_circles"}
-ALTERNATE_LIB = {"lateral_lunge", "dead_bug", "heel_slide", "suitcase_march", "standing_cross", "single_calf", "shoulder_tap", "hip_abduction", "donkey_kick", "fire_hydrant", "side_plank"}
+ALTERNATE_LIB = {"lateral_lunge", "dead_bug", "heel_slide", "suitcase_march", "standing_cross", "shoulder_tap", "donkey_kick", "fire_hydrant"}
+SPLIT_SIDES = {"hip_abduction", "side_plank", "suitcase_march", "single_calf"}
 
 
 def links(end, bias, a=.343, b=.321):
@@ -72,8 +73,13 @@ def pose(rig, m, frame, t, phase, lead=-1):
             trunk = 33
     elif m in SUPINE:
         trunk = head = -90
-        hip = V((0,0,.205))
-        a, b = solve(.59,-.07)
+        lift = 0
+        if m == "pelvic_tilt":
+            tilt = min(1.0, t / .86)
+            tilt = tilt * tilt * (3 - 2 * tilt)
+            lift = .087 * tilt
+        hip = V((0,0,.205 + lift))
+        a, b = solve(.59,-.07 - lift)
     elif m in PRONE:
         trunk = 90
         head, a, b, foot = 88, 85, 95, 55
@@ -91,7 +97,7 @@ def pose(rig, m, frame, t, phase, lead=-1):
     elif m == "wall_slide":
         a, b = -14, -8
     elif m == "wall_sit":
-        a = -38-31*min(1,t*1.6)
+        a = -69
         b = degrees(asin((legs(a,0).x-.41)/.4))
     elif m == "lateral_lunge":
         hip = V((-.03-.16*t,-.26*t*(-lead),.83-.20*t))
@@ -102,9 +108,12 @@ def pose(rig, m, frame, t, phase, lead=-1):
         a, b, foot = ang+9, 111, 58
         hip = V((0,0,.09))-Y(a)@V((.067,0,-.4))
     elif m == "side_plank":
-        roll = -90 * lead
-        a,b = 0,68
-        hip = V((0,0,.485))
+        # Keep the lower ankle fixed as the hips move down and back up.
+        height = .485 - .125*t
+        alpha = atan2(.154,.8) + acos((height-.115) / hypot(.154,.8))
+        roll = -lead * degrees(alpha)
+        hip = V((0,-lead*(.79-.80*sin(alpha)+.154*cos(alpha)),height))
+        beta = acos((.426-height-.145*cos(alpha))/hypot(.385,.207)) - atan2(.207,.385)
     elif m in ("incline_pushup","wall_extension"):
         trunk = 33+16*t if m=="incline_pushup" else 12+12*t
         a = b = trunk
@@ -134,13 +143,11 @@ def pose(rig, m, frame, t, phase, lead=-1):
     base = X(roll)
     spine = base @ Z(yaw) @ Y(trunk)
     if m=="side_plank":
-        spine=X(-74*lead)
+        spine=X(-lead*degrees(beta))
     if m=="pelvic_tilt":
         # Counter-rotate the spine to keep the shoulders on the mat.
-        tilt = min(1.0, t / .78)
-        tilt = tilt * tilt * (3 - 2 * tilt)
-        spine=Y(-101+12*tilt)
-    pelvis = base @ Y(trunk + (19-34*tilt if m=="pelvic_tilt" else 0))
+        spine=Y(-98-6*tilt)
+    pelvis = base @ Y(trunk + (10-19*tilt if m=="pelvic_tilt" else 0))
     root = rig.pose.bones["root"]
     root.location = root.bone.matrix_local.to_quaternion().inverted() @ (
         hip-V((0,0,.91))-pelvis@V((-.03,0,0)))
@@ -197,9 +204,8 @@ def pose(rig, m, frame, t, phase, lead=-1):
             shin=Y(b+5*t)
             shoe=Y(25*t)
             thigh=Y(a-9*t)
-        if m=="side_plank":
-            thigh=base@X(48*lead-8*s)
-            shin=base@X(-6*s)@Y(b)
+        if m=="side_plank" and s != lead:
+            thigh=shin=shoe=base@X(lead*10)
         if m=="concentration":
             thigh=Z(26*s)@thigh
             shin=Z(20*s)@shin
@@ -249,11 +255,12 @@ def pose(rig, m, frame, t, phase, lead=-1):
                 fore=lower((0,-s*(.55*(1-t)+.09),1))@Z(90*s)
         elif m=="supported_row":
             if right:
-                arm=Y(61*t)
-                fore=Y(-3+4*t)@Z(90*s)
+                arm=upper((-sin(radians(86*t)), -.16, -cos(radians(86*t))))
+                fore=Y(-4-21*t)@Z(90*s)
             else:
-                arm,fore=Y(-9),Y(-18)
-                wrist=Y(-85)
+                shoulder=hip+spine@V((.03,.207,.53))
+                p,q=links(V((.435,.225,.683))-shoulder,V((-.7,.45,-.4)),arm0.length)
+                arm,fore,wrist=upper(p),lower(q),Y(-90)
         elif m=="reverse_fly":
             arm=upper((-.12*t,s*(.18+.8*t),-1+.98*t))
             fore=lower((-.18,s*(.15+.65*t),-1+.55*t))@Z(-90*s)
@@ -305,7 +312,7 @@ def pose(rig, m, frame, t, phase, lead=-1):
                 arm,fore=upper(p),lower(q)
                 wrist=X(-90)
         elif m=="iso_curl":
-            fore=Y(-20-75*t)
+            fore=Y(-94)
         elif m=="overhead_extension":
             if right:
                 arm=Y(-172)
@@ -314,13 +321,16 @@ def pose(rig, m, frame, t, phase, lead=-1):
             arm,fore=Y(-72*(1-t)),Y(-86*(1-t))
         elif m in ("knee_extension","seated_calf"):
             arm,fore=Y(-11),Y(-53)
-        elif m in ("lateral_lunge","wall_sit","step_touch"):
+        elif m=="wall_sit":
+            arm,fore=Y(-32),Y(-111)
+        elif m in ("lateral_lunge","step_touch"):
             arm,fore=Y(-24-23*t),Y(-111)
-        elif m in ("leg_curl","standing_extension","single_calf"):
+        elif m in ("leg_curl","standing_extension"):
             arm,fore=Y(-40),Y(-74)
-        elif m=="ankle_rocks":
+        elif m in ("ankle_rocks","single_calf"):
             shoulder=hip+pelvis@V((.03,0,.145))+spine@V((0,0,.405))+clav@V((0,.207*s,-.02))
-            p,q=links(V((.63,.20*s,1.155))-shoulder,V((0,0,-1)))
+            anchor=V((.46,.20*s,1.19)) if m=="single_calf" else V((.63,.20*s,1.155))
+            p,q=links(anchor-shoulder,V((0,0,-1)),arm0.length)
             arm,fore=upper(p),lower(q)
             wrist=Y(-90)
         elif m=="dead_bug":
@@ -333,11 +343,12 @@ def pose(rig, m, frame, t, phase, lead=-1):
             arm,fore=Y(-3),Y(-90)
         elif m=="side_plank":
             if s==lead:
-                arm=upper((0,.09*s,-1))
-                fore=Y(-90)
+                shoulder=hip+pelvis@V((.03,0,.145))+spine@V((0,.207*s,.385))
+                p,q=links(V((.345,.57*s,.094))-shoulder,V((-1,0,-1)),arm0.length)
+                arm,fore,wrist=upper(p),lower(q),Y(-90)
             else:
-                arm=base@X(12*s)
-                fore=base@Y(-28)
+                arm=spine@X(4*s)
+                fore=base@Y(-12)
         elif m=="standing_cross":
             arm=spine@upper((.4,.74*s,.4-.7*t*(s!=lead)))
             fore=spine@lower((-.34,-.6*s,.87))
@@ -352,11 +363,16 @@ def pose(rig, m, frame, t, phase, lead=-1):
             joint("hand"+suffix,wrist)
 
 
-def animate(scene, rig, move, half):
+def animate(scene, rig, move, half, side="R"):
     end = half * (4 if move in ALTERNATE_LIB else 2)
     scene.frame_start,scene.frame_end,scene.render.fps=0,end,24
     for i in range(end+1):
         phase=pi*i/half
-        pose(rig,move,i,(1-cos(phase))/2,phase,-1 if i<2*half or i==end else 1)
+        lead = -1 if i<2*half or i==end else 1
+        if move in SPLIT_SIDES and move != "suitcase_march":
+            lead = -1 if side == "R" else 1
+            if move == "hip_abduction":
+                lead = -lead  # name by moving leg, not supporting leg
+        pose(rig,move,i,(1-cos(phase))/2,phase,lead)
     rig.animation_data.action.name="V3 "+move
     scene.frame_set(0)

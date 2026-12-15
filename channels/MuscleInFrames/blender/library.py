@@ -10,7 +10,7 @@ sys.path.insert(0, "/src")
 from cycles_config import configure
 from v3.characters.bilateral import bilateral
 from v3.characters.highlights import apply_regions
-from v3.motion.library import GROUP, WEIGHTS, SINGLE, SIDE, SUPINE, KNEEL, SEAT, PRONE, CIRCLES, ALTERNATE_LIB, animate
+from v3.motion.library import GROUP, WEIGHTS, SINGLE, SIDE, SUPINE, KNEEL, SEAT, PRONE, CIRCLES, ALTERNATE_LIB, SPLIT_SIDES, animate
 from v3.scene.studio import aim, studio
 
 
@@ -24,16 +24,13 @@ def block(pos, size, mat_name="Midnight", bevel=.045):
     mod.segments=3
 
 
-def make(sex, move):
+def make(sex, move, side):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=configure()
     rig=bilateral(scene,sex=="male",move in WEIGHTS)
     for o in list(scene.objects):
-        if move=="suitcase_march" and o.get("segment","").startswith("grip."):
-            for frame in (0,48,96):
-                o.hide_render = (o["segment"]=="grip.L") != (frame==48)
-                o.keyframe_insert("hide_render",frame=frame)
-        elif move in SINGLE and o.get("segment")==("grip.R" if move=="external_rotation" else "grip.L"):
+        left_load = move=="external_rotation" or (move=="suitcase_march" and side=="L")
+        if move in SINGLE and o.get("segment")==("grip.R" if left_load else "grip.L"):
             bpy.data.objects.remove(o,do_unlink=True)
         elif GROUP[move]=="biceps" and o.get("segment","").startswith("upper_arm") and not o.data.name.startswith("Upper arm"):
             o.data.materials[0]=bpy.data.materials["Flex"]
@@ -42,7 +39,7 @@ def make(sex, move):
     bpy.data.objects.remove(detail,do_unlink=True)
     if move=="knee_plank":
         block((.43,0,.015),(2.14,.83,.03),"Jade",.012)
-    elif move=="hip_abduction":
+    elif move in {"hip_abduction","external_rotation"}:
         block((0,0,.015),(.97,2.76,.03),"Jade",.012)
     elif move=="side_plank":
         block((.04,0,.015),(1.38,2.32,.03),"Jade",.012)
@@ -114,7 +111,7 @@ def make(sex, move):
         block((-.55,0,1.02),(.06,.68,2.04))
         focus=(-.16,0,1.01)
     if move in ("leg_curl","standing_extension","single_calf","ankle_rocks","supported_row"):
-        x,z=(.47,.61) if move=="supported_row" else (.63,1.13)
+        x,z=(.47,.61) if move=="supported_row" else (.51 if move=="single_calf" else .63,1.13)
         block((x,0,z),(.16,.88,.05))
         for y in (-.38,.38):
             block((x,y,z/2),(.05,.05,z))
@@ -127,14 +124,20 @@ def make(sex, move):
         pos=(6,-1.8,1.73)
     if move=="step_touch":
         pos=(-6,-1.8,1.73)
-    if move=="hip_abduction":
+    if move=="supported_row":
+        pos,focus,scale=(1.1,-6,2.0),(.07,0,.79),1.96
+    if move=="single_calf":
+        pos,focus,scale=(-4.8,-3.6 if side=="R" else 3.6,1.95),(.16,0,1.01),2.3
+    if move=="iso_curl":
+        pos,focus,scale=(4.8,-4.6,1.7),(.1,0,1.04),2.38
+    if move in {"hip_abduction","external_rotation"}:
         pos,focus,scale=(5.6,0,3.8),(0,0,.33),3.02
     if move=="side_plank":
-        pos,focus,scale=(5.8,0,2.5),(.04,0,.42),2.68
+        pos,focus,scale=(4.8,-2.35 if side=="R" else 2.35,3.35),(.04,0,.42),2.94
     if move=="knee_plank":
         pos,focus,scale=(.75,-6,1.8),(.43,0,.42),2.64
     if move=="pelvic_tilt":
-        pos,focus,scale=(0,-6,.74),(-.12,0,.32),2.26
+        pos,focus,scale=(0,-6,1.25),(-.12,0,.32),2.34
     if move=="self_curl":
         pos,focus,scale=(5.5,-3.6,2.25),(.1,0,1.0),2.26
     if move=="close_press":
@@ -156,14 +159,15 @@ def make(sex, move):
     scene.cycles.max_bounces = 3
     scene.cycles.use_denoising = False
     half=24
-    animate(scene,rig,move,half)
+    scene["take_side"]=side
+    animate(scene,rig,move,half,side)
     zone = {"leg_curl":"hamstring","step_touch":"glute_zone","hip_circles":"core_zone",
             "ankle_rocks":"calf_zone","thoracic_turn":"core_zone","breathing":"chest_zone",
             "wall_slide":"shoulder_zone","close_press":"triceps_zone",
             "clamshell":"hip_side","hip_abduction":"hip_side"}
     apply_regions(scene,zone.get(move,GROUP[move]+"_zone"),half)
     scene.frame_set(0)
-    out=Path("/out")/move/sex
+    out=Path("/out")/move/("left" if side=="L" else "")/sex
     out.mkdir(exist_ok=True,parents=True)
     bpy.context.preferences.filepaths.save_version=0
     scene.render.filepath="//"
@@ -185,5 +189,6 @@ def make(sex, move):
 
 preview=bool(os.getenv("PREVIEW"))
 for move in os.getenv("ONLY","").split() or GROUP:
-    for sex in (["female"] if preview else ["female","male"]):
-        make(sex,move)
+    for side in (("R","L") if move in SPLIT_SIDES else ("R",)):
+        for sex in (["female"] if preview else ["female","male"]):
+            make(sex,move,side)

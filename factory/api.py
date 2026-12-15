@@ -235,12 +235,13 @@ def reference_detail(number: str, response: Response):
 
 
 @app.get("/v1/screening/video/{filename}")
-def screening_video(request: Request, filename: str, authorization: str = Header(default="")):
+def screening_video(request: Request, filename: str, authorization: str = Header(default=""),
+                    side: Literal["L", "R"] = "R"):
     if authorization:
         bearer(authorization)
     elif not valid_session(request):
         raise HTTPException(401, "Unauthorized")
-    path = screening.resolve_video(filename)
+    path = screening.resolve_video(filename, side)
     if path is None:
         raise HTTPException(404, "Clip not found")
     return FileResponse(

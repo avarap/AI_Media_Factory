@@ -6,15 +6,17 @@ import time
 from pathlib import Path
 
 sys.path.insert(0,"/src")
-from v3.motion.library import ALTERNATE_LIB, GROUP, WEIGHTS, SINGLE
+from v3.motion.library import ALTERNATE_LIB, GROUP, WEIGHTS, SINGLE, SPLIT_SIDES
 
 assert len(GROUP) == 44
-for move in os.getenv("ONLY", "").split() or GROUP:
+
+
+def check_take(move, side):
     assert move in GROUP
     end = 96 if move in ALTERNATE_LIB else 48
     traces = []
     for sex in ("female", "male"):
-        folder = Path("/full", move, sex)
+        folder = Path("/full", move, "left" if side=="L" else "", sex)
         deadline = time.monotonic() + 1200
         while not (folder / ("72.png" if end == 96 else "24.png")).exists():
             if time.monotonic() > deadline:
@@ -22,6 +24,8 @@ for move in os.getenv("ONLY", "").split() or GROUP:
             time.sleep(4)
         bpy.ops.wm.open_mainfile(filepath=str(folder / "motion.blend"),load_ui=False,use_scripts=False)
         scene = bpy.context.scene
+        if move in SPLIT_SIDES:
+            assert scene["take_side"] == side
         rig, = [o for o in scene.objects if o.type == "ARMATURE"]
         assert len(rig.pose.bones) == 21
         assert scene.frame_end == end and scene.frame_start == 0
@@ -36,19 +40,37 @@ for move in os.getenv("ONLY", "").split() or GROUP:
             visible = {o["segment"] for o in grips if not o.hide_render}
             assert len(visible) == (1 if move in SINGLE else 2 if move in WEIGHTS else 0)
             if move == "suitcase_march":
-                assert visible == ({"grip.L"} if 48 <= i < 96 else {"grip.R"})
+                assert visible == {"grip."+side}
             trace.append([rig.pose.bones[k].head.copy() for k in (
                 "foot.L","foot.R","grip.R","grip.L","head","shin.R","shin.L","spine")])
         def gap(a,b):
             return max((x-y).length for x,y in zip(a,b))
         assert gap(trace[0],trace[-1]) < .0001, (move,sex,"loop")
-        # Side-lying actions cut to the other side between repetitions.
-        cuts = {48, 96} if move in {"hip_abduction", "side_plank"} else set()
-        peak = max(gap(trace[i-1],trace[i]) for i in range(1,end+1) if i not in cuts)
-        if move == "side_plank":
-            assert peak < .0001 and gap(trace[0],trace[48]) > .3
+        peak = max(gap(trace[i-1],trace[i]) for i in range(1,end+1))
+        if move in {"iso_curl", "wall_sit", "knee_plank"}:
+            assert max(gap(trace[0],f) for f in trace) < .0001, (move,sex,peak)
         else:
-            assert peak < .23 and (peak > .0001 or move in {"knee_plank", "wall_sit"}), (move,sex,peak)
+            assert .0001 < peak < .23, (move,sex,peak)
+        if move == "supported_row":
+            assert trace[24][2].z - trace[0][2].z > .25
+            assert max((f[3]-trace[0][3]).length for f in trace) < .002
+        if move == "pelvic_tilt":
+            assert .035 < trace[24][7].z - trace[0][7].z < .10
+            assert max((f[0]-trace[0][0]).length for f in trace) < .002
+        ankle = 0 if side == "L" else 1
+        if move == "side_plank":
+            assert .05 < trace[0][7].z - trace[24][7].z < .16
+            assert max((f[ankle]-trace[0][ankle]).length for f in trace) < .002
+        if move == "hip_abduction":
+            assert trace[24][ankle].z - trace[0][ankle].z > .3
+        if move == "single_calf":
+            assert max((f[k]-trace[0][k]).length for f in trace for k in (2,3)) < .002
         traces.append(trace)
     assert max(gap(a,b) for a,b in zip(*traces)) < .0001
-    print("PAIR OK",move,round(peak,4),flush=True)
+    print("PAIR OK",move,side,round(peak,4),flush=True)
+
+
+for move in os.getenv("ONLY", "").split() or GROUP:
+    check_take(move,"R")
+    if move in SPLIT_SIDES:
+        check_take(move,"L")

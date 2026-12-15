@@ -126,6 +126,8 @@ video{width:100%;border-radius:10px;max-height:65vh}
 .rev-badge.approved{background:#dff7eb;color:#12734d}
 .rev-badge.needs_fix{background:#fde8e8;color:#b42318}
 .rev-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+#revSides .chips{align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#revSides small{font-size:13px;color:var(--muted)}
 .rev-check{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;font-weight:600}
 .rev-form textarea{resize:vertical;min-height:66px;font:inherit}
 .rev-tags{margin-bottom:8px}
