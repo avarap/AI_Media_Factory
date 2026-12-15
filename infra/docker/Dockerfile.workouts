@@ -2,6 +2,7 @@ FROM amf-longform:v1
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 COPY infra/docker/requirements-service.txt .
 RUN pip install --no-cache-dir -r requirements-service.txt && pip check
+COPY --chown=1000:1000 channels/MuscleInFrames/motion_catalog.csv channels/MuscleInFrames/motion_catalog.csv
 COPY --chown=1000:1000 channels/MuscleInFrames/renderer/render.py channels/MuscleInFrames/renderer/render.py
 COPY --chown=1000:1000 factory/ factory/
 COPY --chown=1000:1000 channels/MuscleInFrames/longform/ longform/

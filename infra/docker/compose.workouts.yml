@@ -20,6 +20,7 @@ services:
       - "${AMF_ROOT}/library/releases/v3-7ede7e48/plates:/previews:ro"
       - "${AMF_ROOT}/motion/catalog/screening:/screening:ro"
       - "${AMF_ROOT}/motion/reviews:/reviews"
+      - "${AMF_ROOT}/motion:/motion_plates:ro"
     ports: ["127.0.0.1:8091:8000","192.168.1.6:8091:8000"]
     healthcheck:
       test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=5)"]
@@ -36,6 +37,7 @@ services:
     volumes:
       - "${AMF_ROOT}/production/exports:/app/out"
       - "${AMF_ROOT}/library/releases/v3-7ede7e48:/library:ro"
+      - "${AMF_ROOT}/motion:/motion_plates:ro"
     depends_on:
       amf-api:
         condition: service_healthy

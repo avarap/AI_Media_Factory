@@ -2,36 +2,32 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from factory.catalog import approved_moves
 
 MOVES = {
-    "squat": (
-        "Sentadilla",
-        "Lleva la cadera hacia atrás y mantén los talones apoyados.",
-    ),
-    "row": ("Remo", "Inclínate desde la cadera. Acerca los codos a las costillas."),
-    "wall": ("Flexión de pared", "Acerca el pecho a la pared y empuja para volver."),
-    "press": ("Press de hombros", "Sube las manos sin arquear la espalda."),
-    "lateral": (
-        "Elevación lateral",
-        "Eleva los brazos sin superar la altura de los hombros.",
-    ),
-    "bridge": (
-        "Puente de glúteos",
-        "Eleva la cadera con control, sin apoyar el peso en la cabeza.",
-    ),
+    k: (v["name"], v["cue"])
+    for k, v in approved_moves().items()
 }
 
 
 class Routine(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     title: str = Field(min_length=1, max_length=32, pattern=r"^[\p{L}\p{N} ._-]+$")
-    moves: list[Literal["squat", "row", "wall", "press", "lateral", "bridge"]] = Field(
-        min_length=1, max_length=12
-    )
+    moves: list[str] = Field(min_length=1, max_length=12)
     work: Literal[20, 30, 40, 50, 60] = 40
     rest: Literal[10, 20, 30, 40] = 20
     music: bool = Field(default=True, strict=True)
+
+    @field_validator("moves")
+    @classmethod
+    def check_moves(cls, value: list[str]) -> list[str]:
+        allowed = approved_moves()
+        invalid = [m for m in value if m not in allowed]
+        if invalid:
+            raise ValueError(f"Unsupported moves: {invalid}")
+        return value
 
 
 def compile_routine(r):
@@ -54,11 +50,12 @@ def compile_routine(r):
         "Si aparecen dos opciones, puedes seguir sin peso o usar mancuernas ligeras.",
     )
     say(20, "Prepara tu espacio. Si notas dolor o mareo, detente.")
+    catalog = approved_moves()
     unique = list(dict.fromkeys(r.moves))
     # Use even durations so each display ends on a frame boundary.
     for i, m in enumerate(unique):
         secs = 2 * ((i + 1) * 15 // len(unique) - i * 15 // len(unique))
-        block(m, secs, "HOY   /   " + MOVES[m][0].upper())
+        block(m, secs, "HOY   /   " + catalog[m]["name"].upper())
     say(0, "Empezamos sin peso. Camina suavemente en el sitio.")
     say(45, "Deja que los brazos acompañen el paso.")
     say(98, "Mantén un ritmo que te permita hablar cómodamente.")
@@ -71,19 +68,19 @@ def compile_routine(r):
     say(82, "Ve reduciendo el paso.")
     block("again", 100, "CALENTAMIENTO")
     for i, m in enumerate(r.moves):
-        name, cue = MOVES[m]
+        name, cue = catalog[m]["name"], catalog[m]["cue"]
         if i == 0:
             say(0, "Prepárate para el primer ejercicio. " + name + ".")
             block("ready", 20, "PREPARACIÓN")
         else:
-            floor = (r.moves[i - 1] == "bridge") != (m == "bridge")
+            floor = catalog[r.moves[i - 1]]["floor"] != catalog[m]["floor"]
             say(0, "Descansa. A continuación, " + name.lower() + ".")
             if floor:
                 say(
                     10,
-                    "Túmbate boca arriba con los pies apoyados."
-                    if m == "bridge"
-                    else "Gira de lado e incorpórate con calma. Pausa si necesitas más tiempo.",
+                    "Colócate en el suelo o esterilla con calma."
+                    if catalog[m]["floor"]
+                    else "Incorpórate de lado con calma. Pausa si necesitas más tiempo.",
                 )
             block(
                 "rest",

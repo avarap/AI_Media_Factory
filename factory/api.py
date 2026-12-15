@@ -10,7 +10,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
-from factory import db, screening
+from factory import catalog, db, screening
 from factory.gallery import gallery
 from factory.routines import Routine
 
@@ -122,6 +122,11 @@ def dashboard():
 
 
 app.get("/gallery/{move}")(gallery)
+
+
+@app.get("/catalog")
+def catalog_moves():
+    return catalog.approved_moves()
 
 
 @app.get("/studio/{asset}")

@@ -120,15 +120,19 @@ def save_review(clip_id: str, status: str, note: str) -> dict | None:
     updated_at = datetime.now(timezone.utc).isoformat()
     with _LOCK:
         reviews = _load_reviews()
+        prev_status = reviews.get(clip_id, {}).get("status")
         reviews[clip_id] = {
             "status": status,
             "note": clean_note,
             "updated_at": updated_at,
         }
         _save_reviews(reviews)
+    final_data = None
+    if status == "approved" or prev_status == "approved":
+        final_data = promote_approved()
     data = list_clips()
     item = next((i for i in data["items"] if i["id"] == clip_id), None)
-    return {"item": item, "summary": data["summary"]}
+    return {"item": item, "summary": data["summary"], "final": final_data or data["final"]}
 
 
 def promote_approved() -> dict:

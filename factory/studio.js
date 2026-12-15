@@ -14,14 +14,16 @@ function icon(name){
  return '<svg viewBox="0 0 24 24" fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='grip'?3.4:1.9)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
 }
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
-const moves={
+let moves={
  squat:['Sentadilla','Piernas','#e6e2fc','Piernas y glúteos','Flexiona las rodillas y lleva la cadera hacia atrás.'],
  row:['Remo','Espalda','#dcf2eb','Espalda y bíceps','Mantén el tronco estable y acerca los codos a las costillas.'],
  wall:['Flexión de pared','Pecho','#ffe8d9','Pecho y tríceps','Apoya las manos en la pared y acerca el pecho con control.'],
  press:['Press de hombros','Hombros','#e0ecff','Hombros y tríceps','Empuja hacia arriba sin arquear la espalda.'],
  bridge:['Puente de glúteos','Glúteos','#fae3ec','Glúteos','Apoya los pies en la esterilla y eleva la cadera con control.'],
  lateral:['Elevación lateral','Hombros','#fbefcf','Hombros','Abre los brazos sin superar la altura de los hombros.']};
-const optional=id=>['press','row','lateral'].includes(id);
+let optionalMoves=new Set(['press','row','lateral']);
+let floorMoves=new Set(['bridge']);
+const optional=id=>optionalMoves.has(id);
 const initial={title:'Full Body',moves:['squat','row','wall','press','bridge'],work:40,rest:20,music:true};
 let draft=structuredClone(initial),filter='Todos',connected=false,timer,toastTimer,dragIndex,blobUrl,requestKey,submitting=false;
 try{const d=JSON.parse(localStorage.getItem('mif-studio-1'));if(d&&Array.isArray(d.moves)&&d.moves.every(id=>Object.hasOwn(moves,id)))draft=d}catch{}
@@ -73,7 +75,7 @@ function render(){
  const seq=$('sequence'),n=draft.moves.length;seq.replaceChildren();
  let duration=420+n*draft.work,changes=0;
  draft.moves.forEach((id,i)=>{
-  if(i){const change=(draft.moves[i-1]==='bridge')!==(id==='bridge');duration+=change?40:draft.rest;if(change)changes++}
+  if(i){const change=floorMoves.has(draft.moves[i-1])!==floorMoves.has(id);duration+=change?40:draft.rest;if(change)changes++}
   const row=document.createElement('div');row.className='row';row.draggable=true;
   row.innerHTML='<span class="grip">'+icon('grip')+'</span><img src="/gallery/'+id+'" alt="" style="--bg:'+moves[id][2]+'"><span>'+moves[id][0]+'</span><div class="actions"></div>';
   for(const [g,label,fn,disabled] of [['up','Subir',()=>reorder(i,i-1),i===0],['down','Bajar',()=>reorder(i,i+1),i===n-1],['x','Quitar',()=>{draft.moves.splice(i,1);save();render()},false]]){
@@ -142,7 +144,7 @@ $('access').onclick=()=>{
   catch(err){closeModal();toast(err.message)}
  },'primary'))
 };
-function home(){clearTimeout(timer);$('studio').hidden=false;$('productions').hidden=true;$('screening').hidden=true;$('create').classList.add('active');$('history').classList.remove('active');$('reviewTab').classList.remove('active')}
+function home(){clearTimeout(timer);$('studio').hidden=false;$('productions').hidden=true;$('screening').hidden=true;$('create').classList.add('active');$('history').classList.remove('active');$('reviewTab').classList.remove('active');loadCatalog()}
 $('create').onclick=home;
 function historyPage(){$('studio').hidden=true;$('productions').hidden=false;$('screening').hidden=true;$('create').classList.remove('active');$('history').classList.add('active');$('reviewTab').classList.remove('active');refresh()}
 $('history').onclick=()=>authenticate(historyPage);
@@ -204,7 +206,8 @@ async function saveClipReview(status){
   const idx=revItems.findIndex(i=>i.id===data.item.id);if(idx>=0)revItems[idx]=data.item;
   revCurrent=data.item;const s=data.summary||{};
   $('revSummary').textContent=(s.approved||0)+' aprobados · '+(s.needs_fix||0)+' a corregir · '+(s.pending||0)+' pendientes ('+(s.total||0)+' total)';
-  updateFinalInfo(null,s.approved||0);
+  updateFinalInfo(data.final,s.approved||0);
+  if(status==='approved')loadCatalog();
   toast(data.item.title+' · '+revLabel(status));renderScreening();selectClip(data.item.id);
  }catch(err){toast(err.message)}
 }
@@ -271,7 +274,25 @@ async function refresh(){
 }
 $('refresh').onclick=refresh;
 fetch('/ready').then(r=>{if(r.ok)$('host').classList.add('online')}).catch(()=>{});
-cards();fill();
+async function loadCatalog(){
+ try{
+  const r=await fetch('/catalog',{cache:'no-store'});
+  if(!r.ok)return;
+  const data=await r.json();
+  const next={},opt=new Set(),flr=new Set();
+  for(const [id,m] of Object.entries(data)){
+   next[id]=[m.name,m.group,m.bg,m.focus,m.cue];
+   if(m.optional)opt.add(id);
+   if(m.floor)flr.add(id);
+  }
+  if(Object.keys(next).length){
+   moves=next;optionalMoves=opt;floorMoves=flr;
+   draft.moves=draft.moves.filter(id=>Object.hasOwn(moves,id));
+   cards();render();
+  }
+ }catch{}
+}
+cards();fill();loadCatalog();
 
 for(const id of ['access','history','reviewTab','generate'])$(id).disabled=true;
 session('GET').catch(()=>toast('No se pudo comprobar la sesión.')).finally(()=>{

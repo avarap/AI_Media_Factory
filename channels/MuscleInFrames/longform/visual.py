@@ -1,5 +1,7 @@
 import functools
 import math
+import os
+from pathlib import Path
 import subprocess as sp
 
 from PIL import Image, ImageDraw, ImageFont
@@ -38,11 +40,24 @@ spec = {
 }
 
 
+def _resolve_plate_dir(library, move):
+    local = library / "plates" / move
+    if (local / "female" / "00.png").is_file():
+        return local
+    motion_root = Path(os.environ.get("AMF_MOTION_PLATES_DIR", "/motion_plates"))
+    for sub in ("fixes/full", "batch10/full", "catalog/fix2/full", "catalog/fix1/full", "catalog/full", "pilot-01/full"):
+        candidate = motion_root / sub / move
+        if (candidate / "female" / "00.png").is_file():
+            return candidate
+    return local
+
+
 @functools.lru_cache(80)
 def plate(library, move, k, i):
     sex = ["female", "male"][i]
     size = 610 if move == "bridge" else 490
-    with Image.open(library / "plates" / move / sex / f"{k:02}.png") as img:
+    folder = _resolve_plate_dir(library, move)
+    with Image.open(folder / sex / f"{k:02}.png") as img:
         return img.convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
 
 
@@ -69,9 +84,10 @@ def draw(mode, k, library, title, recipe):
         for j, word in enumerate(words):
             text(62, 305 + j * 70, word, 68)
         text(67, 468, "Movimiento lento y cómodo", 26, teal)
-    elif mode in spec:
+    elif mode in spec or (_resolve_plate_dir(library, mode) / "female" / "00.png").is_file():
         d.line((640, 125, 640, 585), fill="#d4d8cc", width=2)
-        for i, (m, label) in enumerate(spec[mode]):
+        pairs = spec[mode] if mode in spec else [(mode, "EJERCICIO"), (mode, "CONTROL")]
+        for i, (m, label) in enumerate(pairs):
             x = [322, 958][i]
             if m == "equipment":
                 text(735, 210, "Prepara tu espacio", 39)
@@ -174,9 +190,20 @@ def draw(mode, k, library, title, recipe):
     return im.convert("RGB")
 
 
+def _max_frame(library, m):
+    folder = _resolve_plate_dir(library, m) / "female"
+    if (folder / "36.png").is_file():
+        return 36
+    if (folder / "24.png").is_file():
+        return 24
+    return 36
+
+
 def render(plan, library, title, recipe):
     for m in dict.fromkeys(b["scene"] for b in plan):
-        n = 96 if m in spec else 48
+        is_move = m in spec or (_resolve_plate_dir(library, m) / "female" / "00.png").is_file()
+        n = 96 if is_move else 48
+        max_k = _max_frame(library, m) if is_move else 47
         p = sp.Popen(
             [
                 F,
@@ -210,7 +237,7 @@ def render(plan, library, title, recipe):
         for t in range(n):
             pic = draw(
                 m,
-                round(min(t, 96 - t) * 0.75) if n == 96 else t,
+                round(min(t, 96 - t) * (max_k / 48)) if n == 96 else t,
                 library,
                 title,
                 recipe,

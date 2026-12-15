@@ -2,28 +2,34 @@
 
 from functools import lru_cache
 from io import BytesIO
-from pathlib import Path
 
 from fastapi import HTTPException, Response
 from PIL import Image
 
-VIEWS = {
-    "squat": ("squat", "female", 28),
-    "row": ("row", "male", 33),
-    "wall": ("wall", "female", 30),
-    "press": ("press", "male", 24),
-    "lateral": ("freelateral", "female", 36),
-    "bridge": ("bridge", "male", 34),
-}
+from factory.catalog import approved_moves, find_plate_dir
 
 
-@lru_cache(maxsize=12)
+@lru_cache(maxsize=128)
 def frames(move, animated):
-    folder, sex, k = VIEWS[move]
-    sequence = list(range(0, 37, 2)) + list(range(34, 0, -2)) if animated else [k]
+    plate_dir = find_plate_dir(move)
+    if plate_dir is None:
+        raise HTTPException(404)
+    female_dir = plate_dir / "female"
+    available = sorted(
+        int(p.stem) for p in female_dir.glob("*.png") if p.stem.isdigit()
+    )
+    if not available:
+        raise HTTPException(404)
+    max_frame = min(36, available[-1])
+    if animated:
+        seq = [i for i in range(0, max_frame + 1, 2) if (female_dir / f"{i:02}.png").is_file()]
+        sequence = seq + list(reversed(seq[1:-1]))
+    else:
+        mid = available[min(len(available) - 1, int(len(available) * 0.75))]
+        sequence = [mid]
     images = []
     for n in sequence:
-        with Image.open(Path("/previews") / folder / sex / f"{n:02}.png") as source:
+        with Image.open(female_dir / f"{n:02}.png") as source:
             images.append(
                 source.convert("RGBA").resize((384, 384), Image.Resampling.LANCZOS)
             )
@@ -41,7 +47,7 @@ def frames(move, animated):
 
 
 def gallery(move: str, animated: bool = False):
-    if move not in VIEWS:
+    if move not in approved_moves():
         raise HTTPException(404)
     return Response(
         frames(move, animated),
