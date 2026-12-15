@@ -176,6 +176,10 @@ function selectClip(id){
   el.classList.toggle('active',list[idx]?.id===item.id)
  });
 }
+function updateFinalInfo(finalData){
+ const count=finalData?.count||0;
+ $('revFinalInfo').textContent=count?'En final: '+count+' ('+new Date(finalData.promoted_at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+')':'';
+}
 async function loadScreening(){
  try{
   const r=await fetch('/v1/screening',{cache:'no-store',headers:{'X-AMF-Studio':'1'}});
@@ -183,6 +187,7 @@ async function loadScreening(){
   const data=await r.json();revItems=data.items||[];
   const s=data.summary||{};
   $('revSummary').textContent=(s.approved||0)+' aprobados · '+(s.needs_fix||0)+' a corregir · '+(s.pending||0)+' pendientes ('+(s.total||0)+' total)';
+  updateFinalInfo(data.final);
   if(revCurrent)revCurrent=revItems.find(i=>i.id===revCurrent.id)||revItems[0]||null;
   renderScreening();if(revCurrent)selectClip(revCurrent.id);
  }catch(err){toast(err.message)}
@@ -211,7 +216,7 @@ $('revPromote').onclick=async()=>{
  try{
   const r=await fetch('/v1/screening/promote',{method:'POST',cache:'no-store',headers:{'X-AMF-Studio':'1'}});
   if(!r.ok){if(r.status===401)disconnect();throw Error('No se pudo pasar a final ('+r.status+')')}
-  const res=await r.json();toast('Pasados a final: '+(res.count||0)+' aprobados')
+  const res=await r.json();updateFinalInfo(res);toast('Pasados a final: '+(res.count||0)+' aprobados')
  }catch(err){toast(err.message)}
  finally{$('revPromote').disabled=false}
 };

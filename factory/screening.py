@@ -76,7 +76,18 @@ def list_clips() -> dict:
         "needs_fix": sum(1 for item in items if item["status"] == "needs_fix"),
         "pending": sum(1 for item in items if item["status"] == "pending"),
     }
-    return {"items": items, "summary": summary}
+    final_info = {"count": 0, "promoted_at": None}
+    manifest_path = reviews_file().parent / "final-approved.json"
+    if manifest_path.is_file():
+        try:
+            final_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            final_info = {
+                "count": int(final_data.get("count", 0)),
+                "promoted_at": final_data.get("promoted_at"),
+            }
+        except (OSError, ValueError, TypeError):
+            pass
+    return {"items": items, "summary": summary, "final": final_info}
 
 
 def resolve_video(filename: str) -> Path | None:
