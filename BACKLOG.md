@@ -1,7 +1,8 @@
 # Sprint inicial — 2026-12-14
 
 - [x] Inventario V3 y [catálogo de 60 movimientos](channels/MuscleInFrames/MOTION_LIBRARY.md) para GEEKOM.
-- [ ] Revisar el piloto CPU y completar variantes antes de integrar movimientos nuevos en el estudio.
+- [x] Piloto CPU revisado por el usuario. [60 movimientos V3](channels/MuscleInFrames/blender/CATALOG_REVIEW.md) en dos personajes para revisión privada.
+- [ ] Recoger correcciones de los 60 clips y preparar variantes antes de integrar en el estudio.
 
 - [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.
 - [ ] Revisar el estudio con el usuario antes de integrar n8n.

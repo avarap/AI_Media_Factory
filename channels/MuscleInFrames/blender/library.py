@@ -1,0 +1,143 @@
+"""Local Cycles review plates for the ten review movements."""
+
+import os
+import sys
+from pathlib import Path
+
+import bpy
+
+sys.path.insert(0, "/src")
+from cycles_config import configure
+from v3.characters.bilateral import bilateral
+from v3.characters.highlights import apply_regions
+from v3.motion.library import GROUP, WEIGHTS, SINGLE, SIDE, SUPINE, KNEEL, SEAT, PRONE, CIRCLES, animate
+from v3.scene.studio import aim, studio
+
+
+def block(pos, size):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=pos)
+    obj=bpy.context.object
+    obj.dimensions=size
+    obj.data.materials.append(bpy.data.materials["Midnight"])
+    mod=obj.modifiers.new("Edge","BEVEL")
+    mod.width=.045
+    mod.segments=3
+
+
+def make(sex, move):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene=configure()
+    rig=bilateral(scene,sex=="male",move in WEIGHTS)
+    for o in list(scene.objects):
+        if move in SINGLE and o.get("segment")==("grip.R" if move=="external_rotation" else "grip.L"):
+            bpy.data.objects.remove(o,do_unlink=True)
+        elif GROUP[move]=="biceps" and o.get("segment","").startswith("upper_arm") and not o.data.name.startswith("Upper arm"):
+            o.data.materials[0]=bpy.data.materials["Flex"]
+    floor,cam,detail=studio()
+    floor.hide_render=True
+    bpy.data.objects.remove(detail,do_unlink=True)
+    pos,focus,scale=(3,-6,1.8),(0,0,1.02),2.4
+    if move in SEAT:
+        block((-.5,0,.435),(.48,.52,.06))
+        for x in (-.68,-.32):
+            for y in (-.20,.20):
+                block((x,y,.20),(.05,.05,.41))
+        focus=(-.16,0,.93 if move=="sit_stand" else .85)
+        if move!="sit_stand":
+            scale=2.06
+    if move in SUPINE:
+        pos,focus=(2.1,-5,4.6),(-.14,0,.4)
+    if move in KNEEL:
+        pos,focus=(1.8,-6,2.4),(.05,0,.52)
+    if move=="fire_hydrant":
+        pos=(-4,-4,4.7)
+    if move=="shoulder_tap":
+        pos=(5,-3,1.4)
+    if move=="dead_bug":
+        pos,focus,scale=(1.6,-6,2.1),(-.32,0,.48),2.85
+    if move=="suitcase_march":
+        pos=(5,-3,1.62)
+    if move in PRONE:
+        pos,focus=(-1.5,-4,6),(.27,0,.3)
+        scale=2.69
+    if move in SIDE or move=="side_plank":
+        pos,focus,scale=(6,-1.3,2.7),(0,-.12,.35),2.36
+    if move in ("knee_pushup","knee_plank"):
+        focus=(.34,0,.44)
+        scale=2.14
+    if move=="knee_plank":
+        focus=(.51,0,.4)
+        scale=2.48
+    if move in ("hip_abduction","clamshell"):
+        pos=(-5.8,-1.7,3.8)
+        scale=2.52
+    if move=="heel_slide":
+        focus=(-.12,0,.38)
+        scale=2.64
+    if move=="incline_pushup":
+        block((1.24,0,.84),(.36,.86,.06))
+        for y in (-.35,.35):
+            block((1.24,y,.4),(.1,.085,.82))
+        pos,focus=(1.65,-6,2),(.62,0,.71)
+    if move=="wall_extension":
+        block((.921,0,1.12),(.04,.69,2.24))
+        pos,focus=(-1.5,-6,1.7),(.32,0,1.08)
+        scale=2.52
+    if move=="wall_slide":
+        block((-.15,0,1.12),(.045,1.24,2.24))
+        pos,scale,focus=(6,-2,1.8),2.55,(0,0,1.11)
+    if move=="wall_sit":
+        block((-.55,0,1.02),(.06,.68,2.04))
+        focus=(-.16,0,1.01)
+    if move in ("leg_curl","standing_extension","single_calf","ankle_rocks","supported_row"):
+        x,z=(.47,.61) if move=="supported_row" else (.63,1.13)
+        block((x,0,z),(.16,.88,.05))
+        for y in (-.38,.38):
+            block((x,y,z/2),(.05,.05,z))
+        pos=(-2.1,-6,1.7)
+    if move in ("breathing","overhead_extension"):
+        scale,focus=2.58,(0,0,1.12)
+    if move in ("reverse_fly","supported_row"):
+        pos=(-3.6,-5,3.8)
+    if move in ("scaption","step_touch","lateral_lunge","standing_cross","hip_circles","palm_press","self_curl"):
+        pos=(6,-1.8,1.73)
+    if move=="step_touch":
+        pos=(-6,-1.8,1.73)
+    cam.location=pos
+    cam.data.ortho_scale=scale
+    aim(cam,focus)
+    scene.world = bpy.data.worlds.new("Studio fill")
+    scene.world.color = (0.38, 0.34, 0.29)
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.render.film_transparent = True
+    scene.render.resolution_x = scene.render.resolution_y = 320 if preview else 576
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.render.use_persistent_data = True
+    scene.cycles.samples = 4 if preview else 12
+    scene.cycles.max_bounces = 3
+    scene.cycles.use_denoising = False
+    half=24
+    animate(scene,rig,move,half)
+    zone = {"leg_curl":"hamstring","step_touch":"glute_zone","hip_circles":"core_zone",
+            "ankle_rocks":"calf_zone","thoracic_turn":"core_zone","breathing":"chest_zone",
+            "wall_slide":"shoulder_zone","close_press":"triceps_zone",
+            "clamshell":"hip_side","hip_abduction":"hip_side"}
+    apply_regions(scene,zone.get(move,GROUP[move]+"_zone"),half)
+    scene.frame_set(0)
+    out=Path("/out")/move/sex
+    out.mkdir(exist_ok=True,parents=True)
+    bpy.context.preferences.filepaths.save_version=0
+    scene.render.filepath="//"
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/"motion.blend"))
+    for i in ([0,12,24] if preview else range(48 if move in CIRCLES else 25)):
+        scene.frame_set(i)
+        scene.render.filepath=str(out/f"{i:02}.png")
+        bpy.ops.render.render(write_still=True)
+    print("DONE",move,sex,flush=True)
+
+
+preview=bool(os.getenv("PREVIEW"))
+for move in os.getenv("ONLY","").split() or GROUP:
+    for sex in (["female"] if preview else ["female","male"]):
+        make(sex,move)

@@ -1,5 +1,11 @@
 # Evidencia de ejecución — 2026-12-14
 
+## Revisión privada de 60 movimientos · 2026-12-15
+
+[Instrucciones del lote](../channels/MuscleInFrames/blender/CATALOG_REVIEW.md). GEEKOM generó 20 escenas del primer lote en 381,259 s y 88 adicionales en 538,178 s. Estos tiempos de Blender excluyen previsualizaciones, retoques, montaje y QA. Se reutilizaron los seis ejercicios disponibles. Para las 54 acciones nuevas se comprobaron las trayectorias de ambos personajes, el cierre y los materiales de resaltado. Se repitieron cinco tomas por personaje para mejorar encuadres, apoyos y visibilidad del color.
+
+FFprobe decodificó 60 clips, diez grupos y el vídeo conjunto en H.264 yuv420p 1280×720 a 24 fps. El general contiene 6540 cuadros (272,5 s), SHA-256 `0f4615ac34f1ec117233f79f8c3aaf06709d183e1922a47aee4312063f3cf01c`. Se verificaron 73 archivos por SHA-256 tras la copia local. Sintaxis JS comprobada con node --check. Revisión visual por muestreo. Falta validar en navegador el índice y revisar profesionalmente la técnica. Sin publicación ni activación en la web.
+
 ## Piloto V3 en GEEKOM · 2026-12-15
 
 [Comandos](../channels/MuscleInFrames/MOTION_LIBRARY.md). Blender 4.5.6 LTS con descarga verificada por SHA-256, Cycles CPU en Ryzen AI 9 HX 370, seis hilos y límite de 5 GiB. Las 18 poses tardaron 23,843 s. Los seis ciclos de tres ejercicios tardaron 207,262 s de render. Se conservaron seis escenas y 222 PNG con hashes verificados. Las cuatro secuencias comparables con v3-7ede7e48 dieron una diferencia media absoluta de alfa menor de 0,00005 sobre 255 por secuencia. Sin referencia para elevaciones y press femeninos con carga. Revisión visual de poses, sin validación profesional. MP4 de revisión H.264 yuv420p de 432 fotogramas, 18 s, SHA-256 c383596b5122a5e25f168912320dc1e491cb1fa81c02975bbcf163956d388715. Sin cambios en producción.

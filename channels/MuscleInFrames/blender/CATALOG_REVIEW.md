@@ -1,0 +1,42 @@
+# Revisión privada de los 60 movimientos V3
+
+El orden sigue [el catálogo de movimientos](../motion_catalog.csv). Cada ejercicio presenta los dos personajes a la vez. El color naranja indica la zona de interés aproximada. Los clips están preparados para revisar aspectos visuales, sin cuenta atrás, narración ni música. Las repeticiones son cortas y algunos gestos unilaterales muestran un solo lado. La versión de entrenamiento necesita revisión de técnica, alternativas y tiempos por lado.
+
+## Dónde está cada pieza
+
+En GEEKOM, la raíz de trabajo es `/srv/projects/ai-media-factory/motion`. Se mantienen separados los recursos del estudio y los de revisión.
+
+| Carpeta | Contenido |
+|---|---|
+| pilot-01/full | Sentadilla, elevación lateral y press de hombros del piloto CPU |
+| batch10/full | [Primer lote](BATCH10.md), 20 escenas Blender con placas de 768 px |
+| catalog/full | 44 movimientos adicionales, dos escenas por movimiento, placas de 576 px para revisión |
+| catalog/fix1/full | Tomas definitivas de plancha de rodillas, abducción lateral y apertura de rodillas |
+| catalog/fix2/full | Tomas definitivas de plancha lateral y paso lateral |
+| catalog/screening | Índice HTML local, miniaturas, 60 vídeos, diez recopilaciones y vídeo general |
+| catalog | CSV, scripts de comprobación, registros y ZIP de revisión |
+
+Los otros tres movimientos son los originales de pared, remo sin carga y puente de la versión v3-7ede7e48, montada en solo lectura. Se aprovechan sus placas finales. Los archivos de Blender de esos tres ejercicios no se encuentran en la biblioteca activa. El catálogo incluye una versión de cada ejercicio y no todas las opciones de material.
+
+## Reproducción del lote adicional
+
+Crear otra carpeta de trabajo, al mismo nivel que catalog. Crear subcarpetas vacías full, preview y src. Dentro de src copiar library.py, cycles_config.py y v3 del directorio blender. En la raíz de trabajo copiar motion_catalog.csv, check60.py, review10.py, review60.py, review60.html y package60.py. Usar las mismas imágenes de GEEKOM. Estos comandos se ejecutan desde la nueva carpeta y no requieren acceso a la API ni a PostgreSQL.
+
+```bash
+set -eu
+docker run --rm --name amf-library --user 1000:1000 --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=512m --cap-drop ALL --security-opt no-new-privileges --cpus=12 --memory=5g --pids-limit=256 -e HOME=/tmp -e BACKEND=CPU -e PREVIEW=1 -v "$PWD/src:/src:ro" -v "$PWD/preview:/out" amf-blender:4.5.6-cpu -t 12 -P /src/library.py
+# Revisar preview antes de lanzar el render. ONLY admite identificadores separados por espacios.
+docker run --rm --name amf-library --user 1000:1000 --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=512m --cap-drop ALL --security-opt no-new-privileges --cpus=12 --memory=5g --pids-limit=256 -e HOME=/tmp -e BACKEND=CPU -v "$PWD/src:/src:ro" -v "$PWD/full:/out" amf-blender:4.5.6-cpu -t 12 -P /src/library.py
+docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=512m --cap-drop ALL --user 1000:1000 --cpus=3 --memory=2g -e HOME=/tmp -v "$PWD/full:/full:ro" -v "$PWD/src:/src:ro" -v "$PWD/check60.py:/check.py:ro" amf-blender:4.5.6-cpu -t 3 -P /check.py
+docker run --rm -i --network none --read-only --cap-drop ALL --user 1000:1000 --cpus=4 --memory=2g -v "$PWD:/batch" -v "$PWD/../../library/releases/v3-7ede7e48/plates:/plates:ro" -v "$PWD/../pilot-01/full:/pilot:ro" -v "$PWD/../batch10:/ten:ro" -w /batch --entrypoint python amf-workouts:8633fe95d5c9 -B review60.py
+docker run --rm -i --network none --read-only --cap-drop ALL --user 1000:1000 --cpus=4 --memory=2g -v "$PWD:/batch" -v "$PWD/../../library/releases/v3-7ede7e48/plates:/plates:ro" -v "$PWD/../pilot-01/full:/pilot:ro" -v "$PWD/../batch10:/ten:ro" -w /batch --entrypoint python amf-workouts:8633fe95d5c9 -B package60.py
+(cd screening && sha256sum --quiet -c SHA256SUMS)
+```
+
+El control de escenas reabre los .blend sin ejecutar scripts incrustados. Comprueba los 21 huesos, la presencia de las máscaras animadas, los accesorios de carga, la continuidad de las articulaciones muestreadas y la coincidencia entre ambos personajes. El montaje comprueba el canal alfa y los límites del encuadre de las placas, la resolución de salida, la cadencia y el número de fotogramas decodificados.
+
+Si se corrige una acción, renderizarla en una carpeta nueva con ONLY. Para cada acción el montaje da prioridad a las carpetas fix1/full, fix2/full y sucesivas en orden lexicográfico descendente. Vuelve a codificar los clips corregidos y conserva los demás. Para una reconstrucción completa usar un directorio nuevo. Las correcciones de este pase ya están en el código del repositorio.
+
+## Revisión antes de activar
+
+Abrir index.html con los MP4 y poses.jpg en la misma carpeta. Comprobar el apoyo de manos, pies y muebles, posibles intersecciones, recorrido, oclusiones y legibilidad de la zona muscular. Anotar ejercicio, lado, segundo y personaje al solicitar correcciones. Para la incorporación posterior faltan la aprobación visual del usuario, la validación profesional, las variantes y el montaje de entrenamiento. Nada en el índice envía datos ni activa trabajos de producción.
