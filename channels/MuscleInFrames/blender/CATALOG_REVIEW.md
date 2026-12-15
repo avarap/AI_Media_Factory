@@ -39,7 +39,7 @@ Si se corrige una acción, renderizarla en una carpeta nueva con ONLY. Para cada
 
 ## Revisión antes de activar
 
-En GEEKOM, la pestaña **Revisión** del estudio muestra los originales activos. El botón de referencia abre GitHub para contraste manual. Mientras se revisa el montaje de propuestas, aprobar en el estudio afecta al **original**. Las propuestas se mantienen aparte hasta decidir cuáles utilizar.
+En GEEKOM, **Revisión → Pendientes** muestra los nueve vídeos individuales con el pie **V3 / REV. 3**. El botón de referencia abre GitHub para contraste manual. Aprobar un clip incorpora esa versión al estudio. El montaje comparativo conserva los originales en la fila superior.
 
 Para repetir el montaje con borradores aislados de 24 fps, indicar los mismos movimientos en `ONLY` al renderizar y al ejecutar `check60.py`. Montar el catálogo y las placas en solo lectura y usar una salida nueva. El comparador admite originales de 96 fotogramas de 1280 × 720 y ciclos de ida y vuelta con placas 00–24 más 48–72 si alternan. No admite movimientos circulares ni los ciclos de 36 fotogramas por mitad.
 
