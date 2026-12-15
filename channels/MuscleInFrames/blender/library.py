@@ -36,11 +36,19 @@ def make(sex, move):
     floor,cam,detail=studio()
     floor.hide_render=True
     bpy.data.objects.remove(detail,do_unlink=True)
-    if move in SUPINE | PRONE | SIDE | KNEEL | {"knee_pushup", "knee_plank", "side_plank"}:
+    if move in SUPINE | PRONE | KNEEL | {"knee_plank"}:
         block((-.05, 0, .015), (1.85, .78, .03), "Jade", .012)
+    elif move == "knee_pushup":
+        block((.15, 0, .015), (1.95, .78, .03), "Jade", .012)
+    elif move in SIDE or move == "side_plank":
+        block((0, -.35, .015), (.78, 1.85, .03), "Jade", .012)
     if move == "hip_circles":
-        for y, rot_z in ((.28, 0), (-.28, 3.14159)):
-            bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=.035, depth=.09, location=(0, y, .96), rotation=(1.5708, 0, rot_z))
+        bpy.ops.mesh.primitive_torus_add(major_radius=.34, minor_radius=.012, location=(0, 0, .96))
+        ring = bpy.context.object
+        ring.scale = (.9, 1.15, 1)
+        ring.data.materials.append(bpy.data.materials["Tangerine"])
+        for x, y, rot_z in ((.30, 0, 1.5708), (-.30, 0, -1.5708)):
+            bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=.032, depth=.08, location=(x, y, .96), rotation=(1.5708, 0, rot_z))
             bpy.context.object.data.materials.append(bpy.data.materials["Tangerine"])
     pos,focus,scale=(3,-6,1.8),(0,0,1.02),2.4
     if move in SEAT:

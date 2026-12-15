@@ -83,7 +83,7 @@ def pose(rig, move, frame, t, lead):
             upper, fore = -4*t, -12-120*t
             twist = 90*s if move == "hammer" else 0
         elif move == "kickback":
-            upper, fore, twist = 57, -30+84*t, 90*s
+            upper, fore, twist = 57, -30+84*t, 0
         elif move == "front_raise":
             upper, fore = -80*t, -13-80*t
             twist = 90*s
