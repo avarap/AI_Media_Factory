@@ -217,6 +217,11 @@ def screening_video(request: Request, filename: str, authorization: str = Header
     )
 
 
+@app.post("/v1/screening/promote", dependencies=[Depends(authorize)])
+def screening_promote():
+    return screening.promote_approved()
+
+
 @app.post("/v1/screening/{clip_id}", dependencies=[Depends(authorize)])
 def screening_review(clip_id: str, request: ScreeningReviewRequest):
     result = screening.save_review(clip_id, request.status, request.note)

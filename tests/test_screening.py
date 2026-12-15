@@ -35,3 +35,9 @@ class ScreeningTests(unittest.TestCase):
                 self.assertEqual(saved["item"]["status"], "needs_fix")
                 self.assertEqual(saved["item"]["note"], "agarre oculto")
                 self.assertEqual(saved["summary"]["needs_fix"], 1)
+
+                screening.save_review("01-wall", "approved", "ok")
+                promoted = screening.promote_approved()
+                self.assertEqual(promoted["count"], 1)
+                self.assertTrue((reviews.parent / "final" / "01-wall.mp4").is_file())
+                self.assertTrue((reviews.parent / "final-approved.json").is_file())

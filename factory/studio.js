@@ -206,6 +206,15 @@ $('revSpeed').onchange=()=>{$('revVideo').playbackRate=Number($('revSpeed').valu
 $('revApprove').onclick=()=>saveClipReview('approved');
 $('revFix').onclick=()=>saveClipReview('needs_fix');
 $('revPending').onclick=()=>saveClipReview('pending');
+$('revPromote').onclick=async()=>{
+ $('revPromote').disabled=true;
+ try{
+  const r=await fetch('/v1/screening/promote',{method:'POST',cache:'no-store',headers:{'X-AMF-Studio':'1'}});
+  if(!r.ok){if(r.status===401)disconnect();throw Error('No se pudo pasar a final ('+r.status+')')}
+  const res=await r.json();toast('Pasados a final: '+(res.count||0)+' aprobados')
+ }catch(err){toast(err.message)}
+ finally{$('revPromote').disabled=false}
+};
 function reviewPage(){clearTimeout(timer);$('studio').hidden=true;$('productions').hidden=true;$('screening').hidden=false;$('create').classList.remove('active');$('history').classList.remove('active');$('reviewTab').classList.add('active');loadScreening()}
 $('reviewTab').onclick=()=>authenticate(reviewPage);
 function newKey(){return 'web-'+Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')}

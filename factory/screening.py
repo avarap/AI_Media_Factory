@@ -1,10 +1,12 @@
 """Read-only screening clip discovery and persistent human review notes."""
 
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 from threading import Lock
 
 CLIP_RE = re.compile(r"^(\d{2})-([A-Za-z0-9_]+)\.mp4$")
@@ -106,3 +108,49 @@ def save_review(clip_id: str, status: str, note: str) -> dict | None:
     data = list_clips()
     item = next((i for i in data["items"] if i["id"] == clip_id), None)
     return {"item": item, "summary": data["summary"]}
+
+
+def promote_approved() -> dict:
+    """Copy approved screening clips and write final-approved.json manifest."""
+    root = screening_dir()
+    final_dir = reviews_file().parent / "final"
+    manifest_path = reviews_file().parent / "final-approved.json"
+    with _LOCK:
+        data = list_clips()
+        approved = [item for item in data["items"] if item["status"] == "approved"]
+        final_dir.mkdir(parents=True, exist_ok=True)
+        keep_files = {item["filename"] for item in approved}
+        for existing in final_dir.glob("*.mp4"):
+            if existing.name not in keep_files:
+                existing.unlink()
+        entries = []
+        promoted_at = datetime.now(timezone.utc).isoformat()
+        for item in approved:
+            src = root / item["filename"]
+            if not src.is_file():
+                continue
+            dst = final_dir / item["filename"]
+            if not dst.is_file() or dst.stat().st_size != src.stat().st_size:
+                shutil.copy2(src, dst)
+            with src.open("rb") as fh:
+                digest = hashlib.file_digest(fh, "sha256").hexdigest()
+            entries.append(
+                {
+                    "id": item["id"],
+                    "number": item["number"],
+                    "slug": item["slug"],
+                    "filename": item["filename"],
+                    "sha256": digest,
+                    "note": item["note"],
+                    "updated_at": item["updated_at"],
+                }
+            )
+        payload = {
+            "promoted_at": promoted_at,
+            "count": len(entries),
+            "items": entries,
+        }
+        tmp = manifest_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp, manifest_path)
+    return payload
