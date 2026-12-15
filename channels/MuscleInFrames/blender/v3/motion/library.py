@@ -116,6 +116,7 @@ def pose(rig, m, frame, t, phase, lead=-1):
             shift.x=.044*(1-cos(r))+.074*sin(r)
         else:
             a,b=-11*t,22*t
+            trunk=14
     elif m == "hip_circles":
         shift=V((.072*sin(phase),.083*cos(phase),-.032))
     elif m=="thoracic_turn":
@@ -301,7 +302,7 @@ def pose(rig, m, frame, t, phase, lead=-1):
             arm,fore=Y(-40),Y(-74)
         elif m=="ankle_rocks":
             shoulder=hip+pelvis@V((.03,0,.145))+spine@V((0,0,.405))+clav@V((0,.207*s,-.02))
-            p,q=links(V((.63,.22*s,1.155))-shoulder,V((0,0,-1)))
+            p,q=links(V((.63,.20*s,1.155))-shoulder,V((0,0,-1)))
             arm,fore=upper(p),lower(q)
             wrist=Y(-90)
         elif m=="dead_bug":
