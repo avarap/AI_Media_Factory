@@ -148,7 +148,24 @@ function home(){clearTimeout(timer);$('studio').hidden=false;$('productions').hi
 $('create').onclick=home;
 function historyPage(){$('studio').hidden=true;$('productions').hidden=false;$('screening').hidden=true;$('create').classList.remove('active');$('history').classList.add('active');$('reviewTab').classList.remove('active');refresh()}
 $('history').onclick=()=>authenticate(historyPage);
-let revItems=[],revFilter='all',revCurrent=null;
+let revItems=[],revFilter='all',revCurrent=null,revSelectedTags=new Set();
+const STANDARD_TAGS=[
+ ['esterilla','Esterilla / alineación'],
+ ['alternar','Alternar der/izq'],
+ ['manos','Postura de manos'],
+ ['colision','Solape / colisión'],
+ ['recorrido','Recorrido / claridad'],
+ ['codos','Codos / postura'],
+ ['estatico','Estático / apoyado'],
+ ['guia_visual','Guía visual']
+];
+function renderRevTags(){
+ const box=$('revTags');box.replaceChildren();
+ for(const [id,label] of STANDARD_TAGS){
+  const b=button(label,()=>{if(revSelectedTags.has(id))revSelectedTags.delete(id);else revSelectedTags.add(id);renderRevTags()},revSelectedTags.has(id)?'selected':'');
+  b.type='button';box.append(b);
+ }
+}
 function revLabel(s){return ({approved:'Aprobado',needs_fix:'Corregir',pending:'Pendiente'})[s]||'Pendiente'}
 function renderScreening(){
  const filtered=revItems.filter(i=>revFilter==='all'||i.status===revFilter);
@@ -171,6 +188,7 @@ function selectClip(id){
  revCurrent=item;$('revTitle').textContent=item.title;
  const badge=$('revBadge');badge.className='rev-badge '+item.status;badge.textContent=revLabel(item.status);
  $('revNote').value=item.note||'';
+ revSelectedTags=new Set(item.tags||[]);renderRevTags();
  const v=$('revVideo');
  if(v.dataset.clip!==item.id){v.dataset.clip=item.id;v.src='/v1/screening/video/'+item.filename;v.playbackRate=Number($('revSpeed').value);v.loop=$('revLoop').checked}
  $('revList').querySelectorAll('.rev-item').forEach((el,idx)=>{
@@ -200,7 +218,7 @@ async function loadScreening(){
 async function saveClipReview(status){
  if(!revCurrent)return;
  try{
-  const r=await fetch('/v1/screening/'+revCurrent.id,{method:'POST',cache:'no-store',headers:{'X-AMF-Studio':'1','Content-Type':'application/json'},body:JSON.stringify({status,note:$('revNote').value})});
+  const r=await fetch('/v1/screening/'+revCurrent.id,{method:'POST',cache:'no-store',headers:{'X-AMF-Studio':'1','Content-Type':'application/json'},body:JSON.stringify({status,note:$('revNote').value,tags:[...revSelectedTags]})});
   if(!r.ok){if(r.status===401)disconnect();throw Error('No se pudo guardar ('+r.status+')')}
   const data=await r.json();
   const idx=revItems.findIndex(i=>i.id===data.item.id);if(idx>=0)revItems[idx]=data.item;

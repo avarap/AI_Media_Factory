@@ -31,8 +31,9 @@ class ScreeningTests(unittest.TestCase):
                 self.assertIsNone(screening.resolve_video("../01-wall.mp4"))
                 self.assertIsNone(screening.resolve_video("all.mp4"))
 
-                saved = screening.save_review("01-wall", "needs_fix", "agarre oculto")
+                saved = screening.save_review("01-wall", "needs_fix", "agarre oculto", ["manos", "invalid"])
                 self.assertEqual(saved["item"]["status"], "needs_fix")
+                self.assertEqual(saved["item"]["tags"], ["manos"])
                 self.assertEqual(saved["item"]["note"], "agarre oculto")
                 self.assertEqual(saved["summary"]["needs_fix"], 1)
 

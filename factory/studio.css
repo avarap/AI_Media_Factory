@@ -105,6 +105,7 @@ video{width:100%;border-radius:10px;max-height:65vh}
 .rev-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .rev-check{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;font-weight:600}
 .rev-form textarea{resize:vertical;min-height:66px;font:inherit}
+.rev-tags{margin-bottom:8px}
 .rev-actions{display:flex;gap:10px;flex-wrap:wrap}
 .rev-actions .primary{width:auto;flex:1}
 .line.warn{border-color:#f3b4b4;color:#b42318}

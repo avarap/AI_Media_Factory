@@ -201,6 +201,7 @@ def preview(job_id: UUID):
 class ScreeningReviewRequest(BaseModel):
     status: Literal["pending", "approved", "needs_fix"]
     note: str = Field(default="", max_length=500)
+    tags: list[str] = Field(default_factory=list, max_length=8)
 
 
 @app.get("/v1/screening", dependencies=[Depends(authorize)])
@@ -229,7 +230,7 @@ def screening_promote():
 
 @app.post("/v1/screening/{clip_id}", dependencies=[Depends(authorize)])
 def screening_review(clip_id: str, request: ScreeningReviewRequest):
-    result = screening.save_review(clip_id, request.status, request.note)
+    result = screening.save_review(clip_id, request.status, request.note, request.tags)
     if result is None:
         raise HTTPException(404, "Clip not found")
     return result

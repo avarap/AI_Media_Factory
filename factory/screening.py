@@ -11,6 +11,16 @@ from threading import Lock
 
 CLIP_RE = re.compile(r"^(\d{2})-([A-Za-z0-9_]+)\.mp4$")
 VALID_STATUSES = ("pending", "approved", "needs_fix")
+STANDARD_TAGS = (
+    "esterilla",
+    "alternar",
+    "manos",
+    "colision",
+    "recorrido",
+    "codos",
+    "estatico",
+    "guia_visual",
+)
 _LOCK = Lock()
 
 
@@ -66,6 +76,7 @@ def list_clips() -> dict:
                     "title": f"{num} · {slug.replace('_', ' ')}",
                     "filename": entry.name,
                     "status": status,
+                    "tags": [t for t in rev.get("tags", []) if t in STANDARD_TAGS],
                     "note": str(rev.get("note", "")),
                     "updated_at": rev.get("updated_at"),
                 }
@@ -110,19 +121,21 @@ def resolve_video(filename: str) -> Path | None:
     return candidate
 
 
-def save_review(clip_id: str, status: str, note: str) -> dict | None:
+def save_review(clip_id: str, status: str, note: str, tags: list[str] | None = None) -> dict | None:
     if status not in VALID_STATUSES:
         raise ValueError("invalid review status")
     root = screening_dir()
     if not CLIP_RE.match(f"{clip_id}.mp4") or not (root / f"{clip_id}.mp4").is_file():
         return None
     clean_note = note.strip()[:500]
+    clean_tags = [t for t in (tags or []) if t in STANDARD_TAGS]
     updated_at = datetime.now(timezone.utc).isoformat()
     with _LOCK:
         reviews = _load_reviews()
         prev_status = reviews.get(clip_id, {}).get("status")
         reviews[clip_id] = {
             "status": status,
+            "tags": clean_tags,
             "note": clean_note,
             "updated_at": updated_at,
         }
