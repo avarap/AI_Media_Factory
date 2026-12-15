@@ -10,7 +10,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
-from factory import db
+from factory import db, screening
 from factory.gallery import gallery
 from factory.routines import Routine
 
@@ -116,7 +116,7 @@ def dashboard():
         headers={
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+            "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
         },
     )
 
@@ -191,3 +191,35 @@ def preview(job_id: UUID):
     return FileResponse(
         path, media_type="video/mp4", headers={"Cache-Control": "no-store"}
     )
+
+
+class ScreeningReviewRequest(BaseModel):
+    status: Literal["pending", "approved", "needs_fix"]
+    note: str = Field(default="", max_length=500)
+
+
+@app.get("/v1/screening", dependencies=[Depends(authorize)])
+def screening_list():
+    return screening.list_clips()
+
+
+@app.get("/v1/screening/video/{filename}")
+def screening_video(request: Request, filename: str, authorization: str = Header(default="")):
+    if authorization:
+        bearer(authorization)
+    elif not valid_session(request):
+        raise HTTPException(401, "Unauthorized")
+    path = screening.resolve_video(filename)
+    if path is None:
+        raise HTTPException(404, "Clip not found")
+    return FileResponse(
+        path, media_type="video/mp4", headers={"Cache-Control": "no-store"}
+    )
+
+
+@app.post("/v1/screening/{clip_id}", dependencies=[Depends(authorize)])
+def screening_review(clip_id: str, request: ScreeningReviewRequest):
+    result = screening.save_review(clip_id, request.status, request.note)
+    if result is None:
+        raise HTTPException(404, "Clip not found")
+    return result

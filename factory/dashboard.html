@@ -4,7 +4,7 @@
 <body>
 <header><div class="wrap bar">
 <div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#6248eb"/><g stroke="white" stroke-width="4" stroke-linecap="round" transform="rotate(-36 21 21)"><path d="M7 19v4m5-9v14m18-14v14m5-9v4M13 21h16"/></g></svg>Muscle<span>InFrames</span></div>
-<nav><button class="active" id="create" data-icon="grid">Estudio</button><button id="history" data-icon="film">Producciones</button></nav>
+<nav><button class="active" id="create" data-icon="grid">Estudio</button><button id="history" data-icon="film">Producciones</button><button id="reviewTab" data-icon="check">Revisión</button></nav>
 <div class="spacer"></div><small id="host"><i></i>GEEKOM</small><button class="line" id="access" data-icon="lock">Acceso</button>
 </div></header>
 <main class="wrap">
@@ -28,6 +28,33 @@
 </aside>
 </div>
 <section id="productions" hidden><div class="top"><h1>Producciones</h1><button id="refresh" class="line" data-icon="refresh">Actualizar</button></div><div id="jobs"></div></section>
+<section id="screening" hidden>
+<div class="top"><h1>Revisión de movimientos V3</h1><span id="revSummary"></span></div>
+<div class="rev-layout">
+<div class="rev-player card">
+<div class="rev-head"><h2 id="revTitle">Cargando…</h2><span id="revBadge" class="rev-badge"></span></div>
+<video id="revVideo" controls playsinline loop muted autoplay></video>
+<div class="rev-controls">
+<button id="revPrev" class="line">← Anterior</button>
+<button id="revNext" class="line">Siguiente →</button>
+<label class="rev-check"><input id="revLoop" type="checkbox" checked>Repetir</label>
+<select id="revSpeed" aria-label="Velocidad"><option value="1">1×</option><option value="0.75">0,75×</option><option value="0.5">0,5×</option></select>
+</div>
+<div class="rev-form">
+<textarea id="revNote" class="field" rows="2" maxlength="500" placeholder="Opinión o corrección (ej. agarre oculto, falta lado izquierdo)…"></textarea>
+<div class="rev-actions">
+<button id="revApprove" class="primary">Aprobar</button>
+<button id="revFix" class="line warn">Necesita corrección</button>
+<button id="revPending" class="line">Pendiente</button>
+</div>
+</div>
+</div>
+<div class="rev-side">
+<div class="chips" id="revFilters"></div>
+<div id="revList"></div>
+</div>
+</div>
+</section>
 </main>
 <dialog id="modal"><div class="top"><h2 id="heading"></h2><button aria-label="Cerrar" id="close" data-icon="x"></button></div><div id="content"></div></dialog>
 <div id="toast" role="status" hidden></div></body></html>
