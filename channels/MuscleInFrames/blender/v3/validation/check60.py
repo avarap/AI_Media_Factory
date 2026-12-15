@@ -42,10 +42,13 @@ for move in os.getenv("ONLY", "").split() or GROUP:
         def gap(a,b):
             return max((x-y).length for x,y in zip(a,b))
         assert gap(trace[0],trace[-1]) < .0001, (move,sex,"loop")
-        # Side-lying abduction cuts to the other side between repetitions.
-        cuts = {48, 96} if move == "hip_abduction" else set()
+        # Side-lying actions cut to the other side between repetitions.
+        cuts = {48, 96} if move in {"hip_abduction", "side_plank"} else set()
         peak = max(gap(trace[i-1],trace[i]) for i in range(1,end+1) if i not in cuts)
-        assert peak < .23 and (peak > .0001 or move in {"knee_plank", "wall_sit"}), (move,sex,peak)
+        if move == "side_plank":
+            assert peak < .0001 and gap(trace[0],trace[48]) > .3
+        else:
+            assert peak < .23 and (peak > .0001 or move in {"knee_plank", "wall_sit"}), (move,sex,peak)
         traces.append(trace)
     assert max(gap(a,b) for a,b in zip(*traces)) < .0001
     print("PAIR OK",move,round(peak,4),flush=True)

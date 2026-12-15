@@ -3,7 +3,8 @@
 - [x] Inventario V3 y [catálogo de 60 movimientos](channels/MuscleInFrames/MOTION_LIBRARY.md) para GEEKOM.
 - [x] Piloto CPU revisado por el usuario. [60 movimientos V3](channels/MuscleInFrames/blender/CATALOG_REVIEW.md) en dos personajes para revisión privada.
 - [x] Comparador privado de referencias en Revisión y montaje de las nueve correcciones V3 en GEEKOM.
-- [ ] Validar en GEEKOM, **Revisión → Pendientes**, los nueve clips individuales REV. 3 (21, 22, 28, 39, 41, 45, 46, 48, 49). El usuario ha visto la comparativa. Estudio conserva 51/60 aprobados hasta la validación individual.
+- [x] REV. 3. Aprobados 21, 41, 45 y 49. Las 60 fichas tienen GIF para contraste manual, con indicaciones específicas para las referencias parciales.
+- [ ] Validar en GEEKOM, **Revisión → Pendientes**, los cinco clips REV. 4 (22, 28, 39, 46, 48). Estudio conserva 55/60 aprobados hasta la validación individual.
 
 - [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.
 - [ ] Revisar el estudio con el usuario antes de integrar n8n.

@@ -34,7 +34,7 @@ KNEEL = set("donkey_kick fire_hydrant shoulder_tap".split())
 SEAT = set("concentration seated_calf knee_extension sit_stand".split())
 PRONE = {"prone_w", "prone_pull"}
 CIRCLES = {"shoulder_circles", "hip_circles"}
-ALTERNATE_LIB = {"lateral_lunge", "dead_bug", "heel_slide", "suitcase_march", "standing_cross", "single_calf", "shoulder_tap", "hip_abduction", "donkey_kick", "fire_hydrant"}
+ALTERNATE_LIB = {"lateral_lunge", "dead_bug", "heel_slide", "suitcase_march", "standing_cross", "single_calf", "shoulder_tap", "hip_abduction", "donkey_kick", "fire_hydrant", "side_plank"}
 
 
 def links(end, bias, a=.343, b=.321):
@@ -102,9 +102,9 @@ def pose(rig, m, frame, t, phase, lead=-1):
         a, b, foot = ang+9, 111, 58
         hip = V((0,0,.09))-Y(a)@V((.067,0,-.4))
     elif m == "side_plank":
-        roll = 90
+        roll = -90 * lead
         a,b = 0,68
-        hip = V((0,0,.415+.084*t))
+        hip = V((0,0,.485))
     elif m in ("incline_pushup","wall_extension"):
         trunk = 33+16*t if m=="incline_pushup" else 12+12*t
         a = b = trunk
@@ -134,11 +134,13 @@ def pose(rig, m, frame, t, phase, lead=-1):
     base = X(roll)
     spine = base @ Z(yaw) @ Y(trunk)
     if m=="side_plank":
-        spine=X(61+12*t)
+        spine=X(-74*lead)
     if m=="pelvic_tilt":
         # Counter-rotate the spine to keep the shoulders on the mat.
-        spine=Y(-98+7*t)
-    pelvis = base @ Y(trunk + (10-21*t if m=="pelvic_tilt" else 0))
+        tilt = min(1.0, t / .78)
+        tilt = tilt * tilt * (3 - 2 * tilt)
+        spine=Y(-101+12*tilt)
+    pelvis = base @ Y(trunk + (19-34*tilt if m=="pelvic_tilt" else 0))
     root = rig.pose.bones["root"]
     root.location = root.bone.matrix_local.to_quaternion().inverted() @ (
         hip-V((0,0,.91))-pelvis@V((-.03,0,0)))
@@ -196,7 +198,7 @@ def pose(rig, m, frame, t, phase, lead=-1):
             shoe=Y(25*t)
             thigh=Y(a-9*t)
         if m=="side_plank":
-            thigh=base@X(-35-15*t-8*s)
+            thigh=base@X(48*lead-8*s)
             shin=base@X(-6*s)@Y(b)
         if m=="concentration":
             thigh=Z(26*s)@thigh
@@ -235,8 +237,13 @@ def pose(rig, m, frame, t, phase, lead=-1):
                 arm=Y(-180)
                 fore=Y(-265+85*t)
             elif m=="close_press":
-                arm=upper((.99*(1-t),s*(.19-.5*t),-.22+1.22*t))
-                fore=lower((-.05*(1-t),-.26*s*(1-t),1))@Z(90*s)
+                # Align to a fixed up-facing frame. Rotating down directly to
+                # its antipode makes the handles snap at full extension.
+                u = 1 - (1-t)**1.55
+                up = V((0,0,1))
+                direction = V((.99*(1-u),s*(.19-.48*u),-.22+1.22*u))
+                arm = up.rotation_difference(direction) @ Y(-90) @ upper((1,0,0))
+                fore = up.rotation_difference(V((-.05*(1-u),-.26*s*(1-u),1))) @ X(180) @ Z(90*s)
             else:
                 arm=upper((.95*(1-t),.22*s-.53*s*t,.12+.88*t))
                 fore=lower((0,-s*(.55*(1-t)+.09),1))@Z(90*s)
@@ -287,13 +294,13 @@ def pose(rig, m, frame, t, phase, lead=-1):
             else:
                 arm,fore=Y(-15),Y(-62)
         elif m=="self_curl":
-            inward=V((.045,.085,-.33)).normalized()*arm0.length
-            flex=Y(-42-77*t)
+            inward=V((.085,.095,-.33)).normalized()*arm0.length
+            flex=Y(-46-66*t)
             if right:
                 arm,fore=upper(inward),flex
             else:
-                # Track the moving wrist with the opposite palm.
-                end=V((0,-.414,0))+inward+flex@V((0,0,-.326))+V((0,.085,.044))
+                # The palm follows the inside of the forearm, clear of the fingers.
+                end=V((0,-.414,0))+inward+flex@V((.071,0,-.279))+V((0,.083,0))
                 p,q=links(end,V((0,1,-1)),arm0.length,.321)
                 arm,fore=upper(p),lower(q)
                 wrist=X(-90)
@@ -325,11 +332,11 @@ def pose(rig, m, frame, t, phase, lead=-1):
         elif m=="knee_plank":
             arm,fore=Y(-3),Y(-90)
         elif m=="side_plank":
-            if right:
-                arm=upper((0,-.09,-1))
+            if s==lead:
+                arm=upper((0,.09*s,-1))
                 fore=Y(-90)
             else:
-                arm=base@X(12)
+                arm=base@X(12*s)
                 fore=base@Y(-28)
         elif m=="standing_cross":
             arm=spine@upper((.4,.74*s,.4-.7*t*(s!=lead)))

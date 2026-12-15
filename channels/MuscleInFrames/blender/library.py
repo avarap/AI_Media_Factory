@@ -43,9 +43,9 @@ def make(sex, move):
     if move=="knee_plank":
         block((.43,0,.015),(2.14,.83,.03),"Jade",.012)
     elif move=="hip_abduction":
-        block((0,0,.015),(.84,2.38,.03),"Jade",.012)
+        block((0,0,.015),(.97,2.76,.03),"Jade",.012)
     elif move=="side_plank":
-        block((.16,-.16,.015),(1.04,2.08,.03),"Jade",.012)
+        block((.04,0,.015),(1.38,2.32,.03),"Jade",.012)
     elif move in SUPINE | PRONE | KNEEL:
         block((-.05, 0, .015), (1.85, .78, .03), "Jade", .012)
     elif move == "knee_pushup":
@@ -128,13 +128,15 @@ def make(sex, move):
     if move=="step_touch":
         pos=(-6,-1.8,1.73)
     if move=="hip_abduction":
-        pos,focus,scale=(4.8,-.25,4.6),(0,0,.33),2.88
+        pos,focus,scale=(5.6,0,3.8),(0,0,.33),3.02
     if move=="side_plank":
-        pos,focus,scale=(5.8,-.7,2.2),(.1,-.15,.42),2.64
+        pos,focus,scale=(5.8,0,2.5),(.04,0,.42),2.68
     if move=="knee_plank":
         pos,focus,scale=(.75,-6,1.8),(.43,0,.42),2.64
     if move=="pelvic_tilt":
-        pos,focus,scale=(.1,-6,1.08),(-.12,0,.35),2.36
+        pos,focus,scale=(0,-6,.74),(-.12,0,.32),2.26
+    if move=="self_curl":
+        pos,focus,scale=(5.5,-3.6,2.25),(.1,0,1.0),2.26
     if move=="close_press":
         pos,focus,scale=(3.8,-4.1,5.6),(-.05,0,.4),2.5
     if move=="concentration":
