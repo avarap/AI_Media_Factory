@@ -18,7 +18,7 @@ SIDES = {
 }
 
 
-def encode(root, target, number, row, label):
+def encode(root, target, number, row, label, revision):
     isometric = row["id"] == "iso_curl"
     indices = cycle((root / "female/48.png").exists(), isometric)
     for sex in SEXES:
@@ -36,7 +36,7 @@ def encode(root, target, number, row, label):
     draw.text((1245, 41), label, font=font(22), fill=LIME, anchor="rm")
     draw.line((640, 110, 640, 650), fill="#d1d9cf", width=2)
     draw.text((32, 690), "MUSCLE IN FRAMES", font=font(16), fill=GREEN, anchor="lm")
-    draw.text((1248, 690), "V3    /    REV. 6", font=font(16), fill=GREEN, anchor="rm")
+    draw.text((1248, 690), f"V3    /    REV. {revision}", font=font(16), fill=GREEN, anchor="rm")
     target.parent.mkdir(exist_ok=True, parents=True)
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-n", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", "1280x720", "-r", "24", "-i", "-", "-c:v", "libx264", "-threads", "3",
@@ -77,6 +77,7 @@ def main():
     parser.add_argument("catalog", type=Path)
     parser.add_argument("plates", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--revision", type=int, default=6)
     args = parser.parse_args()
     checks = []
     with args.catalog.open(encoding="utf-8-sig") as file:
@@ -89,7 +90,7 @@ def main():
             for take, label in enumerate(labels):
                 side = "left" if take else ""
                 target = args.output / side / f"{number:02}-{move}.mp4"
-                encode(root / side, target, number, row, label)
+                encode(root / side, target, number, row, label, args.revision)
                 checks.append(f"{fingerprint(target)}  {target.relative_to(args.output)}\n")
     if not checks:
         parser.error("No clips to encode")

@@ -209,3 +209,7 @@ Los nueve clips servidos por HTTP con sesión y sus copias de Filebrowser coinci
 - **Recuperación** — Originales en `backups/screening-before-v3-rev6` y nuevos archivos en `motion/comparison/v1/rev6`. Conservar valoraciones posteriores si se revierte. Los servicios siguen en `83f2da798bea`.
 - **Montaje futuro** — Se probó la pausa del curl sin red en un contenedor aparte. El WebP duró 4000 ms y la escena de rutina se decodificó con 96 fotogramas en cuatro segundos. El ajuste de la galería y el montaje largo aún no está desplegado.
 - **Windows** — 14 pruebas pasaron y 10 se omitieron con `python -m unittest discover -s tests`. Sin ejecución de CI. Se contrastaron las diez propuestas de ampliación con el índice privado de GEEKOM.
+
+### REV. 7 · 15 de diciembre · GEEKOM
+
+Solo el ejercicio 17. Blender CPU verificó la flexión de la rodilla inferior, la extensión de la superior y la estabilidad de pies y rodillas en ambos personajes. Revisión visual en cuatro instantes y decodificación completa del MP4 de 96 fotogramas. SHA-256 verificado para las 50 placas y las dos escenas, el vídeo de la ruta de la API y su copia en Filebrowser. Se conservaron las notas y el manifiesto de 59 aprobados. Copia anterior en `backups/screening-before-v3-rev7`. Sin cambio de servicios ni prueba en la sesión del usuario.

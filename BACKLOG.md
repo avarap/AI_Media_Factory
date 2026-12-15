@@ -6,9 +6,10 @@
 - [x] REV. 3. Aprobados 21, 41, 45 y 49. Las 60 fichas tienen GIF para contraste manual, con indicaciones específicas para las referencias parciales.
 - [x] REV. 4. Aprobados 22 y 28. Se solicitaron cambios en 39, 46 y 48.
 - [x] REV. 5. Nueve correcciones renderizadas en GEEKOM. Tomas separadas por lado para 39, 46, 49 y 53.
-- [x] REV. 5. Aprobados 08, 33, 46, 48, 49 y 53. Hay 57 aprobaciones en el estudio.
-- [ ] REV. 6. Validar 17, 23 y 39 en **Revisión → Pendientes**. Ver ambas piernas del 39 antes de decidir.
-- [ ] Desplegar la pausa del 23 en la galería y el montaje de rutinas tras validarlo. Programar ambos lados por bloques antes de producir rutinas con los cuatro pares.
+- [x] REV. 5. Aprobados 08, 33, 46, 48, 49 y 53.
+- [x] REV. 6. Aprobados 23 y 39. Hay 59 aprobaciones en el estudio.
+- [ ] REV. 7. Validar la pierna de apoyo del 17 en **Revisión → Pendientes**.
+- [ ] Desplegar la pausa del 23 en la galería y el montaje de rutinas. Programar ambos lados por bloques antes de producir rutinas con los cuatro pares.
 - [ ] Tras la validación, preparar ambos personajes para la [selección de 10 ejercicios sin máquinas](channels/MuscleInFrames/blender/NEXT_BATCH.md).
 
 - [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.

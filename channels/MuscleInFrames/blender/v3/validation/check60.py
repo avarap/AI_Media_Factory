@@ -1,5 +1,6 @@
 """Audit both V3 rigs per action from saved .blend files in a read-only mount."""
 import bpy
+from math import degrees
 import os
 import sys
 import time
@@ -41,6 +42,12 @@ def check_take(move, side):
             assert len(visible) == (1 if move in SINGLE else 2 if move in WEIGHTS else 0)
             if move == "suitcase_march":
                 assert visible == {"grip."+side}
+            if move == "external_rotation":
+                bones = rig.pose.bones
+                bend = degrees(bones["thigh.R"].vector.angle(bones["shin.R"].vector))
+                assert 65 < bend < 105, (move, sex, i, bend)
+                assert bones["shin.R"].head.z < bones["shin.L"].head.z
+                assert degrees(bones["thigh.L"].vector.angle(bones["shin.L"].vector)) < 20
             trace.append([rig.pose.bones[k].head.copy() for k in (
                 "foot.L","foot.R","grip.R","grip.L","head","shin.R","shin.L","spine")])
         def gap(a,b):
@@ -51,6 +58,8 @@ def check_take(move, side):
             assert max(gap(trace[0],f) for f in trace) < .0001, (move,sex,peak)
         else:
             assert .0001 < peak < .23, (move,sex,peak)
+        if move == "external_rotation":
+            assert max((f[k]-trace[0][k]).length for f in trace for k in (0, 1, 5, 6)) < .002
         if move == "iso_curl":
             assert scene["isometric_hold"]
             assert max(gap(trace[24], f) for f in trace[24:73]) < .0001

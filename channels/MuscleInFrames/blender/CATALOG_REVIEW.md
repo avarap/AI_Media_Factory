@@ -39,6 +39,8 @@ Si se corrige una acción, renderizarla en una carpeta nueva con ONLY. Para cada
 
 ## Revisión antes de activar
 
+En la **REV. 7** solo queda el 17. La pierna inferior permanece flexionada sobre la esterilla y la superior extendida. Usar `ONLY="external_rotation"` con el render y `check60.py`, y añadir `--revision 7` al comando de montaje en una carpeta de salida nueva.
+
 La **REV. 6** de GEEKOM devuelve 17, 23 y 39 a **Revisión → Pendientes**. El 17 muestra la esterilla y el brazo inferior. El 23 indica un segundo de subida, dos de pausa y uno de bajada. El 39 muestra la cabeza apoyada en la mano y el codo sobre la esterilla.
 
 En 39, 46, 49 y 53 se elige derecho o izquierdo. El lado indica, respectivamente, la pierna elevada, el antebrazo apoyado, la mano que sostiene la pesa y el pie de apoyo. Ambos vídeos comparten valoración, nota y etiquetas. La comparativa de la REV. 3 es histórica.

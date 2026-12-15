@@ -202,8 +202,12 @@ def pose(rig, m, frame, t, phase, lead=-1):
                 thigh,shin,shoe=base@q@Y(a),base@q@Y(b),base@q
         if m=="hip_abduction" and s != lead:
             thigh=shin=shoe=base@X((41*t-10)*(-lead))
-        if m=="external_rotation" and not right:
-            thigh=shin=shoe=base@X(-10)
+        if m=="external_rotation":
+            if right:
+                # Bend the supporting leg in the plane of the mat.
+                thigh,shin,shoe=base@Y(-27),base@Y(52),base@Y(32)
+            else:
+                thigh=shin=shoe=base@X(-10)
         if m=="dead_bug":
             active = s == lead
             thigh,shin,shoe=Y(-161+85*t*active),Y(-85+7*t*active),Y(-67)
