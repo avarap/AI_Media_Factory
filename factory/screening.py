@@ -76,14 +76,24 @@ def list_clips() -> dict:
         "needs_fix": sum(1 for item in items if item["status"] == "needs_fix"),
         "pending": sum(1 for item in items if item["status"] == "pending"),
     }
-    final_info = {"count": 0, "promoted_at": None}
+    final_info = {"count": 0, "promoted_at": None, "up_to_date": False}
     manifest_path = reviews_file().parent / "final-approved.json"
+    approved_sig = [
+        (item["id"], item["updated_at"])
+        for item in items
+        if item["status"] == "approved"
+    ]
     if manifest_path.is_file():
         try:
             final_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            final_sig = [
+                (entry.get("id"), entry.get("updated_at"))
+                for entry in final_data.get("items", [])
+            ]
             final_info = {
                 "count": int(final_data.get("count", 0)),
                 "promoted_at": final_data.get("promoted_at"),
+                "up_to_date": bool(approved_sig) and final_sig == approved_sig,
             }
         except (OSError, ValueError, TypeError):
             pass

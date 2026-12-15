@@ -176,9 +176,12 @@ function selectClip(id){
   el.classList.toggle('active',list[idx]?.id===item.id)
  });
 }
-function updateFinalInfo(finalData){
+function updateFinalInfo(finalData,approvedCount){
  const count=finalData?.count||0;
+ const upToDate=Boolean(finalData?.up_to_date);
  $('revFinalInfo').textContent=count?'En final: '+count+' ('+new Date(finalData.promoted_at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+')':'';
+ $('revPromote').disabled=upToDate||!approvedCount;
+ $('revPromote').textContent=upToDate?'Todo en final ('+count+')':'Pasar aprobados a final ('+approvedCount+')';
 }
 async function loadScreening(){
  try{
@@ -187,7 +190,7 @@ async function loadScreening(){
   const data=await r.json();revItems=data.items||[];
   const s=data.summary||{};
   $('revSummary').textContent=(s.approved||0)+' aprobados · '+(s.needs_fix||0)+' a corregir · '+(s.pending||0)+' pendientes ('+(s.total||0)+' total)';
-  updateFinalInfo(data.final);
+  updateFinalInfo(data.final,s.approved||0);
   if(revCurrent)revCurrent=revItems.find(i=>i.id===revCurrent.id)||revItems[0]||null;
   renderScreening();if(revCurrent)selectClip(revCurrent.id);
  }catch(err){toast(err.message)}
@@ -201,6 +204,7 @@ async function saveClipReview(status){
   const idx=revItems.findIndex(i=>i.id===data.item.id);if(idx>=0)revItems[idx]=data.item;
   revCurrent=data.item;const s=data.summary||{};
   $('revSummary').textContent=(s.approved||0)+' aprobados · '+(s.needs_fix||0)+' a corregir · '+(s.pending||0)+' pendientes ('+(s.total||0)+' total)';
+  updateFinalInfo(null,s.approved||0);
   toast(data.item.title+' · '+revLabel(status));renderScreening();selectClip(data.item.id);
  }catch(err){toast(err.message)}
 }
@@ -212,13 +216,13 @@ $('revApprove').onclick=()=>saveClipReview('approved');
 $('revFix').onclick=()=>saveClipReview('needs_fix');
 $('revPending').onclick=()=>saveClipReview('pending');
 $('revPromote').onclick=async()=>{
- $('revPromote').disabled=true;
+ $('revPromote').disabled=true;$('revPromote').textContent='Pasando a final…';
  try{
   const r=await fetch('/v1/screening/promote',{method:'POST',cache:'no-store',headers:{'X-AMF-Studio':'1'}});
   if(!r.ok){if(r.status===401)disconnect();throw Error('No se pudo pasar a final ('+r.status+')')}
-  const res=await r.json();updateFinalInfo(res);toast('Pasados a final: '+(res.count||0)+' aprobados')
- }catch(err){toast(err.message)}
- finally{$('revPromote').disabled=false}
+  const res=await r.json();res.up_to_date=true;updateFinalInfo(res,res.count||0);
+  toast('Exportados '+(res.count||0)+' clips aprobados a final/')
+ }catch(err){toast(err.message);$('revPromote').disabled=false;$('revPromote').textContent='Pasar aprobados a final'}
 };
 function reviewPage(){clearTimeout(timer);$('studio').hidden=true;$('productions').hidden=true;$('screening').hidden=false;$('create').classList.remove('active');$('history').classList.remove('active');$('reviewTab').classList.add('active');loadScreening()}
 $('reviewTab').onclick=()=>authenticate(reviewPage);
