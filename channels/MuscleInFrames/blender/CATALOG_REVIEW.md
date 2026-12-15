@@ -39,7 +39,16 @@ Si se corrige una acción, renderizarla en una carpeta nueva con ONLY. Para cada
 
 ## Revisión antes de activar
 
-En GEEKOM, **Revisión → Pendientes** muestra cinco vídeos individuales con el pie **V3 / REV. 4**. Aprobar un clip incorpora esa versión al estudio. La comparativa de nueve vídeos pertenece a la ronda anterior.
+En GEEKOM, **Revisión → Pendientes** muestra nueve ejercicios con el pie **V3 / REV. 5**. En 39, 46, 49 y 53 se elige derecho o izquierdo. El lado indica, respectivamente, la pierna elevada, el antebrazo apoyado, la mano que sostiene la pesa y el pie de apoyo. Ambos vídeos comparten valoración, nota y etiquetas. La comparativa de la REV. 3 es histórica.
+
+Las tomas derechas usan la ruta habitual y las izquierdas se guardan en `full/<movimiento>/left/<personaje>` y `screening/left/<archivo>.mp4`. La interfaz solicita la toma con `?side=R` o `?side=L`. Ambas se conservan al aprobar, con sus respectivas huellas en el manifiesto final. El selector solo afecta a la revisión. El montaje largo sigue leyendo la toma principal.
+
+Para repetir el montaje de esta ronda se usa `ONLY="supported_row external_rotation iso_curl wall_sit hip_abduction side_plank pelvic_tilt suitcase_march single_calf"` en el render y en `check60.py`. En el contenedor de composición, montar las placas y el código en solo lectura y utilizar una salida vacía.
+
+```bash
+python -B /src/v3/validation/review_takes.py /catalog/motion_catalog.csv /full /out
+(cd /out && sha256sum --quiet -c SHA256SUMS)
+```
 
 El panel privado muestra el GIF de la ficha seleccionada con su atribución. Una referencia parcial solo ilustra el aspecto que especifica el texto. Las indicaciones de equipo, músculos y ejecución de la ficha externa pueden diferir de V3. El contraste con el GIF se realiza manualmente. Para editar las escenas usamos los personajes propios, las notas de revisión y las instrucciones de texto. Mantener el material gráfico externo fuera de los renderizados y de la generación con IA.
 

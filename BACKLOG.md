@@ -4,7 +4,10 @@
 - [x] Piloto CPU revisado por el usuario. [60 movimientos V3](channels/MuscleInFrames/blender/CATALOG_REVIEW.md) en dos personajes para revisión privada.
 - [x] Comparador privado de referencias en Revisión y montaje de las nueve correcciones V3 en GEEKOM.
 - [x] REV. 3. Aprobados 21, 41, 45 y 49. Las 60 fichas tienen GIF para contraste manual, con indicaciones específicas para las referencias parciales.
-- [ ] Validar en GEEKOM, **Revisión → Pendientes**, los cinco clips REV. 4 (22, 28, 39, 46, 48). Estudio conserva 55/60 aprobados hasta la validación individual.
+- [x] REV. 4. Aprobados 22 y 28. Se solicitaron cambios en 39, 46 y 48.
+- [x] REV. 5. Nueve correcciones renderizadas en GEEKOM. Tomas separadas por lado para 39, 46, 49 y 53.
+- [ ] Validar en **Revisión → Pendientes** los ejercicios 08, 17, 23, 33, 39, 46, 48, 49 y 53. Se mantienen 51 aprobados. Revisar ambos lados antes de aprobar cada par.
+- [ ] Después de la validación, ampliar la biblioteca por lotes desde la selección sin máquinas. Antes de producir rutinas con estos cuatro pares, adaptar el montaje largo para programar ambos lados por bloques.
 
 - [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.
 - [ ] Revisar el estudio con el usuario antes de integrar n8n.
