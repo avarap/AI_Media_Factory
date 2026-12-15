@@ -56,7 +56,7 @@ def pose(rig, move, frame, t):
             press = move == "press"
             set_joint("clavicle" + side, rot("X", s * (4 + 10 * t if press else 6 * t)))
             angle = radians(64 + 102 * t if press else 11 + 76 * t)
-            yaw = radians(17 if press else 10)
+            yaw = radians(17 if press else 18)
             target = Vector((sin(yaw) * sin(angle), s * cos(yaw) * sin(angle), -cos(angle)))
             bone = rig.data.bones["upper_arm" + side]
             rest = bone.tail_local - bone.head_local
@@ -66,9 +66,9 @@ def pose(rig, move, frame, t):
                 fore = rot("X", s * 10 * t) @ rot("Y", -177)
             else:
                 fore = (
-                    rot("Z", -s * 10)
+                    rot("Z", -s * 18)
                     @ rot("X", s * (11 + 73 * t))
-                    @ rot("Y", -12)
+                    @ rot("Y", -26)
                     @ rot("Z", s * 90)
                 )
         set_joint("upper_arm" + side, upper)

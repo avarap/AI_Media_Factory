@@ -64,7 +64,7 @@ def pose(rig, move, frame, t, lead):
         a, b, foot = 9, 100, 86
     hip = ankle - legs(a, b)
     if move == "floor_press":
-        hip = Vector((0, 0, .18))
+        hip = Vector((0, 0, .205))
         a, b = solve(.59, -.07)
     if move == "bird_dog":
         hip = Vector((0, 0, .465))
@@ -83,7 +83,7 @@ def pose(rig, move, frame, t, lead):
             upper, fore = -4*t, -12-120*t
             twist = 90*s if move == "hammer" else 0
         elif move == "kickback":
-            upper, fore, twist = 57, -22+87*t, 90*s
+            upper, fore, twist = 57, -30+84*t, 90*s
         elif move == "front_raise":
             upper, fore = -80*t, -13-80*t
             twist = 90*s

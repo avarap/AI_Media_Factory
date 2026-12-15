@@ -10,17 +10,17 @@ sys.path.insert(0, "/src")
 from cycles_config import configure
 from v3.characters.bilateral import bilateral
 from v3.characters.highlights import apply_regions
-from v3.motion.library import GROUP, WEIGHTS, SINGLE, SIDE, SUPINE, KNEEL, SEAT, PRONE, CIRCLES, animate
+from v3.motion.library import GROUP, WEIGHTS, SINGLE, SIDE, SUPINE, KNEEL, SEAT, PRONE, CIRCLES, ALTERNATE_LIB, animate
 from v3.scene.studio import aim, studio
 
 
-def block(pos, size):
+def block(pos, size, mat_name="Midnight", bevel=.045):
     bpy.ops.mesh.primitive_cube_add(size=1, location=pos)
     obj=bpy.context.object
     obj.dimensions=size
-    obj.data.materials.append(bpy.data.materials["Midnight"])
+    obj.data.materials.append(bpy.data.materials[mat_name])
     mod=obj.modifiers.new("Edge","BEVEL")
-    mod.width=.045
+    mod.width=bevel
     mod.segments=3
 
 
@@ -36,6 +36,12 @@ def make(sex, move):
     floor,cam,detail=studio()
     floor.hide_render=True
     bpy.data.objects.remove(detail,do_unlink=True)
+    if move in SUPINE | PRONE | SIDE | KNEEL | {"knee_pushup", "knee_plank", "side_plank"}:
+        block((-.05, 0, .015), (1.85, .78, .03), "Jade", .012)
+    if move == "hip_circles":
+        for y, rot_z in ((.28, 0), (-.28, 3.14159)):
+            bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=.035, depth=.09, location=(0, y, .96), rotation=(1.5708, 0, rot_z))
+            bpy.context.object.data.materials.append(bpy.data.materials["Tangerine"])
     pos,focus,scale=(3,-6,1.8),(0,0,1.02),2.4
     if move in SEAT:
         block((-.5,0,.435),(.48,.52,.06))
@@ -130,7 +136,8 @@ def make(sex, move):
     bpy.context.preferences.filepaths.save_version=0
     scene.render.filepath="//"
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"motion.blend"))
-    for i in ([0,12,24] if preview else range(48 if move in CIRCLES else 25)):
+    frames = [0, 12, 24] if preview else range(48 if (move in CIRCLES or move in ALTERNATE_LIB) else 25)
+    for i in frames:
         scene.frame_set(i)
         scene.render.filepath=str(out/f"{i:02}.png")
         bpy.ops.render.render(write_still=True)

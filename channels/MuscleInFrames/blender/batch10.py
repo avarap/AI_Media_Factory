@@ -26,6 +26,14 @@ def make(sex, move):
     floor.hide_render = True
     floor.hide_viewport = True
     bpy.data.objects.remove(detail, do_unlink=True)
+    if move in ("floor_press", "bird_dog"):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(-.1, 0, .015))
+        mat_obj = bpy.context.object
+        mat_obj.dimensions = (1.85, .78, .03)
+        mat_obj.data.materials.append(bpy.data.materials["Jade"])
+        mod = mat_obj.modifiers.new("Edge", "BEVEL")
+        mod.width = .012
+        mod.segments = 2
     cam.location = {
         "kickback": (-2, -6, 2), "rdl": (-1.9, -6, 1.8),
         "calf_raise": (-3, -5, .92), "floor_press": (2.1, -5, 5.2),
