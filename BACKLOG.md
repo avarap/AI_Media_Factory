@@ -7,10 +7,11 @@
 - [x] REV. 4. Aprobados 22 y 28. Se solicitaron cambios en 39, 46 y 48.
 - [x] REV. 5. Nueve correcciones renderizadas en GEEKOM. Tomas separadas por lado para 39, 46, 49 y 53.
 - [x] REV. 5. Aprobados 08, 33, 46, 48, 49 y 53.
-- [x] REV. 6. Aprobados 23 y 39. Hay 59 aprobaciones en el estudio.
-- [ ] REV. 7. Validar la pierna de apoyo del 17 en **Revisión → Pendientes**.
-- [ ] Desplegar la pausa del 23 en la galería y el montaje de rutinas. Programar ambos lados por bloques antes de producir rutinas con los cuatro pares.
-- [ ] Tras la validación, preparar ambos personajes para la [selección de 10 ejercicios sin máquinas](channels/MuscleInFrames/blender/NEXT_BATCH.md).
+- [x] REV. 6 y 7. Aprobados 23, 39 y 17. El Estudio reúne los primeros 60 movimientos.
+- [x] Desplegada la pausa del 23 y la alternancia para secuencias con placas 00–24 y 48–72.
+- [ ] Programar ambos lados por bloques antes de producir rutinas con las cuatro parejas de tomas separadas.
+- [x] Generados los [ejercicios 61–70 sin máquinas](channels/MuscleInFrames/blender/NEXT_BATCH.md) en GEEKOM, dos personajes y diez referencias privadas.
+- [ ] Revisar 61–70 en **Revisión → Pendientes** antes de incorporarlos a rutinas.
 
 - [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.
 - [ ] Revisar el estudio con el usuario antes de integrar n8n.

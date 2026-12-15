@@ -213,3 +213,11 @@ Los nueve clips servidos por HTTP con sesión y sus copias de Filebrowser coinci
 ### REV. 7 · 15 de diciembre · GEEKOM
 
 Solo el ejercicio 17. Blender CPU verificó la flexión de la rodilla inferior, la extensión de la superior y la estabilidad de pies y rodillas en ambos personajes. Revisión visual en cuatro instantes y decodificación completa del MP4 de 96 fotogramas. SHA-256 verificado para las 50 placas y las dos escenas, el vídeo de la ruta de la API y su copia en Filebrowser. Se conservaron las notas y el manifiesto de 59 aprobados. Copia anterior en `backups/screening-before-v3-rev7`. Sin cambio de servicios ni prueba en la sesión del usuario.
+
+### Ampliación 61–70 · 15 de diciembre · GEEKOM dd9657270f32
+
+- **Inicio** — 60 de 60 aprobados, 17 incluido. Los vídeos activos coincidían con los finales por SHA-256, incluidas las tomas de lado izquierdo.
+- **Producción** — Blender CPU, dos personajes por movimiento. Se ajustaron la esterilla y los toques de talón en la prueba de poses. Se repitió el puente con marcha para bajar el apoyo del tronco. El lote definitivo de `motion/comparison/v1/batch70b` pasó la comprobación de diez parejas de escenas, 700 placas RGBA y la decodificación completa de diez MP4 H.264, 1280 × 720, 24 fps y cuatro segundos. Se inspeccionaron fotogramas de los diez MP4.
+- **Pruebas** — Windows, 15 pruebas correctas y 10 omitidas. En la imagen aislada se omitieron las nueve pruebas de `test_factory*.py`. En esa imagen se comprobaron por separado la correspondencia de las 70 referencias y las diez vistas WebP. Sin CI ni prueba en la sesión de navegador del usuario.
+- **Activación privada** — Cola libre, copia verificada y Compose sin cambios. API y worker activos. Se comprobó `/ready` por LAN, HTTP 401 en la ruta privada sin sesión, huellas de las diez rutas de vídeo y Filebrowser, y 720 archivos de placas y escenas. Los 60 aprobados permanecieron intactos y los diez pendientes estaban fuera de la galería. La vista del curl dura cuatro segundos y el worker reconoce el segundo lado del puente.
+- **Recuperación** — Imagen anterior `83f2da798bea`. Copia de revisiones, catálogo y manifiestos en `backups/batch70-dd9657270f32`. Preservar cualquier valoración posterior y aislar los nuevos clips antes de volver al catálogo anterior. No hubo cambios de esquema, red o permisos de base de datos.

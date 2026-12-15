@@ -1,6 +1,6 @@
-# Ampliación V3 · Candidatos 61 a 70
+# Ampliación V3 · Revisión privada de los ejercicios 61 a 70
 
-Selección provisional del índice privado `Revision-60/sin-maquinas.json`. Los números de la primera columna son propuestas. Las fichas todavía no forman parte del catálogo de producción. Los identificadores conservan los ceros iniciales del dataset.
+Selección del índice privado `Revision-60/sin-maquinas.json`. Las diez fichas están en Revisión en GEEKOM. Cada una entra en el Estudio cuando se aprueba. Los identificadores conservan los ceros iniciales del dataset.
 
 | Nº | ID de referencia | Movimiento | Material | Qué comprobar en ambos V3 |
 |---|---|---|---|---|
@@ -15,4 +15,4 @@ Selección provisional del índice privado `Revision-60/sin-maquinas.json`. Los 
 | 69 | 0335 | Elevación lateral a frontal | Dos mancuernas | Transición visible desde un ángulo de tres cuartos |
 | 70 | 0396 | Elevación lateral sentado | Asiento y dos mancuernas | Contacto con el asiento y espacio para bajar las pesas |
 
-Preparar poses originales con el esqueleto V3. Reservar los GIF para la comparación visual privada posterior al render. Revisar la técnica y la adecuación al nivel principiante antes de incluir cada movimiento en una rutina.
+Las poses se crearon con el esqueleto V3. Los GIF se reservan para la comparación visual privada posterior al render. Revisar la técnica y la adecuación al nivel principiante antes de incluir cada movimiento en una rutina.

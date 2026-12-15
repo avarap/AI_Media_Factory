@@ -39,7 +39,9 @@ Si se corrige una acción, renderizarla en una carpeta nueva con ONLY. Para cada
 
 ## Revisión antes de activar
 
-En la **REV. 7** solo queda el 17. La pierna inferior permanece flexionada sobre la esterilla y la superior extendida. Usar `ONLY="external_rotation"` con el render y `check60.py`, y añadir `--revision 7` al comando de montaje en una carpeta de salida nueva.
+El 17 quedó aprobado en la **REV. 7**. La pierna inferior permanece flexionada sobre la esterilla y la superior extendida. Usar `ONLY="external_rotation"` con el render y `check60.py`, y añadir `--revision 7` al comando de montaje en una carpeta de salida nueva.
+
+Para repetir el [lote 61–70](NEXT_BATCH.md), usar `ONLY="forward_step chest_open heel_touch floor_crunch bridge_march goblet_squat shrug cross_hammer lateral_front seated_lateral"` con el render y la verificación, y `--revision 1` con `review_takes.py`. El montaje histórico de los primeros 60 se mantiene separado.
 
 La **REV. 6** de GEEKOM devuelve 17, 23 y 39 a **Revisión → Pendientes**. El 17 muestra la esterilla y el brazo inferior. El 23 indica un segundo de subida, dos de pausa y uno de bajada. El 39 muestra la cabeza apoyada en la mano y el codo sobre la esterilla.
 
