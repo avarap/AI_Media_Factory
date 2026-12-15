@@ -14,8 +14,11 @@ class ExerciseReferences(unittest.TestCase):
         self.assertEqual(len(rows), 60)
         self.assertEqual(rows["curl"]["id"], "0294")
         self.assertEqual(rows["side_plank"]["kind"], "variant")
-        self.assertEqual(rows["self_curl"]["kind"], "none")
-        self.assertEqual(rows["self_curl"]["id"], "")
+        self.assertEqual(rows["self_curl"]["kind"], "partial")
+        self.assertEqual(rows["self_curl"]["id"], "0294")
+        for row in rows.values():
+            self.assertRegex(row["id"], r"^\d{4}$")
+            self.assertIn(row["kind"], {"match", "variant", "partial"})
 
     def test_pinned_local_text_and_exclusive_github_links(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(references, "BASE", Path(folder)):

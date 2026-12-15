@@ -2,7 +2,7 @@
 const references = (() => {
   const el = id => document.getElementById(id);
   const route = '/v1/screening/references';
-  const labels = {match:'Mismo ejercicio',variant:'Variante',none:'Sin equivalencia clara',manual:'Consulta manual'};
+  const labels = {match:'Mismo ejercicio',variant:'Variante',partial:'Referencia parcial',manual:'Consulta manual'};
   const terms = {
     'body weight':'peso corporal', dumbbell:'mancuerna', band:'banda', abductors:'abductores',
     abs:'abdominales', ankles:'tobillos', biceps:'bíceps', calves:'gemelos', chest:'pecho',
@@ -60,7 +60,7 @@ const references = (() => {
     const badge = el('refMatch');
     badge.dataset.kind=kind;
     badge.textContent=labels[kind];
-    el('refCheck').textContent=selected.check;
+    el('refCheck').textContent=manual?'Ficha elegida manualmente. Comprueba qué partes coinciden con V3.':selected.check;
     el('refBody').hidden=true;
     el('refAnimation').replaceChildren();
     current=null;
@@ -73,7 +73,7 @@ const references = (() => {
       el('refLink').href=row.url;
       showGif(row, request);
       const muscles = [row.target,...row.secondary].map(x=>terms[x]||x);
-      el('refMuscles').textContent=(terms[row.equipment]||row.equipment)+' · Principal: '+muscles[0]+
+      el('refMuscles').textContent='Ficha externa · '+(terms[row.equipment]||row.equipment)+' · Principal: '+muscles[0]+
         (muscles.length>1?' · Secundarios: '+muscles.slice(1).join(', '):'');
       steps();
       el('refBody').hidden=false;

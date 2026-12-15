@@ -115,7 +115,7 @@ video{width:100%;border-radius:10px;max-height:65vh}
 #refOptions{display:block;width:100%;margin:7px 0;height:auto}
 #refMatch{font-size:12px;color:#40349d;background:var(--soft);border-radius:14px;padding:4px 10px;font-weight:600}
 #refMatch[data-kind=variant]{background:#fff1d6;color:#805315}
-#refMatch[data-kind=none]{background:#eff1f5;color:#535970}
+#refMatch[data-kind=partial]{background:#fff1dc;color:#814312}
 #refBody{border-left:3px solid #d5ccff;padding-left:12px;margin:12px 0}
 .ref-figure{margin:10px 0;border:1px solid #e5e7f2;border-radius:12px;background:white;overflow:hidden;text-align:center}
 #refAnimation{display:grid;place-items:center;min-height:180px;font-size:13px;color:var(--muted)}

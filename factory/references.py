@@ -19,11 +19,11 @@ def links():
     result = {}
     for line in Path(__file__).with_suffix(".psv").read_text(encoding="utf-8").splitlines():
         slug, code, check = line.split("|")
-        if slug in result or not check or not re.fullmatch(r"(?:~?\d{4})?", code):
+        if slug in result or not check or not re.fullmatch(r"[~?]?\d{4}", code):
             raise ValueError("Invalid reference mapping")
         result[slug] = {
-            "title": names[slug]["es"], "check": check, "id": code.lstrip("~"),
-            "kind": "variant" if code.startswith("~") else "match" if code else "none",
+            "title": names[slug]["es"], "check": check, "id": code.lstrip("~?"),
+            "kind": {"~": "variant", "?": "partial"}.get(code[0], "match"),
         }
     if result.keys() != names.keys():
         raise ValueError("Catalog changed")
