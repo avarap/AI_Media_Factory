@@ -61,3 +61,7 @@ Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicional
 - [x] Línea base inicial de YouTube Studio (`muscle-in-frames`, 3 episodios, `2026-12-15`) registrada en `projects.ai_media_factory.video_metrics`.
 
 - [ ] P0 #6: strict QA manifest flags, nonblank string license reference and full digest validation; regression tests added on ChatGPT branch. Pending CI and integration verification; no publication approval implied.
+
+## Muscle In Frames — sprint de crecimiento
+
+- [ ] P0 G01: producir paquete de referencia (Full Body 15 min + 4 Shorts originales) según [plan operativo G01–G10](docs/MIF_GROWTH_SPRINT.md). Mantener DRAFT hasta QA; siguientes acciones G03 HUD y G05 Shorts.
