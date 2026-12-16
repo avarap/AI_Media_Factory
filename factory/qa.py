@@ -17,7 +17,7 @@ def evaluate_ready_gate(manifest: dict) -> QADecision:
     """Return whether a rendered piece can transition to READY."""
     blockers: list[str] = []
     sha256 = str(manifest.get("sha256") or "").lower()
-    if not SHA256_RE.match(sha256):
+    if not SHA256_RE.fullmatch(sha256):
         blockers.append("missing_or_invalid_sha256")
 
     if manifest.get("technique_reviewed_hash") != sha256 or not sha256:
@@ -27,14 +27,14 @@ def evaluate_ready_gate(manifest: dict) -> QADecision:
         blockers.append("human_approval_hash_mismatch")
 
     license_status = manifest.get("audio_license_status")
-    license_ref = str(manifest.get("audio_license_ref") or "").strip()
-    if license_status != "verified" or not license_ref:
+    license_ref = manifest.get("audio_license_ref")
+    if license_status != "verified" or not isinstance(license_ref, str) or not license_ref.strip():
         blockers.append("audio_license_not_verified")
 
-    if not manifest.get("subtitles_present"):
+    if manifest.get("subtitles_present") is not True:
         blockers.append("missing_subtitles")
 
-    if not manifest.get("provenance_manifest_present"):
+    if manifest.get("provenance_manifest_present") is not True:
         blockers.append("missing_provenance_manifest")
 
     return QADecision(
