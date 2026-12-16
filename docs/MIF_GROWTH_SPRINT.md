@@ -46,7 +46,29 @@ Cada Short: 0–3 s gancho de hasta 6 palabras habladas; 3–12 s demostración;
 Cambiar una variable de gancho o miniatura por lote comparable, no subir duplicados para probar. No inferir causalidad con muestra pequeña. Revisar resultados antes de producir el siguiente lote. Priorizar largos para horas válidas y Shorts para descubrimiento. No comprar tráfico: las horas/vistas de campañas no cuentan para umbrales YPP.
 
 ## Monetización
-La guía plantea un posible cambio el 01/02/2027. Pendiente de verificación oficial específica y aplicabilidad regional; no convertirlo en hecho. Referencias: https://support.google.com/youtube/answer/72851 y https://support.google.com/youtube/answer/1311392 . Modelo de planificación: 4.000 horas / 6 minutos medios = 40.000 vistas largas válidas; 3.000 horas = 30.000. 500 o 1.000 suscriptores son condiciones separadas. Elegibilidad, solicitud, aprobación e ingresos son hitos distintos. No garantizar fechas. La variedad cosmética no sustituye originalidad.
+Verificado el 16/12/2026 en https://support.google.com/youtube/answer/12843009 : desde el 01/02/2027 los nuevos solicitantes necesitan 1.000 suscriptores y 8.000 horas válidas en 365 días o 20 millones de vistas válidas de Shorts en 90 días. El acceso temprano conserva 500 suscriptores y 3.000 horas o 3 millones de vistas, además de las condiciones de https://support.google.com/youtube/answer/13429240 . Confirmar elegibilidad individual en Studio; las funciones avanzadas son requisito de acceso al YPP. Referencias: https://support.google.com/youtube/answer/72851 y https://support.google.com/youtube/answer/1311392 . Modelo de planificación: 4.000 horas / 6 minutos medios = 40.000 vistas largas válidas; 3.000 horas = 30.000. 500 o 1.000 suscriptores son condiciones separadas. Elegibilidad, solicitud, aprobación e ingresos son hitos distintos. No garantizar fechas. La variedad cosmética no sustituye originalidad.
 
 ## Estado
-16/12/2026: plan derivado de guía aportada por Toni, sin pruebas de render, sin cambios de producción, sin licencias nuevas ni publicación. Siguiente acción: comprobar receta Full Body y catálogo, implementar G03/G05 en ramas separadas y producir paquete G01.
+16/12/2026: plan derivado de guía aportada por Toni, sin pruebas de render, sin cambios de producción, sin licencias nuevas ni publicación. Siguiente acción: comprobar receta Full Body y catálogo, implementar G03/G05 en ramas separadas y producir paquete G01. El generador existente ya produce progreso, cronómetros y rótulos ASS (docs/LONGFORM.md); comprobar cobertura antes de reimplementar.
+
+## G08 — observación 16/12/2026 11:30 Europe/Madrid
+
+Fuente: dos capturas de YouTube Studio aportadas por Toni; no acceso directo a Analytics. Ventanas distintas, no sumar entre ellas.
+
+| Ventana | Métrica | Valor |
+|---|---|---:|
+| 7 días (9–15 dic) | Vistas | 138 |
+| 7 días | Horas totales (no YPP) | 3,6 |
+| 7 días | Suscriptores netos | 9 |
+| 48 h | Vistas | 142 |
+| Actual | Suscriptores totales | 9 |
+| Mensual | Audiencia | 38 |
+| 48 h | Full Body bilingüe | 65 |
+| 48 h | Full Body español | 24 |
+| 48 h | Short flexiones pared | 19 |
+| 28 días | Sugeridos | 56 % |
+| 28 días | Externas | 18 % |
+| 28 días | Directa/desconocida | 9 % |
+| Primeras 11 h 39 min | Short sentadilla: vistas / porcentaje medio visto | 3 / 15 % |
+
+Decisión: 89/142 (62,7 %) vistas recientes corresponden a los dos largos identificados. Priorizar una nueva rutina larga diferenciada (tren superior si catálogo y revisión lo permiten), no duplicar Full Body publicado. Mantener Shorts complementarios y medir a edad comparable. No concluir que bilingüe supera español: faltan impresiones, edad y retención por pieza. Tres vistas no permiten evaluar el Short de sentadilla. Media agregada aproximada 94 s/vista, mezcla formatos. Horas válidas YPP desconocidas. No comprar tráfico. Solicitar en próxima revisión CTR, impresiones, retención y horas válidas; no imputar valores faltantes. No se ha escrito en PostgreSQL.
