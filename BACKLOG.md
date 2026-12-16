@@ -1,8 +1,20 @@
 # Sprint inicial — 2026-12-14
 
+- [x] Desde cero. Generar el Full Body de 15 minutos y cuatro Shorts con dos ángulos y narración ampliada.
+- [ ] Confirmar la subida privada de pausa tras el límite de YouTube y revisar las cinco piezas antes de publicar.
+
 - [x] Inventario V3 y [catálogo de 60 movimientos](channels/MuscleInFrames/MOTION_LIBRARY.md) para GEEKOM.
 - [x] Piloto CPU revisado por el usuario. [60 movimientos V3](channels/MuscleInFrames/blender/CATALOG_REVIEW.md) en dos personajes para revisión privada.
-- [ ] Recoger correcciones de los 60 clips y preparar variantes antes de integrar en el estudio (51/60 aprobados e integrados en `Estudio`; 9 pendientes de corrección).
+- [x] Comparador privado de referencias en Revisión y montaje de las nueve correcciones V3 en GEEKOM.
+- [x] REV. 3. Aprobados 21, 41, 45 y 49. Las 60 fichas tienen GIF para contraste manual, con indicaciones específicas para las referencias parciales.
+- [x] REV. 4. Aprobados 22 y 28. Se solicitaron cambios en 39, 46 y 48.
+- [x] REV. 5. Nueve correcciones renderizadas en GEEKOM. Tomas separadas por lado para 39, 46, 49 y 53.
+- [x] REV. 5. Aprobados 08, 33, 46, 48, 49 y 53.
+- [x] REV. 6 y 7. Aprobados 23, 39 y 17. El Estudio reúne los primeros 60 movimientos.
+- [x] Desplegada la pausa del 23 y la alternancia para secuencias con placas 00–24 y 48–72.
+- [ ] Programar ambos lados por bloques antes de producir rutinas con las cuatro parejas de tomas separadas.
+- [x] Generados los [ejercicios 61–70 sin máquinas](channels/MuscleInFrames/blender/NEXT_BATCH.md) en GEEKOM, dos personajes y diez referencias privadas.
+- [ ] Revisar 61–70 en **Revisión → Pendientes** antes de incorporarlos a rutinas.
 
 - [x] Fase 8. Estudio en GEEKOM, biblioteca V3, constructor, generación de borradores y tarjeta de Homepage.
 - [ ] Revisar el estudio con el usuario antes de integrar n8n.
@@ -17,7 +29,7 @@
 - [ ] P1 Miniaturas, metadatos, revisión humana y métricas de audiencia.
 - [ ] P2 Otros nichos y panel.
 
-Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicionales; RTX opcional después. No se han importado datasets o videos de terceros. La prueba funcional no equivale a aprobación editorial o biomecánica.
+Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comparador privado usa fichas de texto externas. Los vídeos proceden de escenas propias. La prueba funcional no equivale a aprobación editorial o biomecánica.
 
 ## Orquestación (PR dependiente)
 

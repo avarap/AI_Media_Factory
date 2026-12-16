@@ -39,4 +39,34 @@ Si se corrige una acción, renderizarla en una carpeta nueva con ONLY. Para cada
 
 ## Revisión antes de activar
 
+El 17 quedó aprobado en la **REV. 7**. La pierna inferior permanece flexionada sobre la esterilla y la superior extendida. Usar `ONLY="external_rotation"` con el render y `check60.py`, y añadir `--revision 7` al comando de montaje en una carpeta de salida nueva.
+
+Para repetir el [lote 61–70](NEXT_BATCH.md), usar `ONLY="forward_step chest_open heel_touch floor_crunch bridge_march goblet_squat shrug cross_hammer lateral_front seated_lateral"` con el render y la verificación, y `--revision 1` con `review_takes.py`. El montaje histórico de los primeros 60 se mantiene separado.
+
+La **REV. 6** de GEEKOM devuelve 17, 23 y 39 a **Revisión → Pendientes**. El 17 muestra la esterilla y el brazo inferior. El 23 indica un segundo de subida, dos de pausa y uno de bajada. El 39 muestra la cabeza apoyada en la mano y el codo sobre la esterilla.
+
+En 39, 46, 49 y 53 se elige derecho o izquierdo. El lado indica, respectivamente, la pierna elevada, el antebrazo apoyado, la mano que sostiene la pesa y el pie de apoyo. Ambos vídeos comparten valoración, nota y etiquetas. La comparativa de la REV. 3 es histórica.
+
+Las tomas derechas usan la ruta habitual y las izquierdas se guardan en `full/<movimiento>/left/<personaje>` y `screening/left/<archivo>.mp4`. La interfaz solicita la toma con `?side=R` o `?side=L`. Ambas se conservan al aprobar, con sus respectivas huellas en el manifiesto final. El selector solo afecta a la revisión. El montaje largo sigue leyendo la toma principal.
+
+Para repetir la REV. 6 se usa `ONLY="external_rotation iso_curl hip_abduction"` en el render y en `check60.py`. En el contenedor de composición, montar las placas y el código en solo lectura y utilizar una salida vacía.
+
+```bash
+python -B /src/v3/validation/review_takes.py /catalog/motion_catalog.csv /full /out
+(cd /out && sha256sum --quiet -c SHA256SUMS)
+```
+
+El panel privado muestra el GIF de la ficha seleccionada con su atribución. Una referencia parcial solo ilustra el aspecto que especifica el texto. Las indicaciones de equipo, músculos y ejecución de la ficha externa pueden diferir de V3. El contraste con el GIF se realiza manualmente. Para editar las escenas usamos los personajes propios, las notas de revisión y las instrucciones de texto. Mantener el material gráfico externo fuera de los renderizados y de la generación con IA.
+
+Para repetir el montaje con borradores aislados de 24 fps, indicar los mismos movimientos en `ONLY` al renderizar y al ejecutar `check60.py`. Montar el catálogo y las placas en solo lectura y usar una salida nueva. El comparador admite originales de 96 fotogramas de 1280 × 720 y ciclos de ida y vuelta con placas 00–24 más 48–72 si alternan. No admite movimientos circulares ni los ciclos de 36 fotogramas por mitad.
+
+```bash
+python -B /src/v3/validation/compare_v3.py /catalog/motion_catalog.csv /catalog/screening /draft/full /out/Comparativa-V3-09.mp4
+ffmpeg -nostdin -v error -xerror -i /out/Comparativa-V3-09.mp4 -f null -
+```
+
+En el montaje del 15 de diciembre la fila superior es el original y la inferior es la propuesta. Cada bloque dura cuatro segundos. El orden es curl concentrado, curl con resistencia manual, press cerrado en el suelo, abducción de lado, abducción en cuadrupedia, plancha de rodillas, plancha lateral de rodillas, basculación pélvica y marcha con carga unilateral.
+
+### Índice estático del lote inicial
+
 Abrir index.html con los MP4 y poses.jpg en la misma carpeta. Comprobar el apoyo de manos, pies y muebles, posibles intersecciones, recorrido, oclusiones y legibilidad de la zona muscular. Anotar ejercicio, lado, segundo y personaje al solicitar correcciones. Para la incorporación posterior faltan la aprobación visual del usuario, la validación profesional, las variantes y el montaje de entrenamiento. Nada en el índice envía datos ni activa trabajos de producción.

@@ -3,6 +3,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-co
 COPY infra/docker/requirements-service.txt .
 RUN pip install --no-cache-dir -r requirements-service.txt && pip check
 COPY --chown=1000:1000 channels/MuscleInFrames/motion_catalog.csv channels/MuscleInFrames/motion_catalog.csv
+COPY --chown=1000:1000 channels/MuscleInFrames/brand/ channels/MuscleInFrames/brand/
+COPY --chown=1000:1000 channels/MuscleInFrames/catalog/ channels/MuscleInFrames/catalog/
+COPY --chown=1000:1000 channels/MuscleInFrames/routines/ channels/MuscleInFrames/routines/
+COPY --chown=1000:1000 channels/MuscleInFrames/scripts/ channels/MuscleInFrames/scripts/
 COPY --chown=1000:1000 channels/MuscleInFrames/renderer/render.py channels/MuscleInFrames/renderer/render.py
 COPY --chown=1000:1000 factory/ factory/
 COPY --chown=1000:1000 channels/MuscleInFrames/longform/ longform/

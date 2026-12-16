@@ -1,0 +1,16 @@
+{
+  "id": "fullbody_principiante_v1",
+  "titulo_objetivo": "Full Body principiantes",
+  "restriccion": "Sin saltos y bajo impacto",
+  "grupo_muscular": "cuerpo completo",
+  "material": "una pared libre y mancuernas ligeras opcionales",
+  "musica": "Original de Muscle In Frames (CC BY / uso autorizado)",
+  "playlist_url": "https://www.youtube.com/playlist?list=PL_MUSCLEINFRAMES_FULLBODY",
+  "next_video_url": "https://www.youtube.com/watch?v=NEXT_FULLBODY_V1",
+  "ejercicio_ids": [
+    "squat",
+    "wall",
+    "row",
+    "press"
+  ]
+}

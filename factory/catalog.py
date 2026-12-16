@@ -32,7 +32,7 @@ FLOOR_MOVES = {
     "dead_bug", "heel_slide", "pelvic_tilt", "prone_w", "prone_pull",
     "clamshell", "hip_abduction", "external_rotation", "donkey_kick",
     "fire_hydrant", "shoulder_tap", "knee_pushup", "knee_plank", "side_plank",
-    "bird_dog",
+    "bird_dog", "heel_touch", "floor_crunch", "bridge_march",
 }
 
 DEFAULT_CUES = {
@@ -45,6 +45,7 @@ DEFAULT_CUES = {
     "apoyo+mancuerna": "Apoya la mano libre y controla el recorrido.",
     "silla": "Usa una silla estable y realiza el gesto sin impulso.",
     "silla+mancuerna": "Mantén el codo estable durante todo el recorrido.",
+    "silla+mancuernas": "Usa un asiento estable y deja espacio a ambos lados para bajar las mancuernas.",
 }
 
 
@@ -116,7 +117,7 @@ def approved_moves() -> dict[str, dict]:
             "bg": bg,
             "focus": focus,
             "cue": DEFAULT_CUES.get(mat, DEFAULT_CUES["libre"]),
-            "optional": mat in ("opcional", "mancuernas", "mancuerna", "apoyo+mancuerna", "silla+mancuerna"),
+            "optional": mat in ("opcional", "mancuernas", "mancuerna", "apoyo+mancuerna", "silla+mancuerna", "silla+mancuernas"),
             "floor": move_id in FLOOR_MOVES,
         }
     return result

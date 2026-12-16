@@ -192,11 +192,23 @@ def draw(mode, k, library, title, recipe):
 
 def _max_frame(library, m):
     folder = _resolve_plate_dir(library, m) / "female"
+    if (folder / "72.png").is_file() and not (folder / "36.png").is_file():
+        return 72  # Two separate half-repetitions, 00–24 and 48–72.
     if (folder / "36.png").is_file():
         return 36
     if (folder / "24.png").is_file():
         return 24
     return 36
+
+
+def _cycle_frame(move, t, max_k):
+    if max_k == 72:
+        offset, tick = divmod(t % 96, 48)
+        return 48 * offset + min(tick, 48 - tick)
+    # One second up, two seconds at full tension, one second down at 24 fps.
+    if move == "iso_curl":
+        return round(min(t, 24, 96 - t) * (max_k / 24))
+    return round(min(t, 96 - t) * (max_k / 48))
 
 
 def render(plan, library, title, recipe):
@@ -237,7 +249,7 @@ def render(plan, library, title, recipe):
         for t in range(n):
             pic = draw(
                 m,
-                round(min(t, 96 - t) * (max_k / 48)) if n == 96 else t,
+                _cycle_frame(m, t, max_k) if is_move else t,
                 library,
                 title,
                 recipe,

@@ -1,0 +1,486 @@
+{
+  "version": "1.0",
+  "duration_sec": 901.0,
+  "cues": [
+    {
+      "id": "hook_intro",
+      "start_sec": 0.5,
+      "end_sec": 7.5,
+      "rate": 1.02,
+      "audio_file": "hook_intro.wav",
+      "text": "Quince minutos de entrenamiento en casa, sin saltos y a tu ritmo."
+    },
+    {
+      "id": "hook_material",
+      "start_sec": 8.0,
+      "end_sec": 15.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Para esta sesión de {grupo_muscular} solo necesitas: {material}."
+    },
+    {
+      "id": "hook_preview",
+      "start_sec": 15.5,
+      "end_sec": 24.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Hoy haremos cuatro movimientos: {e1_nombre}, {e2_nombre}, {e3_nombre} y {e4_nombre}."
+    },
+    {
+      "id": "hook_first_round",
+      "start_sec": 24.5,
+      "end_sec": 31.5,
+      "rate": 1.0,
+      "audio_file": "hook_first_round.wav",
+      "text": "Tu primera meta son cuatro minutos: completa la primera vuelta y decide si quieres seguir."
+    },
+    {
+      "id": "calentamiento_inicio",
+      "start_sec": 32.0,
+      "end_sec": 40.0,
+      "rate": 0.98,
+      "audio_file": "calentamiento_inicio.wav",
+      "text": "Empezamos con el calentamiento articular. Camina suave en el sitio y suelta los hombros."
+    },
+    {
+      "id": "calentamiento_movilidad",
+      "start_sec": 55.0,
+      "end_sec": 64.0,
+      "rate": 0.98,
+      "audio_file": "calentamiento_movilidad.wav",
+      "text": "Haz círculos amplios con los brazos y acompaña el movimiento con una respiración profunda."
+    },
+    {
+      "id": "calentamiento_formato",
+      "start_sec": 78.0,
+      "end_sec": 86.5,
+      "rate": 1.0,
+      "audio_file": "calentamiento_formato.wav",
+      "text": "Trabajaremos treinta y seis segundos y descansaremos veinticuatro. Para si notas dolor o mareo."
+    },
+    {
+      "id": "calentamiento_prep",
+      "start_sec": 98.0,
+      "end_sec": 106.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Prepara tu postura para el primer ejercicio: {e1_nombre}. {e1_preparacion}."
+    },
+    {
+      "id": "calentamiento_cuenta_atras",
+      "start_sec": 112.0,
+      "end_sec": 119.5,
+      "rate": 1.02,
+      "audio_file": "calentamiento_cuenta_atras.wav",
+      "text": "Nos preparamos para empezar la primera vuelta. Tres, dos, uno, ¡vamos!"
+    },
+    {
+      "id": "vuelta1_e1_start",
+      "start_sec": 120.5,
+      "end_sec": 128.5,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Vuelta uno, primer ejercicio: {e1_nombre}. {e1_clave_tecnica}."
+    },
+    {
+      "id": "vuelta1_e1_v3",
+      "start_sec": 136.0,
+      "end_sec": 144.0,
+      "rate": 0.98,
+      "audio_file": "vuelta1_resaltado_v3.wav",
+      "text": "Fíjate en el resaltado muscular en pantalla para identificar la zona que está trabajando."
+    },
+    {
+      "id": "vuelta1_d1_rest",
+      "start_sec": 156.5,
+      "end_sec": 162.5,
+      "rate": 0.97,
+      "audio_file": "descanso_24s.wav",
+      "text": "Descansa veinticuatro segundos. Suelta las piernas y respira hondo."
+    },
+    {
+      "id": "vuelta1_d1_preview",
+      "start_sec": 172.0,
+      "end_sec": 179.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "A continuación: {e2_nombre}. {e2_preparacion}."
+    },
+    {
+      "id": "vuelta1_e2_start",
+      "start_sec": 180.5,
+      "end_sec": 188.5,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Segundo ejercicio: {e2_nombre}. {e2_clave_tecnica}."
+    },
+    {
+      "id": "vuelta1_e2_control",
+      "start_sec": 198.0,
+      "end_sec": 205.5,
+      "rate": 0.98,
+      "audio_file": "vuelta1_control_ritmo.wav",
+      "text": "Prioriza un movimiento limpio y constante frente a la velocidad."
+    },
+    {
+      "id": "vuelta1_d2_rest",
+      "start_sec": 216.5,
+      "end_sec": 222.5,
+      "rate": 0.97,
+      "audio_file": "descanso_24s_hombros.wav",
+      "text": "Pausa. Relaja los hombros y recupera el aliento con calma."
+    },
+    {
+      "id": "vuelta1_d2_preview",
+      "start_sec": 232.0,
+      "end_sec": 239.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Siguiente movimiento: {e3_nombre}. {e3_preparacion}."
+    },
+    {
+      "id": "vuelta1_e3_start",
+      "start_sec": 240.5,
+      "end_sec": 248.5,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Tercer ejercicio: {e3_nombre}. {e3_clave_tecnica}."
+    },
+    {
+      "id": "vuelta1_e3_v3",
+      "start_sec": 258.0,
+      "end_sec": 265.5,
+      "rate": 0.98,
+      "audio_file": "vuelta1_resaltado_v3.wav",
+      "text": "Fíjate en el resaltado muscular en pantalla para identificar la zona que está trabajando."
+    },
+    {
+      "id": "vuelta1_d3_rest",
+      "start_sec": 276.5,
+      "end_sec": 282.5,
+      "rate": 0.97,
+      "audio_file": "descanso_24s.wav",
+      "text": "Descansa veinticuatro segundos. Suelta las piernas y respira hondo."
+    },
+    {
+      "id": "vuelta1_d3_preview",
+      "start_sec": 292.0,
+      "end_sec": 299.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Último de esta vuelta: {e4_nombre}. {e4_preparacion}."
+    },
+    {
+      "id": "vuelta1_e4_start",
+      "start_sec": 300.5,
+      "end_sec": 308.5,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Cuarto ejercicio: {e4_nombre}. {e4_clave_tecnica}."
+    },
+    {
+      "id": "vuelta1_e4_control",
+      "start_sec": 318.0,
+      "end_sec": 325.5,
+      "rate": 0.98,
+      "audio_file": "vuelta1_control_ritmo.wav",
+      "text": "Prioriza un movimiento limpio y constante frente a la velocidad."
+    },
+    {
+      "id": "vuelta1_d4_rest",
+      "start_sec": 336.5,
+      "end_sec": 342.5,
+      "rate": 0.97,
+      "audio_file": "vuelta1_fin_descanso.wav",
+      "text": "Primera vuelta completada. Bebe un poco de agua si lo necesitas."
+    },
+    {
+      "id": "micro_recompensa_min6",
+      "start_sec": 350.0,
+      "end_sec": 359.0,
+      "rate": 1.02,
+      "audio_file": null,
+      "text": "¡Primer objetivo cumplido! Ya tienes cuatro minutos hechos. Vamos a por la segunda vuelta con {e1_nombre}."
+    },
+    {
+      "id": "vuelta2_inicio",
+      "start_sec": 360.5,
+      "end_sec": 368.5,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Vuelta dos: {e1_nombre}. Suelta el aire en el esfuerzo y mantén el ritmo."
+    },
+    {
+      "id": "vuelta2_camara2",
+      "start_sec": 378.0,
+      "end_sec": 386.0,
+      "rate": 0.98,
+      "audio_file": "vuelta2_segunda_camara.wav",
+      "text": "Observa el segundo ángulo de cámara para comprobar la alineación de tu postura."
+    },
+    {
+      "id": "vuelta2_d1_rest",
+      "start_sec": 396.5,
+      "end_sec": 402.0,
+      "rate": 0.97,
+      "audio_file": "descanso_respiracion.wav",
+      "text": "Descansa. Inhala por la nariz y exhala despacio."
+    },
+    {
+      "id": "vuelta2_d1_preview",
+      "start_sec": 412.0,
+      "end_sec": 419.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Prepara el siguiente: {e2_nombre}."
+    },
+    {
+      "id": "vuelta2_e2_start",
+      "start_sec": 420.5,
+      "end_sec": 428.5,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Vamos con {e2_nombre}. {e2_clave_tecnica}."
+    },
+    {
+      "id": "vuelta2_e2_respiracion",
+      "start_sec": 438.0,
+      "end_sec": 445.5,
+      "rate": 0.98,
+      "audio_file": "vuelta2_respiracion_fluida.wav",
+      "text": "Mantén la respiración fluida, sin bloquear el aire en ningún momento."
+    },
+    {
+      "id": "vuelta2_d2_rest",
+      "start_sec": 456.5,
+      "end_sec": 462.0,
+      "rate": 0.97,
+      "audio_file": "descanso_24s_hombros.wav",
+      "text": "Pausa. Relaja los hombros y recupera el aliento con calma."
+    },
+    {
+      "id": "vuelta2_d2_preview",
+      "start_sec": 472.0,
+      "end_sec": 479.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "En ocho segundos pasamos a {e3_nombre}."
+    },
+    {
+      "id": "vuelta2_e3_start",
+      "start_sec": 480.5,
+      "end_sec": 488.5,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Turno de {e3_nombre}. {e3_clave_tecnica}."
+    },
+    {
+      "id": "vuelta2_e3_camara2",
+      "start_sec": 498.0,
+      "end_sec": 506.0,
+      "rate": 0.98,
+      "audio_file": "vuelta2_segunda_camara.wav",
+      "text": "Observa el segundo ángulo de cámara para comprobar la alineación de tu postura."
+    },
+    {
+      "id": "vuelta2_d3_rest",
+      "start_sec": 516.5,
+      "end_sec": 522.0,
+      "rate": 0.97,
+      "audio_file": "descanso_respiracion.wav",
+      "text": "Descansa. Inhala por la nariz y exhala despacio."
+    },
+    {
+      "id": "vuelta2_d3_preview",
+      "start_sec": 532.0,
+      "end_sec": 539.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Último de la segunda vuelta: {e4_nombre}."
+    },
+    {
+      "id": "vuelta2_e4_start",
+      "start_sec": 540.5,
+      "end_sec": 548.5,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Vamos con {e4_nombre}. {e4_clave_tecnica}."
+    },
+    {
+      "id": "vuelta2_e4_respiracion",
+      "start_sec": 558.0,
+      "end_sec": 565.5,
+      "rate": 0.98,
+      "audio_file": "vuelta2_respiracion_fluida.wav",
+      "text": "Mantén la respiración fluida, sin bloquear el aire en ningún momento."
+    },
+    {
+      "id": "vuelta2_d4_rest",
+      "start_sec": 576.5,
+      "end_sec": 583.0,
+      "rate": 0.98,
+      "audio_file": "vuelta2_fin_descanso.wav",
+      "text": "Dos vueltas listas. Aprovecha esta pausa antes de la última serie."
+    },
+    {
+      "id": "vuelta2_d4_preview",
+      "start_sec": 592.0,
+      "end_sec": 599.0,
+      "rate": 1.02,
+      "audio_file": null,
+      "text": "Última vuelta en camino. Volvemos con {e1_nombre}."
+    },
+    {
+      "id": "vuelta3_inicio",
+      "start_sec": 600.5,
+      "end_sec": 608.5,
+      "rate": 1.02,
+      "audio_file": null,
+      "text": "Última vuelta: {e1_nombre}. Da tu mejor versión cuidando la técnica."
+    },
+    {
+      "id": "vuelta3_e1_foco",
+      "start_sec": 619.0,
+      "end_sec": 626.5,
+      "rate": 0.99,
+      "audio_file": "vuelta3_cierre_control.wav",
+      "text": "Si notas fatiga, acorta un poco el recorrido pero mantén el control."
+    },
+    {
+      "id": "vuelta3_d1_rest",
+      "start_sec": 636.5,
+      "end_sec": 642.0,
+      "rate": 0.97,
+      "audio_file": "descanso_24s.wav",
+      "text": "Descansa veinticuatro segundos. Suelta las piernas y respira hondo."
+    },
+    {
+      "id": "vuelta3_d1_preview",
+      "start_sec": 652.0,
+      "end_sec": 659.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Solo quedan tres ejercicios. Sigue {e2_nombre}."
+    },
+    {
+      "id": "vuelta3_e2_start",
+      "start_sec": 660.5,
+      "end_sec": 668.5,
+      "rate": 1.01,
+      "audio_file": null,
+      "text": "Tercera serie de {e2_nombre}. {e2_clave_tecnica}."
+    },
+    {
+      "id": "vuelta3_e2_animo",
+      "start_sec": 679.0,
+      "end_sec": 686.0,
+      "rate": 1.0,
+      "audio_file": "vuelta3_mitad_final.wav",
+      "text": "Ya estás en la recta final. Mantén el ritmo constante hasta el aviso."
+    },
+    {
+      "id": "vuelta3_d2_rest",
+      "start_sec": 696.5,
+      "end_sec": 702.0,
+      "rate": 0.97,
+      "audio_file": "descanso_respiracion.wav",
+      "text": "Descansa. Inhala por la nariz y exhala despacio."
+    },
+    {
+      "id": "vuelta3_d2_preview",
+      "start_sec": 712.0,
+      "end_sec": 719.0,
+      "rate": 1.0,
+      "audio_file": null,
+      "text": "Penúltimo esfuerzo: {e3_nombre}."
+    },
+    {
+      "id": "vuelta3_e3_start",
+      "start_sec": 720.5,
+      "end_sec": 728.5,
+      "rate": 1.01,
+      "audio_file": null,
+      "text": "Penúltimo bloque con {e3_nombre}. {e3_clave_tecnica}."
+    },
+    {
+      "id": "vuelta3_e3_foco",
+      "start_sec": 739.0,
+      "end_sec": 746.5,
+      "rate": 0.99,
+      "audio_file": "vuelta3_cierre_control.wav",
+      "text": "Si notas fatiga, acorta un poco el recorrido pero mantén el control."
+    },
+    {
+      "id": "vuelta3_d3_rest",
+      "start_sec": 756.5,
+      "end_sec": 762.0,
+      "rate": 0.97,
+      "audio_file": "descanso_24s_hombros.wav",
+      "text": "Pausa. Relaja los hombros y recupera el aliento con calma."
+    },
+    {
+      "id": "vuelta3_d3_preview",
+      "start_sec": 772.0,
+      "end_sec": 779.0,
+      "rate": 1.02,
+      "audio_file": null,
+      "text": "Último ejercicio del entrenamiento: {e4_nombre}."
+    },
+    {
+      "id": "vuelta3_e4_start",
+      "start_sec": 780.5,
+      "end_sec": 788.5,
+      "rate": 1.02,
+      "audio_file": null,
+      "text": "Último esfuerzo con {e4_nombre}. {e4_clave_tecnica}."
+    },
+    {
+      "id": "vuelta3_e4_recta_final",
+      "start_sec": 799.0,
+      "end_sec": 806.5,
+      "rate": 1.02,
+      "audio_file": "vuelta3_recta_final.wav",
+      "text": "Últimos segundos de trabajo. Termina fuerte y con buena postura."
+    },
+    {
+      "id": "vuelta3_d4_rest",
+      "start_sec": 816.5,
+      "end_sec": 824.5,
+      "rate": 0.98,
+      "audio_file": "vuelta3_fin_trabajo.wav",
+      "text": "¡Trabajo completado! Has terminado las tres vueltas. Vamos a bajar pulsaciones."
+    },
+    {
+      "id": "vuelta_calma_inicio",
+      "start_sec": 840.5,
+      "end_sec": 850.0,
+      "rate": 0.95,
+      "audio_file": "vuelta_calma_inicio.wav",
+      "text": "Inspira profundo mientras elevas los brazos y suelta el aire bajando despacio."
+    },
+    {
+      "id": "vuelta_calma_relajacion",
+      "start_sec": 860.0,
+      "end_sec": 870.0,
+      "rate": 0.95,
+      "audio_file": "vuelta_calma_relajacion.wav",
+      "text": "Relaja el cuello, suelta los hombros y nota cómo vuelve la calma a tu respiración."
+    },
+    {
+      "id": "vuelta_calma_reflexion",
+      "start_sec": 876.0,
+      "end_sec": 885.5,
+      "rate": 0.96,
+      "audio_file": "vuelta_calma_reflexion.wav",
+      "text": "Guarda esta sesión para repetirla esta semana y compara cómo te sientes en cada vuelta."
+    },
+    {
+      "id": "cta_final",
+      "start_sec": 888.0,
+      "end_sec": 900.5,
+      "rate": 0.98,
+      "audio_file": "cta_final.wav",
+      "text": "Gracias por entrenar en Muscle In Frames. En pantalla y en la descripción tienes la siguiente rutina recomendada."
+    }
+  ]
+}

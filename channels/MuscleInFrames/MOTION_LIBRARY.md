@@ -2,7 +2,7 @@
 
 ## Inventario del 15 de diciembre de 2026
 
-El [catálogo](motion_catalog.csv) reúne 60 candidatos para entrenamiento en casa. Cada fila identifica un movimiento, sus nombres en ES y EN, el grupo principal y el material **previsto**. `opcional` indica el objetivo de ofrecer variantes con y sin carga. La columna `placas_activas` enumera las carpetas disponibles en v3-7ede7e48. Una celda vacía indica que el movimiento aún no se ofrece en el estudio. El catálogo no altera el selector web ni valida la técnica.
+El [catálogo](motion_catalog.csv) reúne 70 movimientos para entrenamiento en casa. Se aprobaron los primeros 60 y se añadieron los [ejercicios 61–70](blender/NEXT_BATCH.md) para revisión privada. Cada fila identifica un movimiento, sus nombres en ES y EN, el grupo principal y el material previsto. `opcional` indica el objetivo de ofrecer variantes con y sin carga. La columna `placas_activas` enumera las carpetas de la entrega inicial v3-7ede7e48. El Estudio consulta las aprobaciones actuales en `final-approved.json`.
 
 | Movimiento | Mujer V3 | Hombre V3 |
 |---|---|---|

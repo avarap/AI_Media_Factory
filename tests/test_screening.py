@@ -8,6 +8,33 @@ from factory import screening
 
 
 class ScreeningTests(unittest.TestCase):
+    def test_pair_has_one_decision_and_two_verified_copies(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "screening"
+            reviews = Path(tmp) / "reviews" / "motion-reviews.json"
+            (root / "left").mkdir(parents=True)
+            name = "39-hip_abduction.mp4"
+            (root / name).write_bytes(b"right")
+            (root / "left" / name).write_bytes(b"left")
+            with patch.dict(os.environ, AMF_SCREENING_DIR=str(root), AMF_REVIEWS_FILE=str(reviews)):
+                listing = screening.list_clips()
+                self.assertEqual(listing["summary"]["pending"], 1)
+                self.assertTrue(listing["items"][0]["has_left"])
+                self.assertEqual(screening.resolve_video(name, "L").read_bytes(), b"left")
+                self.assertIsNone(screening.resolve_video(name, "../"))
+                self.assertIsNone(screening.resolve_video("../"+name, "L"))
+                saved = screening.save_review(name[:-4], "approved", "ok")
+                self.assertEqual(saved["final"]["count"], 1)
+                final = reviews.parent / "final"
+                self.assertEqual((final / name).read_bytes(), b"right")
+                self.assertEqual((final / "left" / name).read_bytes(), b"left")
+                (root / "left" / name).write_bytes(b"new!")
+                screening.promote_approved()
+                self.assertEqual((final / "left" / name).read_bytes(), b"new!")
+                screening.save_review(name[:-4], "pending", "ok")
+                self.assertFalse((final / "left" / name).exists())
+                self.assertFalse((final / name).exists())
+
     def test_list_resolve_and_save_review(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp) / "screening"

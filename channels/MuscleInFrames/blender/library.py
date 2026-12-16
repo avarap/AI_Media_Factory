@@ -10,7 +10,7 @@ sys.path.insert(0, "/src")
 from cycles_config import configure
 from v3.characters.bilateral import bilateral
 from v3.characters.highlights import apply_regions
-from v3.motion.library import GROUP, WEIGHTS, SINGLE, SIDE, SUPINE, KNEEL, SEAT, PRONE, CIRCLES, ALTERNATE_LIB, animate
+from v3.motion.library import GROUP, WEIGHTS, SINGLE, SIDE, SUPINE, KNEEL, SEAT, PRONE, CIRCLES, ALTERNATE_LIB, SPLIT_SIDES, animate
 from v3.scene.studio import aim, studio
 
 
@@ -24,19 +24,30 @@ def block(pos, size, mat_name="Midnight", bevel=.045):
     mod.segments=3
 
 
-def make(sex, move):
+def make(sex, move, side):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=configure()
     rig=bilateral(scene,sex=="male",move in WEIGHTS)
     for o in list(scene.objects):
-        if move in SINGLE and o.get("segment")==("grip.R" if move=="external_rotation" else "grip.L"):
+        left_load = move=="external_rotation" or (move=="suitcase_march" and side=="L")
+        if move in SINGLE and o.get("segment")==("grip.R" if left_load else "grip.L"):
             bpy.data.objects.remove(o,do_unlink=True)
         elif GROUP[move]=="biceps" and o.get("segment","").startswith("upper_arm") and not o.data.name.startswith("Upper arm"):
             o.data.materials[0]=bpy.data.materials["Flex"]
     floor,cam,detail=studio()
     floor.hide_render=True
     bpy.data.objects.remove(detail,do_unlink=True)
-    if move in SUPINE | PRONE | KNEEL | {"knee_plank"}:
+    if move=="knee_plank":
+        block((.43,0,.015),(2.14,.83,.03),"Jade",.012)
+    elif move in {"hip_abduction","external_rotation"}:
+        block((.08,0,.018),(1.08,2.78,.036),"Jade",.012)
+        for y in (-1.30,1.30):
+            block((.08,y,.037),(1.02,.022,.002),"Midnight",.001)
+    elif move=="side_plank":
+        block((.04,0,.015),(1.38,2.32,.03),"Jade",.012)
+    elif move in {"heel_touch","floor_crunch","bridge_march"}:
+        block((-.16,0,.015),(2.08,1.04,.03),"Jade",.012)
+    elif move in SUPINE | PRONE | KNEEL:
         block((-.05, 0, .015), (1.85, .78, .03), "Jade", .012)
     elif move == "knee_pushup":
         block((.15, 0, .015), (1.95, .78, .03), "Jade", .012)
@@ -64,7 +75,7 @@ def make(sex, move):
     if move in KNEEL:
         pos,focus=(1.8,-6,2.4),(.05,0,.52)
     if move=="fire_hydrant":
-        pos=(-4,-4,4.7)
+        pos=(-5.8,-1.2,3.8)
     if move=="shoulder_tap":
         pos=(5,-3,1.4)
     if move=="dead_bug":
@@ -104,7 +115,7 @@ def make(sex, move):
         block((-.55,0,1.02),(.06,.68,2.04))
         focus=(-.16,0,1.01)
     if move in ("leg_curl","standing_extension","single_calf","ankle_rocks","supported_row"):
-        x,z=(.47,.61) if move=="supported_row" else (.63,1.13)
+        x,z=(.47,.61) if move=="supported_row" else (.51 if move=="single_calf" else .63,1.13)
         block((x,0,z),(.16,.88,.05))
         for y in (-.38,.38):
             block((x,y,z/2),(.05,.05,z))
@@ -117,6 +128,46 @@ def make(sex, move):
         pos=(6,-1.8,1.73)
     if move=="step_touch":
         pos=(-6,-1.8,1.73)
+    if move=="supported_row":
+        pos,focus,scale=(1.1,-6,2.0),(.07,0,.79),1.96
+    if move=="single_calf":
+        pos,focus,scale=(-4.8,-3.6 if side=="R" else 3.6,1.95),(.16,0,1.01),2.3
+    if move=="iso_curl":
+        pos,focus,scale=(4.8,-4.6,1.7),(.1,0,1.04),2.38
+    if move in {"hip_abduction","external_rotation"}:
+        pos,focus,scale=(5.6,0,2.65),(.08,0,.37),3.04
+    if move=="external_rotation":
+        pos,focus,scale=(5.4,-1.55,4.7),(.08,0,.30),3.22
+    if move=="side_plank":
+        pos,focus,scale=(4.8,-2.35 if side=="R" else 2.35,3.35),(.04,0,.42),2.94
+    if move=="knee_plank":
+        pos,focus,scale=(.75,-6,1.8),(.43,0,.42),2.64
+    if move=="pelvic_tilt":
+        pos,focus,scale=(0,-6,1.25),(-.12,0,.32),2.34
+    if move=="self_curl":
+        pos,focus,scale=(5.5,-3.6,2.25),(.1,0,1.0),2.26
+    if move=="close_press":
+        pos,focus,scale=(3.8,-4.1,5.6),(-.05,0,.4),2.5
+    if move=="concentration":
+        pos,focus,scale=(5.7,-2.5,2.1),(-.24,0,.79),2.03
+    if move=="forward_step":
+        pos,focus=(2.7,-6,2.6),(.14,0,.99)
+    if move=="chest_open":
+        pos,scale=(5.8,-1.7,3.8),2.34
+    if move=="heel_touch":
+        pos,focus,scale=(-.14,-1.8,7),(-.16,0,.29),2.43
+    if move in ("floor_crunch","bridge_march"):
+        pos,focus,scale=(1.7,-6,2.7),(-.16,0,.43),2.55
+    if move=="bridge_march":
+        pos=(-1.5,-6,1.5)
+    if move=="goblet_squat":
+        pos,focus=(4.3,-5,2.3),(-.06,0,1.0)
+    if move=="shrug":
+        pos=(-6,-2.6,2.26)
+    if move=="cross_hammer":
+        pos=(6,-1.8,1.85)
+    if move in ("lateral_front","seated_lateral"):
+        pos,scale=(5.8,-2.9,3.1),2.42
     cam.location=pos
     cam.data.ortho_scale=scale
     aim(cam,focus)
@@ -132,20 +183,21 @@ def make(sex, move):
     scene.cycles.max_bounces = 3
     scene.cycles.use_denoising = False
     half=24
-    animate(scene,rig,move,half)
+    scene["take_side"]=side
+    animate(scene,rig,move,half,side)
     zone = {"leg_curl":"hamstring","step_touch":"glute_zone","hip_circles":"core_zone",
             "ankle_rocks":"calf_zone","thoracic_turn":"core_zone","breathing":"chest_zone",
             "wall_slide":"shoulder_zone","close_press":"triceps_zone",
-            "clamshell":"hip_side","hip_abduction":"hip_side"}
+            "clamshell":"hip_side","hip_abduction":"hip_side","shrug":"traps"}
     apply_regions(scene,zone.get(move,GROUP[move]+"_zone"),half)
     scene.frame_set(0)
-    out=Path("/out")/move/sex
+    out=Path("/out")/move/("left" if side=="L" else "")/sex
     out.mkdir(exist_ok=True,parents=True)
     bpy.context.preferences.filepaths.save_version=0
     scene.render.filepath="//"
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"motion.blend"))
     if preview:
-        frames = [0, 12, 24]
+        frames = [0, 12, 24] + ([72] if move in ALTERNATE_LIB else [])
     elif move in CIRCLES:
         frames = range(48)
     elif move in ALTERNATE_LIB:
@@ -161,5 +213,6 @@ def make(sex, move):
 
 preview=bool(os.getenv("PREVIEW"))
 for move in os.getenv("ONLY","").split() or GROUP:
-    for sex in (["female"] if preview else ["female","male"]):
-        make(sex,move)
+    for side in (("R","L") if move in SPLIT_SIDES else ("R",)):
+        for sex in (["female"] if preview else ["female","male"]):
+            make(sex,move,side)

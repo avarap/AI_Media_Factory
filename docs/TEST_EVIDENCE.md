@@ -1,5 +1,13 @@
 # Evidencia de ejecución — 2026-12-14
 
+## Desde cero · 2026-12-16
+
+- Windows, unittest discover en tests. Pasaron 19 pruebas y se omitieron 10. Las dos nuevas verifican tiempos, continuidad, anticipación de ejercicios y narración. Sin comprobación de CI.
+- GEEKOM, edición desde_cero con las utilidades de enero en PYTHONPATH. Segunda cámara de Blender sobre las mismas escenas. Revisión visual por muestreo y ajuste del ángulo de silla en el segundo 135.
+- Máster horizontal 1280×720 de 900 s, 117 intervenciones. Cuatro verticales 1080×1920 de 28 s, cinco intervenciones cada uno. Mezclas de −15,8 a −15,7 LUFS, pico máximo −1,9 dBTP. Copias de revisión y n8n verificadas por SHA-256.
+- YouTube devolvió processed, private, HD y pista estándar es en servicio para full, bajada, apoyo y cruce. Miniatura personalizada confirmada en full. Pausa pendiente por uploadLimitExceeded. Seguimiento en production/cero01/retry-pausa.log de GEEKOM.
+- Pendiente la revisión humana de técnica, escucha y derechos antes de publicar.
+
 ## Revisión privada de 60 movimientos · 2026-12-15
 
 [Instrucciones del lote](../channels/MuscleInFrames/blender/CATALOG_REVIEW.md). GEEKOM generó 20 escenas del primer lote en 381,259 s y 88 adicionales en 538,178 s. Estos tiempos de Blender excluyen previsualizaciones, retoques, montaje y QA. Se reutilizaron los seis ejercicios disponibles. Para las 54 acciones nuevas se comprobaron las trayectorias de ambos personajes, el cierre y los materiales de resaltado. Se repitieron cinco tomas por personaje para mejorar encuadres, apoyos y visibilidad del color.
@@ -172,3 +180,59 @@ Atlantis pasó node --check factory/studio.js y 13 pruebas de compose.test.yml. 
 - **GEEKOM (`amf-workouts:3707d5a4594b`):** Contenedores `amf-api` y `amf-worker` **healthy**; `/health`, `/ready`, `GET /catalog` (39 ejercicios en el momento del check; posteriormente 51 tras la segunda ronda de aprobaciones) y `GET /gallery/*` → **HTTP 200**; rutas `/v1/screening*` protegidas (**HTTP 401** sin sesión).
 - **Blender V3 en GEEKOM (`amf-blender:4.5.6-cpu`):** Re-renderizado de los lotes de corrección (32 clips en ronda 1 y 21 clips en ronda 2 en 6m17s) con recomposición y decodificación completa `ffmpeg -v error -xerror` sin errores. Resultado de revisión humana: **51 aprobados** (en `final/` y `Estudio`), **9** marcados para corrección y **0 pendientes**.
 - **Base de datos (`projects.ai_media_factory`):** Creado esquema (7 tablas) y registrada línea base de YouTube Studio (`muscle-in-frames`, 3 episodios, `2026-12-15`).
+
+## 2026-12-15 · Comparador privado y nueve propuestas V3
+
+- **Windows** — `python -m unittest discover -s tests` pasó 11 pruebas y omitió 10 de servicio o base temporal. `node --check` pasó para `factory/studio.js` y `factory/references.js`. Sin resultados nuevos de CI.
+- **GEEKOM** — Se probó la API aislada y después la versión `40cb1ed04c58` en la LAN. La imagen conserva las dependencias de `3707d5a4594b`. Cola vacía antes de arrancar, copia `backups/review-before-40cb1ed04c58.tar` contrastada tras el arranque y manifiesto corregido. Sin cambios de red, roles ni esquema. API lista y worker en ejecución.
+- **HTTP** — 401 sin sesión, 403 al omitir la cabecera del estudio con cookie, inicio y cierre de sesión, 60 fichas V3, 1.324 opciones, pasos ES/EN en las 37 sugerencias, 404 para ID inexistente. Hay 16 coincidencias de movimiento, 21 variantes y 23 sin equivalencia clara. Es una selección editorial para contraste manual, sin validación automática de la técnica.
+- **Catálogo** — Los 60 originales de `motion/catalog/screening` se decodificaron y se verificaron contra el inventario de esta revisión en `motion/comparison/v1/clips.sha256`. Las 51 aprobaciones y las 9 correcciones siguen intactas. En Filebrowser 32 copias anteriores diferían de la revisión activa. Se conservaron.
+- **Blender CPU 4.5.6 en GEEKOM** — 18 escenas reabiertas sin scripts. `check60.py` con `ONLY` para los nueve movimientos comprobó esqueletos, máscaras, agarres visibles, límites de desplazamiento y bucles. La plancha de rodillas es isométrica. La abducción de lado cambia de postura mediante corte y la marcha cambia la carga entre repeticiones sin animar un traspaso de mano.
+- **Montaje privado** — `motion/comparison/v1/pass3/Comparativa-V3-09.mp4` en GEEKOM. H.264, 1280 × 1400, 24 fps, 864 fotogramas, 36 s. Decodificación completa con `ffmpeg -v error -xerror` y SHA-256 idéntico en GEEKOM, Filebrowser y copia local, `3b7edbea90763e732664bd4cbf4356d2581025a93f614e3e70f352d5c1edf981`. Pendiente de revisión humana. Ninguna propuesta sustituye un original.
+
+### 15 de diciembre · Validación individual posterior a la comparativa
+
+Tras el visto bueno a la comparativa, se prepararon los nueve MP4 individuales REV. 3 en GEEKOM (1280 × 720, H.264, 24 fps, 96 fotogramas por clip). Se comprobó la decodificación completa. La copia previa de archivos, placas y revisiones está en `backups/screening-before-v3-pass3`. El inventario `motion/comparison/v1/clips.sha256` corresponde al estado anterior. El inventario vigente es `motion/catalog/screening/SHA256SUMS`.
+
+Los nueve clips servidos por HTTP con sesión y sus copias de Filebrowser coinciden con `motion/comparison/v1/pass3/screening/SHA256SUMS`. Se cotejaron las placas de ambos personajes, el manifiesto final, los 51 MP4 aprobados, las notas y las etiquetas. El estudio registraba 51 aprobados, 9 pendientes y 0 por corregir. Se actualizaron solo esos nueve individuales en Filebrowser. Los montajes por grupos conservan sus versiones previas.
+
+### 15 de diciembre · GIF en Revisión y cinco correcciones REV. 4
+
+- **Windows** — 11 pruebas correctas y 10 omitidas en `python -m unittest discover -s tests`. Sintaxis de JS correcta. Prueba simulada en Node de selección rápida, respuesta tardía, elección manual, fallo de imagen y cierre de sesión. Las 53 rutas distintas devolvieron una cabecera HTTP de tipo GIF. Sin comprobación visual en el navegador autenticado del usuario.
+- **GEEKOM** — API probada en aislamiento y tras desplegar `7be8d21b6319` sobre `40cb1ed04c58`. Se verificaron la política de imágenes restringida a la ruta externa fijada, el control de acceso, las 60 fichas con pasos en español e inglés y las 1.324 opciones del selector. 16 coincidencias de movimiento, 21 variantes y 23 referencias parciales. La revisión de los medios de terceros corresponde al usuario.
+- **Blender y vídeo** — Se reabrieron las diez escenas propias en CPU. Comprobados el bucle, los agarres, las máscaras y las posturas inmóviles a ambos lados de la plancha lateral. Verificados cinco MP4 de 96 fotogramas a 24 fps con FFprobe y decodificación completa, los SHA-256 de la API y de Filebrowser, y las placas utilizadas por el catálogo. Copia anterior en `backups/screening-before-v3-pass4`. Los 55 aprobados seguían en el manifiesto y en el catálogo, con cinco pendientes. Sin cambios en notas ni etiquetas.
+- **Comprobación de movimiento** — Se decodificaron los 60 clips V3 y se midieron las diferencias de luminancia entre fotogramas por personaje. Los mayores saltos corresponden a los cambios de lado de 46 y 39. La menor variación se da en la plancha isométrica 45. Esta medición no valida la técnica ni compara poses con recursos externos.
+
+### REV. 5 · 15 de diciembre · GEEKOM `83f2da798bea`
+
+- **Windows** — 12 pruebas pasaron y 10 se omitieron con `python -m unittest discover -s tests`. JS validado con Node. Se simuló la selección de lado, la conservación de notas y velocidad, la aprobación conjunta y el avance por el filtro. Sin prueba de navegador con la sesión del usuario ni ejecución de CI.
+- **GEEKOM** — Blender CPU reabrió 26 escenas, comprobó los ciclos y detectó una oscilación de brazos en la primera sentadilla isométrica. Se corrigió y se repitió el render. También se amplió el encuadre del curl tras detectar el borde superior sin margen. El lote final superó las comprobaciones de escenas, canal alfa, encuadre, formato y decodificación completa de 13 MP4 H.264 de 1280 × 720, 24 fps y 96 fotogramas.
+- **Despliegue** — Copia preparada y probada sin red, cola vacía antes del cambio. Se verificaron las 13 huellas por HTTP con sesión, los archivos de Filebrowser y las placas desplegadas. Se contrastaron las notas, etiquetas y los 51 aprobados restantes con la versión anterior. Los nueve pendientes son 08, 17, 23, 33, 39, 46, 48, 49 y 53. Las tomas izquierdas adicionales no incrementan el recuento de ejercicios.
+- **Recuperación** — Versión anterior `7be8d21b6319`. La carpeta `backups/rev5-83f2da798bea` contiene las rutas previas al intercambio y `backups/review-before-83f2da798bea.tar` conserva la copia independiente de revisiones. El lote verificado está en `motion/comparison/v1/rev5c`. Preservar las valoraciones posteriores antes de cualquier reversión.
+
+### REV. 6 · 15 de diciembre · GEEKOM
+
+- **Revisión** — Blender CPU verificó ocho escenas, dos personajes por toma. Se comprobaron los ciclos, el desplazamiento de las manos y la pausa del 23. Se revisaron fotogramas de los cuatro MP4, con control de alfa, encuadre y decodificación completa de 96 fotogramas a 24 fps por vídeo.
+- **Activación privada** — Se verificaron por SHA-256 los cuatro vídeos en las rutas de la API y Filebrowser, y los 208 archivos de escenas y placas. Se conservaron las notas, etiquetas y 57 aprobaciones. El catálogo del servicio y la selección final coincidían. Quedaron pendientes 17, 23 y 39. Sin prueba de navegador con sesión del usuario.
+- **Recuperación** — Originales en `backups/screening-before-v3-rev6` y nuevos archivos en `motion/comparison/v1/rev6`. Conservar valoraciones posteriores si se revierte. Los servicios siguen en `83f2da798bea`.
+- **Montaje futuro** — Se probó la pausa del curl sin red en un contenedor aparte. El WebP duró 4000 ms y la escena de rutina se decodificó con 96 fotogramas en cuatro segundos. El ajuste de la galería y el montaje largo aún no está desplegado.
+- **Windows** — 14 pruebas pasaron y 10 se omitieron con `python -m unittest discover -s tests`. Sin ejecución de CI. Se contrastaron las diez propuestas de ampliación con el índice privado de GEEKOM.
+
+### REV. 7 · 15 de diciembre · GEEKOM
+
+Solo el ejercicio 17. Blender CPU verificó la flexión de la rodilla inferior, la extensión de la superior y la estabilidad de pies y rodillas en ambos personajes. Revisión visual en cuatro instantes y decodificación completa del MP4 de 96 fotogramas. SHA-256 verificado para las 50 placas y las dos escenas, el vídeo de la ruta de la API y su copia en Filebrowser. Se conservaron las notas y el manifiesto de 59 aprobados. Copia anterior en `backups/screening-before-v3-rev7`. Sin cambio de servicios ni prueba en la sesión del usuario.
+
+### Ampliación 61–70 · 15 de diciembre · GEEKOM dd9657270f32
+
+- **Inicio** — 60 de 60 aprobados, 17 incluido. Los vídeos activos coincidían con los finales por SHA-256, incluidas las tomas de lado izquierdo.
+- **Producción** — Blender CPU, dos personajes por movimiento. Se ajustaron la esterilla y los toques de talón en la prueba de poses. Se repitió el puente con marcha para bajar el apoyo del tronco. El lote definitivo de `motion/comparison/v1/batch70b` pasó la comprobación de diez parejas de escenas, 700 placas RGBA y la decodificación completa de diez MP4 H.264, 1280 × 720, 24 fps y cuatro segundos. Se inspeccionaron fotogramas de los diez MP4.
+- **Pruebas** — Windows, 15 pruebas correctas y 10 omitidas. En la imagen aislada se omitieron las nueve pruebas de `test_factory*.py`. En esa imagen se comprobaron por separado la correspondencia de las 70 referencias y las diez vistas WebP. Sin CI ni prueba en la sesión de navegador del usuario.
+- **Activación privada** — Cola libre, copia verificada y Compose sin cambios. API y worker activos. Se comprobó `/ready` por LAN, HTTP 401 en la ruta privada sin sesión, huellas de las diez rutas de vídeo y Filebrowser, y 720 archivos de placas y escenas. Los 60 aprobados permanecieron intactos y los diez pendientes estaban fuera de la galería. La vista del curl dura cuatro segundos y el worker reconoce el segundo lado del puente.
+- **Recuperación** — Imagen anterior `83f2da798bea`. Copia de revisiones, catálogo y manifiestos en `backups/batch70-dd9657270f32`. Preservar cualquier valoración posterior y aislar los nuevos clips antes de volver al catálogo anterior. No hubo cambios de esquema, red o permisos de base de datos.
+
+### Enero 2027 · comprobación del 16 de diciembre
+
+- GEEKOM produjo dos sesiones de 900 s y cuatro verticales de 32 s. Se verificaron la decodificación completa, la huella del flujo de imagen y los 142 segmentos de locución. La correlación mínima por pieza entre voz limpia y MP4 fue de 0,72 a 0,75. La voz ocupó 243 s en piernas y 251 s en brazos. Este control detecta ausencias y desfases, sin certificar la inteligibilidad. Mezclas de −15,8 a −15,7 LUFS y picos entre −2,1 y −1,1 dBTP.
+- YouTube confirmó privacidad al subir cada pieza. En la consulta posterior las seis figuraban públicas, en HD, con pista manual española disponible y ambas miniaturas largas instaladas. No se modificó la visibilidad durante la comprobación. El estado editorial interno sigue en borrador hasta revisar técnica, derechos y aprobación por huella.
+- La propuesta G01 de la PR 13 coincide con dos Full Body existentes. La receta local dura 900 s e incluye sentadilla, remo, flexión de pared, press y puente. Están aprobados. Silla, gemelos y flexión en pared ya tienen Shorts. Para evitar repetirlos se propone una sesión de pie con silla, sin esterilla, y guiones nuevos antes de otra subida.
+- Windows, 17 pruebas correctas y 10 omitidas. Sin CI para este lote.

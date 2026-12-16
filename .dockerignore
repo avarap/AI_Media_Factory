@@ -1,5 +1,6 @@
 **
 !factory/**
+!channels/MuscleInFrames/motion_catalog.csv
 !tests/**
 !channels/MuscleInFrames/renderer/render.py
 !channels/MuscleInFrames/renderer/requirements.txt

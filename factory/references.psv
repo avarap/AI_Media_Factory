@@ -1,0 +1,70 @@
+wall|0659|Compara la altura de las manos y el acercamiento del pecho a la pared.
+incline_pushup|0493|Comprueba que ambas manos se apoyen en la superficie durante todo el ciclo.
+knee_pushup|~3211|La ficha menciona los pies como apoyo pese al título. Verifica las rodillas de V3 por separado.
+floor_press|~0289|La referencia usa banco. En V3 el suelo limita el descenso de los codos.
+squeeze_press|~0296|La referencia de agarre cerrado usa banco. Comprueba el contacto entre las mancuernas de V3.
+palm_press|~1297|La ficha extiende los brazos. V3 acerca las manos al pecho con los codos flexionados.
+row|~0293|La referencia lleva mancuernas. En el clip sin carga compara solo el tronco y el recorrido de los codos.
+supported_row|~0292|Observa la mano libre y su contacto con el soporte añadido en V3.
+reverse_fly|0383|La ficha destaca deltoides y V3 marca la espalda. Revisa qué zona quieres destacar.
+prone_w|?2470|Compara el apoyo boca abajo y la elevación de brazos. En V3 los codos forman una W y no hay mancuernas.
+prone_pull|?2330|Compara solo la dirección de los codos al tirar. La ficha muestra un jalón sentado con polea. V3 se hace boca abajo.
+wall_slide|?0299|Observa solo el recorrido de los brazos sobre los hombros. En V3 la espalda se apoya en la pared y no hay pesas ni rotación con carga.
+press|0426|Observa el inicio a la altura de los hombros y la orientación de las palmas al elevar la carga.
+lateral|0334|Compara la altura de ambas manos y el arco de subida en vista frontal.
+front_raise|~0310|Revisa la orientación de las mancuernas. La ficha empieza con las palmas hacia los muslos.
+scaption|~0311|La ficha usa mancuernas. Verifica que la trayectoria de V3 se distinga de una elevación lateral.
+external_rotation|~0863|Comprueba que la esterilla abarque el cuerpo y que el codo permanezca junto al costado al girar el antebrazo.
+shoulder_tap|~3239|La ficha pasa al apoyo de pies. V3 mantiene las rodillas apoyadas. Revisa el contacto de cada mano.
+curl|0294|Compara el agarre supino y la posición del codo en todo el recorrido.
+hammer|0313|Observa si las palmas siguen enfrentadas y el agarre se distingue del curl clásico.
+concentration|0297|La ficha describe el codo apoyado en la cara interna del muslo. Mira si hay contacto o queda flotando al flexionar.
+self_curl|?0294|Compara la flexión del codo. La ficha usa mancuernas. En V3 comprueba aparte que la otra mano mantenga el contacto sin atravesar el antebrazo.
+iso_curl|~0294|El curl de la ficha es dinámico. Revisa si la pausa isométrica se aprecia realmente en el vídeo.
+kickback|0333|Comprueba si se mantiene la posición del brazo mientras se extiende el codo.
+overhead_extension|0423|Observa si la mancuerna pasa detrás de la cabeza sin atravesarla.
+lying_extension|~0351|La ficha describe un banco. V3 se tumba en el suelo. Compara la trayectoria de los antebrazos.
+wall_extension|?1771|Compara la flexión y extensión de los codos. En V3 las manos se apoyan en la pared y el cuerpo está de pie.
+close_press|~0296|La ficha usa banco y V3 usa suelo. Comprueba el espacio entre las pesas, la orientación del agarre y la distancia entre codos y torso.
+squat|~0413|La referencia tiene mancuernas. Compara solo el desplazamiento de caderas y rodillas.
+sit_stand|?0291|Compara el descenso hacia el asiento. V3 usa una silla sin carga. Revisa el contacto antes de volver a levantarse.
+reverse_lunge|~0381|La referencia añade peso. En V3 revisa el paso atrás y el cambio de pierna.
+lateral_lunge|?1410|Compara el desplazamiento del peso y la flexión de rodilla. La ficha incluye una barra y un paso. En V3 los pies permanecen separados.
+wall_sit|?0624|Compara solo la posición inicial contra la pared. En V3 ambos pies quedan apoyados y la postura es estática.
+rdl|1459|La ficha destaca glúteos y V3 marca también isquiotibiales. Compara el giro de la cadera y el recorrido de las pesas.
+knee_extension|?0585|Compara el arco de la pierna desde la posición sentada. La ficha usa una máquina. En V3 el muslo reposa en la silla.
+leg_curl|~0795|La ficha coloca las manos en las caderas. V3 usa barra de apoyo. Observa el talón al subir.
+bridge|3013|Compara la elevación de la pelvis y el apoyo de los pies y los hombros.
+clamshell|?1427|Compara el apoyo de lado. La ficha eleva la pierna recta. En V3 se separan las rodillas flexionadas con los talones juntos.
+hip_abduction|~0710|El lado corresponde a la pierna que se eleva. Mira el GIF tumbado y el apoyo en la esterilla. El texto externo describe otra postura.
+donkey_kick|?0980|Observa solo la extensión de cadera. La ficha se hace de pie y con banda. En V3 hay cuatro apoyos y la rodilla se mantiene flexionada.
+fire_hydrant|?0710|Compara solo la apertura lateral de cadera. V3 está en cuadrupedia con la rodilla flexionada. La ficha se hace de pie.
+standing_extension|~0980|La referencia usa una banda y mayor inclinación. Contrasta únicamente la dirección de la pierna.
+dead_bug|0276|Comprueba si se alargan el brazo y la pierna contrarios en las dos mitades del ciclo.
+bird_dog|?0276|Fíjate en la coordinación entre brazo y pierna opuestos. La ficha es boca arriba. En V3 revisa también los dos apoyos en cuadrupedia.
+knee_plank|?2135|Observa el apoyo de los antebrazos. V3 mantiene las rodillas en la esterilla sin peso adicional.
+side_plank|~0705|El lado corresponde al antebrazo apoyado. Revisa las piernas extendidas, el apoyo del pie inferior y el descenso corto de cadera.
+heel_slide|?0276|Compara la extensión de una pierna boca arriba. En V3 el talón se desliza por el suelo y los brazos descansan a los lados.
+pelvic_tilt|~3147|Observa el pequeño despegue de la pelvis y el apoyo de los pies. El recorrido debe distinguirse del puente completo del 37.
+suitcase_march|?2133|Comprueba que la pesa permanezca en la mano elegida durante toda la marcha y que alternen ambas piernas. El GIF usa dos pesas.
+standing_cross|?0443|Compara el acercamiento entre codo y rodilla contrarios. En V3 se hace de pie y la ficha muestra el gesto en el suelo.
+calf_raise|~1373|La ficha propone apoyo con las manos. En V3 observa el contacto del antepié al elevar ambos talones.
+seated_calf|~1379|La ficha usa peso en los muslos y un escalón. V3 está sentado sin carga.
+single_calf|1387|El lado indica el pie de apoyo. Comprueba que el mismo talón suba y baje durante todo el vídeo y que las manos se mantengan en la barra.
+march|?3636|Observa la elevación de rodilla. En V3 se marcha sin apoyo en la pared y los brazos acompañan el paso.
+shoulder_circles|?1018|Compara solo la elevación de los hombros. V3 añade el recorrido circular sin banda.
+step_touch|?0628|Compara el desplazamiento de los pies. En V3 se da un paso lateral y se acerca el segundo pie sin banda.
+hip_circles|?1364|Observa solo la parte del giro en que la pelvis se inclina adelante y atrás. La ficha no muestra el círculo completo.
+ankle_rocks|?1407|Compara el ángulo del tobillo y el talón apoyado. En V3 hay balanceo con las manos en la barra.
+thoracic_turn|~2329|La ficha gira sentada y V3 de pie. Compara el giro del tronco independientemente de los apoyos.
+breathing|?1687|Observa solo el arco de los brazos. V3 mantiene los pies quietos. La imagen no permite comprobar la respiración.
+forward_step|3672|Compara el avance, el regreso y el apoyo del pie que permanece en el sitio.
+chest_open|1167|Observa la altura de los brazos y el recorrido de apertura con los pies quietos.
+heel_touch|0006|Comprueba la distancia entre cada mano y el talón de su lado, y la alternancia.
+floor_crunch|0274|Compara cómo se elevan los hombros. En V3 los brazos se extienden hacia delante.
+bridge_march|3561|Observa la altura de la pelvis cuando se eleva cada pie.
+goblet_squat|1760|Compara el agarre de la mancuerna junto al pecho y la trayectoria de la cadera.
+shrug|0406|Observa el desplazamiento de los hombros y la posición de los codos desde atrás.
+cross_hammer|0298|Compara el recorrido diagonal de cada mancuerna y el cambio de brazo.
+lateral_front|0335|Comprueba el paso desde la apertura lateral a la posición frontal y el regreso.
+seated_lateral|0396|Observa la altura de los brazos y el apoyo en el asiento durante la bajada.

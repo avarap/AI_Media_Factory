@@ -1,0 +1,16 @@
+{
+  "id": "piernas_silla_v1",
+  "titulo_objetivo": "Piernas fuertes",
+  "restriccion": "Con silla y sin saltos",
+  "grupo_muscular": "piernas y gemelos",
+  "material": "una silla firme sin ruedas y espacio libre en el suelo",
+  "musica": "Original de Muscle In Frames (CC BY / uso autorizado)",
+  "playlist_url": "https://www.youtube.com/playlist?list=PL_MUSCLEINFRAMES_PIERNAS",
+  "next_video_url": "https://www.youtube.com/watch?v=NEXT_PIERNAS_V1",
+  "ejercicio_ids": [
+    "sentarse_levantarse",
+    "talones_de_pie",
+    "sentadilla_asistida",
+    "talones_sentado"
+  ]
+}

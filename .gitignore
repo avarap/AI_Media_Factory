@@ -223,6 +223,10 @@ __marimo__/
 .streamlit/secrets.toml
 /out/
 /channels/*/brand/
+!/channels/MuscleInFrames/brand/
+/channels/MuscleInFrames/brand/*.png
+/channels/MuscleInFrames/brand/audio_clips/*
+!/channels/MuscleInFrames/brand/audio_clips/README.md
 *.mp4
 *.blend*
 *.wav

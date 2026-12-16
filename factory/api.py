@@ -10,7 +10,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
-from factory import catalog, db, screening
+from factory import catalog, db, screening, references
 from factory.gallery import gallery
 from factory.routines import Routine
 
@@ -116,7 +116,11 @@ def dashboard():
         headers={
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+            "Content-Security-Policy": (
+                "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                f"img-src 'self' data: {references.GIF_ROOT}; connect-src 'self'; "
+                "media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+            ),
         },
     )
 
@@ -130,7 +134,7 @@ def catalog_moves():
 
 
 @app.get("/studio/{asset}")
-def asset(asset: Literal["studio.css", "studio.js"]):
+def asset(asset: Literal["studio.css", "studio.js", "references.js"]):
     return FileResponse(
         Path(__file__).with_name(asset), headers={"Cache-Control": "no-cache"}
     )
@@ -209,13 +213,35 @@ def screening_list():
     return screening.list_clips()
 
 
+@app.get("/v1/screening/references", dependencies=[Depends(authorize)])
+def reference_list(response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+    try:
+        return references.index()
+    except (OSError, ValueError, KeyError, TypeError):
+        raise HTTPException(503, "Reference data unavailable")
+
+
+@app.get("/v1/screening/references/{number}", dependencies=[Depends(authorize)])
+def reference_detail(number: str, response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+    try:
+        item = references.detail(number)
+    except (OSError, ValueError, KeyError, TypeError):
+        raise HTTPException(503, "Reference data unavailable")
+    if item is None:
+        raise HTTPException(404, "Reference not found")
+    return item
+
+
 @app.get("/v1/screening/video/{filename}")
-def screening_video(request: Request, filename: str, authorization: str = Header(default="")):
+def screening_video(request: Request, filename: str, authorization: str = Header(default=""),
+                    side: Literal["L", "R"] = "R"):
     if authorization:
         bearer(authorization)
     elif not valid_session(request):
         raise HTTPException(401, "Unauthorized")
-    path = screening.resolve_video(filename)
+    path = screening.resolve_video(filename, side)
     if path is None:
         raise HTTPException(404, "Clip not found")
     return FileResponse(

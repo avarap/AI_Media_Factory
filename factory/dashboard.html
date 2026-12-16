@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MuscleInFrames · Estudio</title><link rel="stylesheet" href="/studio/studio.css"><script defer src="/studio/studio.js"></script></head>
+<title>MuscleInFrames · Estudio</title><link rel="stylesheet" href="/studio/studio.css"><script defer src="/studio/references.js"></script><script defer src="/studio/studio.js"></script></head>
 <body>
 <header><div class="wrap bar">
 <div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#6248eb"/><g stroke="white" stroke-width="4" stroke-linecap="round" transform="rotate(-36 21 21)"><path d="M7 19v4m5-9v14m18-14v14m5-9v4M13 21h16"/></g></svg>Muscle<span>InFrames</span></div>
@@ -33,6 +33,12 @@
 <div class="rev-layout">
 <div class="rev-player card">
 <div class="rev-head"><h2 id="revTitle">Cargando…</h2><span id="revBadge" class="rev-badge"></span></div>
+<div id="revSides" hidden>
+<div class="chips" role="group" aria-label="Lado del ejercicio">
+<button id="revRight" type="button">Derecho</button>
+<button id="revLeft" type="button">Izquierdo</button>
+<small>La valoración se aplica a los dos vídeos.</small>
+</div></div>
 <video id="revVideo" controls playsinline loop muted autoplay></video>
 <div class="rev-controls">
 <button id="revPrev" class="line">← Anterior</button>
@@ -51,6 +57,30 @@
 </div>
 </div>
 <div class="rev-side">
+<section class="card comparison" id="comparison" hidden aria-label="Comparar ejercicio">
+<div class="ref-heading"><strong>Referencia técnica</strong><span id="refMatch"></span></div>
+<p id="refCheck" aria-live="polite"></p>
+<div id="refBody" hidden>
+<div class="ref-heading"><b id="refName"></b><a id="refLink" target="_blank" rel="noopener noreferrer">Abrir en GitHub ↗</a></div>
+<figure class="ref-figure">
+<div id="refAnimation" aria-live="polite"></div>
+<figcaption>© Gym visual — <a href="https://gymvisual.com/" target="_blank" rel="noopener noreferrer">https://gymvisual.com/</a></figcaption>
+</figure>
+<p id="refMuscles"></p>
+<details id="refSteps"><summary>Instrucciones de la ficha</summary>
+<select id="refLang" aria-label="Idioma de las instrucciones"><option value="es">Español</option><option value="en">English</option></select>
+<ol id="refInstructions"></ol></details>
+</div>
+<details id="refSearch"><summary>Buscar otra referencia</summary>
+<input type="search" class="field" placeholder="Nombre en inglés o ID" id="refQuery" aria-label="Buscar ficha">
+<select id="refOptions" size="4" aria-label="Resultados"></select>
+<button id="refReset" class="line" type="button">Restaurar sugerencia</button>
+<small>La elección manual es temporal. No cambia la revisión.</small></details>
+<details id="refCredit"><summary>Fuentes y licencia</summary>
+<a id="refSource" target="_blank" rel="noopener noreferrer">Exercises Dataset ↗</a>
+<p>Tu navegador carga desde GitHub el GIF de la ficha seleccionada. La referencia se muestra solo en Revisión.</p>
+<pre id="refLicense"></pre></details>
+</section>
 <div class="chips" id="revFilters"></div>
 <div id="revList"></div>
 </div>

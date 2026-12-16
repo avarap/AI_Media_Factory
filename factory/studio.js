@@ -113,7 +113,7 @@ async function api(path,body){
  if(!r.ok){if(r.status===401){disconnect()}throw Error(({401:'Sesión caducada. Vuelve a conectar.',422:'Comprueba el nombre y los tiempos.',409:'La clave corresponde a otra rutina.'})[r.status]||'No se pudo completar la petición ('+r.status+').')}
  return r
 }
-function disconnect(){connected=false;state();home();$('jobs').replaceChildren()}
+function disconnect(){connected=false;state();home();$('jobs').replaceChildren();references.clear();revItems=[];revCurrent=null;$('revList').replaceChildren();$('revVideo').removeAttribute('src');delete $('revVideo').dataset.clip;$('revVideo').load();$('revNote').value=''}
 async function session(method,secret){
  const headers={'X-AMF-Studio':'1'};
  if(secret)headers.Authorization='Bearer '+secret;
@@ -171,7 +171,7 @@ function renderScreening(){
  const filtered=revItems.filter(i=>revFilter==='all'||i.status===revFilter);
  const filters=$('revFilters');filters.replaceChildren();
  for(const [key,label] of [['all','Todos'],['pending','Pendientes'],['approved','Aprobados'],['needs_fix','Corregir']]){
-  const b=button(label,()=>{revFilter=key;renderScreening()},revFilter===key?'selected':'');filters.append(b)
+  const b=button(label,()=>{revFilter=key;renderScreening();const first=revItems.find(i=>key==='all'||i.status===key);if(first&&key!=='all'&&revCurrent?.status!==key)selectClip(first.id)},revFilter===key?'selected':'');filters.append(b)
  }
  const list=$('revList');list.replaceChildren();
  if(!filtered.length)list.innerHTML='<p class="empty">No hay clips en este filtro.</p>';
@@ -186,16 +186,34 @@ function renderScreening(){
 function selectClip(id){
  const item=revItems.find(i=>i.id===id);if(!item)return;
  revCurrent=item;$('revTitle').textContent=item.title;
+ references.show(item);
  const badge=$('revBadge');badge.className='rev-badge '+item.status;badge.textContent=revLabel(item.status);
  $('revNote').value=item.note||'';
  revSelectedTags=new Set(item.tags||[]);renderRevTags();
- const v=$('revVideo');
- if(v.dataset.clip!==item.id){v.dataset.clip=item.id;v.src='/v1/screening/video/'+item.filename;v.playbackRate=Number($('revSpeed').value);v.loop=$('revLoop').checked}
+ $('revSides').hidden=!item.has_left;
+ $('revApprove').textContent=item.has_left?'Aprobar ambos lados':'Aprobar';
+ playReviewSide('R');
  $('revList').querySelectorAll('.rev-item').forEach((el,idx)=>{
   const list=revItems.filter(i=>revFilter==='all'||i.status===revFilter);
   el.classList.toggle('active',list[idx]?.id===item.id)
  });
 }
+function playReviewSide(side){
+ if(!revCurrent||(!revCurrent.has_left&&side==='L'))return;
+ for(const [id,value] of [['revLeft','L'],['revRight','R']]){
+  $(id).classList.toggle('selected',side===value);
+  $(id).setAttribute('aria-pressed',String(side===value));
+ }
+ const v=$('revVideo');
+ const key=revCurrent.id+'-'+side;
+ if(v.dataset.clip===key)return;
+ v.dataset.clip=key;
+ v.src='/v1/screening/video/'+revCurrent.filename+'?side='+side;
+ v.defaultPlaybackRate=v.playbackRate=Number($('revSpeed').value);
+ v.loop=$('revLoop').checked;
+}
+$('revLeft').onclick=()=>playReviewSide('L');
+$('revRight').onclick=()=>playReviewSide('R');
 function updateFinalInfo(finalData,approvedCount){
  const count=finalData?.count||0;
  const upToDate=Boolean(finalData?.up_to_date);
@@ -212,7 +230,7 @@ async function loadScreening(){
   $('revSummary').textContent=(s.approved||0)+' aprobados · '+(s.needs_fix||0)+' a corregir · '+(s.pending||0)+' pendientes ('+(s.total||0)+' total)';
   updateFinalInfo(data.final,s.approved||0);
   if(revCurrent)revCurrent=revItems.find(i=>i.id===revCurrent.id)||revItems[0]||null;
-  renderScreening();if(revCurrent)selectClip(revCurrent.id);
+  const previous=revCurrent;renderScreening();if(previous)selectClip(previous.id);
  }catch(err){toast(err.message)}
 }
 async function saveClipReview(status){
@@ -226,7 +244,13 @@ async function saveClipReview(status){
   $('revSummary').textContent=(s.approved||0)+' aprobados · '+(s.needs_fix||0)+' a corregir · '+(s.pending||0)+' pendientes ('+(s.total||0)+' total)';
   updateFinalInfo(data.final,s.approved||0);
   if(status==='approved')loadCatalog();
-  toast(data.item.title+' · '+revLabel(status));renderScreening();selectClip(data.item.id);
+  toast(data.item.title+' · '+revLabel(status));
+  if(revFilter!=='all' && revFilter!==data.item.status){
+   const next=revItems.slice(idx+1).concat(revItems.slice(0,idx)).find(item=>item.status===revFilter);
+   if(next)revCurrent=next;
+   else revFilter='all';
+  }
+  renderScreening();selectClip(revCurrent.id);
  }catch(err){toast(err.message)}
 }
 $('revPrev').onclick=()=>{const list=revItems.filter(i=>revFilter==='all'||i.status===revFilter);const i=list.findIndex(x=>x.id===revCurrent?.id);if(i>0)selectClip(list[i-1].id)};
