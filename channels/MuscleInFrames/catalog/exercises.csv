@@ -1,0 +1,15 @@
+id,nombre,grupo_muscular,requiere_silla,preparacion,clave_tecnica
+sentarse_levantarse,sentarse y levantarse,piernas,true,Siéntate cerca del borde con los pies bien apoyados,Inclina ligeramente el pecho al subir y busca el asiento despacio con la cadera
+talones_de_pie,elevación de talones de pie,gemelos,false,Colócate de pie con una pared o silla cerca por si necesitas apoyo,Sube los talones sin rebote y baja con control manteniendo los dedos en el suelo
+sentadilla_asistida,sentadilla asistida,piernas,true,Colócate delante de la silla con los pies al ancho de los hombros,Lleva la cadera atrás hacia el asiento sin dejar caer el peso y sube empujando el suelo
+talones_sentado,elevación de talones sentado,gemelos,true,Siéntate con la espalda recta y los pies planos bajo las rodillas,Eleva los dos talones a la vez en dos tiempos y apoya sin dar golpe
+squat,sentadilla,piernas,false,Separa los pies al ancho de los hombros con las puntas ligeramente hacia fuera,Lleva la cadera atrás manteniendo el pecho erguido y las rodillas alineadas con los pies
+row,remo inclinado,espalda,false,Inclina ligeramente el tronco desde la cadera con la espalda neutra,Tira de los codos hacia atrás pegados al cuerpo juntando las escápulas
+wall,flexión de pared,pecho,false,Apoya las palmas en la pared a la altura del pecho y da un paso atrás,Flexiona los codos manteniendo el cuerpo alineado y empuja al soltar el aire
+press,press de hombros,hombros,false,Colócate de pie con el abdomen firme y las manos a la altura de los hombros,Empuja hacia arriba sin arquear la zona lumbar y baja de forma controlada
+bridge,puente de glúteos,gluteos,false,Túmbate boca arriba con las rodillas flexionadas y los pies apoyados,Empuja con los talones para elevar la cadera sin forzar la zona lumbar
+lateral,elevación lateral,hombros,false,De pie con los brazos a los lados del cuerpo y los hombros relajados,Eleva los brazos hasta la altura de los hombros con los codos ligeramente flexionados
+curl,curl de bíceps,biceps,false,De pie con los codos pegados a los costados y las palmas hacia delante,Flexiona los codos sin balancear el tronco y frena la bajada
+hammer,curl martillo,biceps,false,De pie con las palmas enfrentadas hacia los muslos,Sube las manos manteniendo los pulgares arriba y los codos quietos
+wall_extension,extensión de tríceps en pared,triceps,false,Apoya las manos en la pared a la altura de los hombros con el cuerpo inclinado,Dobla los codos acercando la frente sin tocar la pared y extiende al soltar el aire
+kickback,extensión posterior de tríceps,triceps,false,Inclina el tronco desde la cadera y lleva los codos pegados atrás,Extiende los antebrazos hacia atrás sin mover los codos y vuelve despacio

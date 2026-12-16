@@ -4,8 +4,6 @@ import wave
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
-from kokoro_onnx import Kokoro
 
 
 def stamp(t):
@@ -14,6 +12,9 @@ def stamp(t):
 
 
 def synth(recipe, library):
+    import onnxruntime as ort
+    from kokoro_onnx import Kokoro
+
     options = ort.SessionOptions()
     options.intra_op_num_threads = 4
     session = ort.InferenceSession(
@@ -63,3 +64,50 @@ def synth(recipe, library):
             w.setparams((1, 2, rate, 0, "NONE", ""))
             w.writeframes((np.clip(audio, -1, 1) * 32000).astype("<i2").tobytes())
     return captions
+
+
+def _default_kokoro(library: Path):
+    import onnxruntime as ort
+    from kokoro_onnx import Kokoro
+
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 4
+    session = ort.InferenceSession(
+        str(library / "kokoro-v1.0.onnx"),
+        sess_options=options,
+        providers=["CPUExecutionProvider"],
+    )
+    return Kokoro.from_session(session, str(library / "voices-v1.0.bin"))
+
+
+def synth_hybrid(voice_cues, library: Path, tts_factory=None):
+    """Synthesize only cues marked audio_source == 'tts' into resolved_audio_path."""
+    import json
+
+    payload = (
+        json.loads(Path(voice_cues).read_text(encoding="utf8"))
+        if isinstance(voice_cues, (str, Path))
+        else voice_cues
+    )
+    cues = payload["cues"] if "cues" in payload else payload
+    tts_cues = [c for c in cues if c.get("audio_source") == "tts"]
+    if not tts_cues:
+        return cues
+
+    tts = (tts_factory or _default_kokoro)(Path(library))
+    expected_sr = 24000
+    for cue in tts_cues:
+        out_path = Path(cue["resolved_audio_path"])
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        speed = float(cue.get("rate", 1.0))
+        samples, sr = tts.create(cue["text"], voice="ef_dora", lang="es", speed=speed)
+        if (
+            sr != expected_sr
+            or not np.isfinite(samples).all()
+            or np.max(np.abs(samples)) < 0.005
+        ):
+            raise ValueError(f"Invalid TTS audio for cue '{cue['id']}'")
+        with wave.open(str(out_path), "wb") as w:
+            w.setparams((1, 2, expected_sr, 0, "NONE", ""))
+            w.writeframes((np.clip(samples, -1, 1) * 32000).astype("<i2").tobytes())
+    return cues

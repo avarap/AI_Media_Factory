@@ -1,0 +1,161 @@
+{
+  "name": "AMF 03 - Generate VoiceStudio brand clips",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b1c2d3e4-617b-46c9-90e5-5a5a09860001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/files/channels/MuscleInFrames/brand/channel_voice.json",
+        "options": {}
+      },
+      "id": "b1c2d3e4-617b-46c9-90e5-5a5a09860002",
+      "name": "Read channel_voice.json",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "id": "b1c2d3e4-617b-46c9-90e5-5a5a09860003",
+      "name": "Parse JSON",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json.data || $input.first().json;\nconst cues = Array.isArray(data.cues) ? data.cues : [];\nconst seen = new Set();\nconst items = [];\n\nfor (const cue of cues) {\n  if (!cue.audio_file || seen.has(cue.audio_file)) {\n    continue;\n  }\n  seen.add(cue.audio_file);\n  items.push({\n    json: {\n      id: cue.id,\n      audio_file: cue.audio_file,\n      text: cue.text,\n      rate: cue.rate ?? 1.0\n    }\n  });\n}\n\nreturn items;"
+      },
+      "id": "b1c2d3e4-617b-46c9-90e5-5a5a09860004",
+      "name": "Unique Structural Clips",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://geekom-voicestudio:3900/api/tts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text, speed: $json.rate, format: 'wav' }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "b1c2d3e4-617b-46c9-90e5-5a5a09860005",
+      "name": "VoiceStudio TTS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/files/brand/audio_clips/{{ $('Unique Structural Clips').item.json.audio_file }}",
+        "options": {}
+      },
+      "id": "b1c2d3e4-617b-46c9-90e5-5a5a09860006",
+      "name": "Write WAV Clip",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1160,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read channel_voice.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read channel_voice.json": {
+      "main": [
+        [
+          {
+            "node": "Parse JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse JSON": {
+      "main": [
+        [
+          {
+            "node": "Unique Structural Clips",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unique Structural Clips": {
+      "main": [
+        [
+          {
+            "node": "VoiceStudio TTS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VoiceStudio TTS": {
+      "main": [
+        [
+          {
+            "node": "Write WAV Clip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

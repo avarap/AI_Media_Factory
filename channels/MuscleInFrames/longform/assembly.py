@@ -137,3 +137,112 @@ def mix(library, duration=900, music=True):
         "+faststart",
         "workout.mp4",
     )
+
+
+def build_hybrid_audio_filter(
+    cues: list[dict],
+    cue_input_start: int,
+    music_input_idx: int,
+    chimes_input_idx: int | None = None,
+    duration: float = 901.0,
+    music_level: float = 0.26,
+) -> str:
+    """Build FFmpeg filter_complex for normalized hybrid voice clips, adelay, amix, and ducking."""
+    if not cues:
+        raise ValueError("Cannot build hybrid audio filter without cues")
+
+    parts: list[str] = []
+    voice_labels: list[str] = []
+    for offset, cue in enumerate(cues):
+        inp = cue_input_start + offset
+        delay_ms = max(0, round(float(cue["start_sec"]) * 1000))
+        label = f"[vc{offset}]"
+        parts.append(
+            f"[{inp}:a]aresample=48000,aformat=channel_layouts=stereo,"
+            f"loudnorm=I=-16:TP=-1.5:LRA=11,adelay={delay_ms}|{delay_ms}{label}"
+        )
+        voice_labels.append(label)
+
+    parts.append(
+        f"{''.join(voice_labels)}amix=inputs={len(cues)}:duration=longest:normalize=0,"
+        f"apad=whole_dur={duration:.3f}[voice]"
+    )
+    parts.append("[voice]asplit=2[v_out][v_sc]")
+
+    fade_out_st = max(0.0, float(duration) - 7.0)
+    parts.append(
+        f"[{music_input_idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
+        f"volume={music_level},afade=in:d=2,afade=out:st={fade_out_st:.3f}:d=7[music_base]"
+    )
+    parts.append(
+        "[music_base][v_sc]sidechaincompress=threshold=0.02:ratio=3:attack=20:release=350[music_ducked]"
+    )
+
+    mix_inputs = "[v_out][music_ducked]"
+    mix_count = 2
+    if chimes_input_idx is not None:
+        parts.append(f"[{chimes_input_idx}:a]aresample=48000,aformat=channel_layouts=stereo[chimes]")
+        mix_inputs += "[chimes]"
+        mix_count = 3
+
+    parts.append(
+        f"{mix_inputs}amix=inputs={mix_count}:duration=first:normalize=0,"
+        "alimiter=limit=0.85:latency=1:level=0[a]"
+    )
+    return ";".join(parts)
+
+
+def mix_hybrid(
+    voice_cues,
+    music_path: Path,
+    output_path: Path,
+    master_video: Path | None = None,
+    chimes_path: Path | None = None,
+    duration: float = 901.0,
+    music: bool = True,
+):
+    """Mix resolved VoiceStudio/TTS WAV cues with background music (and optional video/chimes)."""
+    import json
+
+    payload = (
+        json.loads(Path(voice_cues).read_text(encoding="utf8"))
+        if isinstance(voice_cues, (str, Path))
+        else voice_cues
+    )
+    cues = payload["cues"] if "cues" in payload else payload
+    args: list[str] = []
+    if master_video is not None:
+        args.extend(["-i", str(master_video)])
+    cue_input_start = 1 if master_video is not None else 0
+
+    for cue in cues:
+        clip_path = Path(cue["resolved_audio_path"])
+        if not clip_path.is_file():
+            raise FileNotFoundError(f"Missing resolved audio clip: {clip_path}")
+        args.extend(["-i", str(clip_path)])
+
+    music_input_idx = cue_input_start + len(cues)
+    args.extend(["-stream_loop", "-1", "-i", str(music_path)])
+
+    chimes_input_idx = None
+    if chimes_path is not None:
+        chimes_input_idx = music_input_idx + 1
+        args.extend(["-i", str(chimes_path)])
+
+    filter_complex = build_hybrid_audio_filter(
+        cues=cues,
+        cue_input_start=cue_input_start,
+        music_input_idx=music_input_idx,
+        chimes_input_idx=chimes_input_idx,
+        duration=float(payload.get("duration_sec", duration) if isinstance(payload, dict) else duration),
+        music_level=0.26 if music else 0.0,
+    )
+    args.extend(["-filter_complex", filter_complex])
+    if master_video is not None:
+        args.extend(["-map", "0:v", "-map", "[a]", "-c:v", "copy"])
+    else:
+        args.extend(["-map", "[a]"])
+    args.extend(
+        ["-ac", "2", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(output_path)]
+    )
+    run(*args)
