@@ -1,5 +1,8 @@
 # Sprint inicial — 2026-12-14
 
+- [x] Desde cero. Generar el Full Body de 15 minutos y cuatro Shorts con dos ángulos y narración ampliada.
+- [ ] Confirmar la subida privada de pausa tras el límite de YouTube y revisar las cinco piezas antes de publicar.
+
 - [x] Inventario V3 y [catálogo de 60 movimientos](channels/MuscleInFrames/MOTION_LIBRARY.md) para GEEKOM.
 - [x] Piloto CPU revisado por el usuario. [60 movimientos V3](channels/MuscleInFrames/blender/CATALOG_REVIEW.md) en dos personajes para revisión privada.
 - [x] Comparador privado de referencias en Revisión y montaje de las nueve correcciones V3 en GEEKOM.

@@ -1,5 +1,13 @@
 # Evidencia de ejecución — 2026-12-14
 
+## Desde cero · 2026-12-16
+
+- Windows, unittest discover en tests. Pasaron 19 pruebas y se omitieron 10. Las dos nuevas verifican tiempos, continuidad, anticipación de ejercicios y narración. Sin comprobación de CI.
+- GEEKOM, edición desde_cero con las utilidades de enero en PYTHONPATH. Segunda cámara de Blender sobre las mismas escenas. Revisión visual por muestreo y ajuste del ángulo de silla en el segundo 135.
+- Máster horizontal 1280×720 de 900 s, 117 intervenciones. Cuatro verticales 1080×1920 de 28 s, cinco intervenciones cada uno. Mezclas de −15,8 a −15,7 LUFS, pico máximo −1,9 dBTP. Copias de revisión y n8n verificadas por SHA-256.
+- YouTube devolvió processed, private, HD y pista estándar es en servicio para full, bajada, apoyo y cruce. Miniatura personalizada confirmada en full. Pausa pendiente por uploadLimitExceeded. Seguimiento en production/cero01/retry-pausa.log de GEEKOM.
+- Pendiente la revisión humana de técnica, escucha y derechos antes de publicar.
+
 ## Revisión privada de 60 movimientos · 2026-12-15
 
 [Instrucciones del lote](../channels/MuscleInFrames/blender/CATALOG_REVIEW.md). GEEKOM generó 20 escenas del primer lote en 381,259 s y 88 adicionales en 538,178 s. Estos tiempos de Blender excluyen previsualizaciones, retoques, montaje y QA. Se reutilizaron los seis ejercicios disponibles. Para las 54 acciones nuevas se comprobaron las trayectorias de ambos personajes, el cierre y los materiales de resaltado. Se repitieron cinco tomas por personaje para mejorar encuadres, apoyos y visibilidad del color.
