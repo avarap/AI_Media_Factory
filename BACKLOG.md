@@ -59,3 +59,5 @@ Decisión: Python/Pillow/FFmpeg CPU para una primera prueba sin costes adicional
 - [x] Pestaña **Revisión** en el estudio (`final/` automático al aprobar, etiquetas estándar de error y catálogo dinámico en **Estudio** con 51 ejercicios aprobados).
 - [x] Puerta programática de QA y licencias (`factory/qa.py`) y skill `motion-catalog-review`.
 - [x] Línea base inicial de YouTube Studio (`muscle-in-frames`, 3 episodios, `2026-12-15`) registrada en `projects.ai_media_factory.video_metrics`.
+
+- [ ] P0 #6: strict QA manifest flags, nonblank string license reference and full digest validation; regression tests added on ChatGPT branch. Pending CI and integration verification; no publication approval implied.

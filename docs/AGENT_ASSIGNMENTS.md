@@ -1,6 +1,6 @@
 # Four-agent parallel plan
 
-Do not merge automatically. Each agent reads AGENTS.md, BACKLOG.md, relevant skills, and open PRs; works on separate branch and exclusive paths. Assignments below are handoff prompts, not evidence that agents have been contacted.
+Only ChatGPT may merge ready PRs under Toni's authorization and the checks in AGENTS.md. Each agent reads AGENTS.md, BACKLOG.md, relevant skills, and open PRs; works on separate branch and exclusive paths. Assignments below are handoff prompts, not evidence that agents have been contacted.
 
 | Agent | Exclusive scope | Deliverable |
 |---|---|---|
@@ -22,7 +22,7 @@ Research original Spanish beginner home fitness content. Produce 3 complete 10â€
 Inspect docker ps, networks, free -h, df -h and existing PostgreSQL database projects read-only if authorized. Confirm schema name ai_media_factory, actual connection/network and least privilege; never use other project schemas. Build and render isolated checkout, ffprobe and full decode, record wall time/RSS. Test service on dedicated disposable amf_test DB, not projects; n8n workflow import and manual run only after approval. Verify local Spanish TTS licensing and quality. Prepare deployment checklist; execute production deployment only with Toni's explicit approval. Never expose ports or secrets. Draft PR with sanitized evidence.
 
 ### ChatGPT
-Own integration contract and review. Schema-qualified SQL, bounded leased queue, no arbitrary commands, auth and preview. Add approval/license gates before extending production. Verify PRs and CI, no auto-merge. Update backlog; keep scripts compatible with GEEKOM and existing n8n/Komodo.
+Own integration contract and review. Schema-qualified SQL, bounded leased queue, no arbitrary commands, auth and preview. Add approval/license gates before extending production. Verify PRs and CI; merge only under the authorization and safeguards in AGENTS.md. Update backlog; keep scripts compatible with GEEKOM and existing n8n/Komodo.
 
 ## Checkpoints
 Day 1: independent rendering, scripts, infra inventory and integration foundations.
