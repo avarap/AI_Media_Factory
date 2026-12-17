@@ -5,7 +5,7 @@ Fecha de corte: 17/12/2026. Fuente: CURRENT_STATE, BACKLOG, PR #15/#16, MIF_LOCA
 ## Cómo utilizar
 P = sí, delegable mediante prompt a agente con acceso al repo y herramientas; no significa que responder con texto baste. E = prompt puede asistir, pero requiere ejecución real, entorno, acceso o comprobación externa; se indica acción. H = decisión, revisión o permiso humano; ningún prompt sustituye esa acción. Responsables son candidatos, no asignaciones comunicadas. Respetar scopes de AGENT_ASSIGNMENTS; Codex/ChatGPT coordinar cambios de integración, Claude/Antigravity visual, Gemini contenido, Hermes ejecución local; Toni permisos y publicación. No comprar ni publicar automáticamente. No leer secretos. No saltar checks. No hardcodear contenido/config en Python.
 
-Prompt común para P y E asistida (añadir la instrucción de la fila):
+Prompt común para P y E asistida (añadir la instrucción de la fila). Plantilla reutilizable: [MICROTASK_TEMPLATE.md](prompts/MICROTASK_TEMPLATE.md), sustituir {{TASK_ID}}:
 
 > Ejecuta exclusivamente microtarea [ID] de docs/MICROTASKS.md. Lee AGENTS.md, CURRENT_STATE, BACKLOG, skills pertinentes y PRs abiertas. Verifica dependencias con evidencia; si falta alguna, marca BLOCKED y no improvises. Trabaja en rama exclusiva respetando scopes. Ejecuta las acciones permitidas y entrega el criterio de aceptación con evidencia real. Externaliza configuración y prompts. No despliegues, publiques, compres ni accedas a credenciales sin permiso. Guarda cambios, tests, bloqueo, siguiente acción y checkpoint antes de finalizar. No declares éxito sin prueba.
 
