@@ -86,3 +86,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 - [x] Snapshot de audiencia 17/12/2026 05:49 guardado en channels/MuscleInFrames/analytics/2026-12-17T0549+0100.json (PR #16; integración en main pendiente). Checkpoint: docs/CURRENT_STATE.md.
 - [ ] V05: importar snapshot a PostgreSQL tras confirmar esquema, permisos e idempotencia; conservar ventanas de métricas y valores desconocidos.
+
+- [ ] Ejecutar [plan de 81 microtareas](docs/MICROTASKS.md) por dependencias y evidencia; usar sus IDs en PRs y checkpoints, reconciliar con tareas existentes en vez de duplicarlas.
