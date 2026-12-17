@@ -39,3 +39,8 @@ PR #15 ya fusionada en main, commit 685a59e593388dab7971a27ddc1c162c7be24153. Su
 
 ## Arranque multiagente — 17/12/2026
 PR #16 fusionada en main, commit 1718021b8aabcccf7d70fdfa325e00c8f4b7812c (A07 completada en lo relativo a fusión; no implica pruebas de servicios). Toni confirma que aún no tiene agentes coordinados. Bloque H añade 12 tareas: total 93, 42 P, 38 E, 13 H. Ver docs/AGENT_BOOTSTRAP.md y prompts CODEX_BOOTSTRAP/HERMES_BOOTSTRAP. Próximo H01 por Toni, luego H02/H03 en paralelo. ChatGPT puede continuar tareas independientes. No se ha conectado a LAN, activado n8n ni verificado ejecución de otros agentes.
+
+## GEEKOM · 17/12/2026 · codex/hermes-draft
+
+Base 3826c38, #5. [Resultados H03/H05](benchmarks/hermes-bootstrap.md). Clon anónimo temporal, Hermes Python + Gemma generaron JSON DRAFT. CLI aislada bloqueada por profile_mismatch. API accesible desde Hermes/n8n. VoiceStudio exige autenticación y ComfyUI está detenido. Siguiente paso: validar reanudación del operador aislado. Sin activación 24/7.
+Seguimiento #5. factory/hermes_draft.py, factory/hermes_infer.py y config/hermes probados en clon temporal. Seis pruebas Linux correctas, una en Windows y cinco omitidas allí. Short y Routine en DRAFT al primer intento, relectura idéntica, timeline de 440 s. [Procedimiento](MIF_LOCAL_AUTONOMY.md). Siguiente acción H06, revisar claim y expiración existentes antes de H09. Requiere autorización para persistencia, programación y prueba de render. Sin cambios en producción.

@@ -92,3 +92,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] Ejecutar [plan de 81 microtareas](docs/MICROTASKS.md) por dependencias y evidencia; usar sus IDs en PRs y checkpoints, reconciliar con tareas existentes en vez de duplicarlas.
 
 - [ ] P0 H01–H11: [arranque multiagente](docs/AGENT_BOOTSTRAP.md) con Codex y Hermes existentes; H12 ampliación opcional. 93 microtareas en [plan](docs/MICROTASKS.md). No declarar otros agentes activos sin evidencia.
+
+- [x] #5 H03/H05 y B01/B04, [prueba de Hermes en GEEKOM](docs/benchmarks/hermes-bootstrap.md). B02 parcial, B03 bloqueada. V02 continúa pendiente de piloto.
+- [x] #5 [Operador manual DRAFT](docs/MIF_LOCAL_AUTONOMY.md) probado en Linux con dos encargos. Pendiente H06/H09, persistencia en volumen y render privado autorizado.

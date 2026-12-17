@@ -1,0 +1,11 @@
+{
+  "model": "gemma4:12b",
+  "ollama": "http://geekom-ollama:11434/v1",
+  "catalog": "http://ai-media-factory-amf-api-1:8000/catalog",
+  "runtime": "/opt/hermes",
+  "timeout": 180,
+  "attempts": 2,
+  "skill": "skills/shorts-virality/SKILL.md",
+  "styles": ["CORE", "ANATOMY", "HOOK"],
+  "routine": {"work": 20, "rest": 10, "music": false}
+}

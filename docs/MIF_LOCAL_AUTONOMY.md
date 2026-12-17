@@ -29,3 +29,24 @@ Actúa como operador local de Muscle In Frames. Lee reglas y skills versionadas.
 A1: contratos reales y muestras locales de voz/imagen con procedencia. A2: un Short privado reproducible con manifiesto, subtítulos y validación técnica. A3: tres ejecuciones consecutivas sin intervención externa salvo aprobación humana, sin duplicados y con errores recuperables. A4: métricas importadas y siguiente brief basado en datos. No declarar autonomía antes de demostrar A1–A4.
 
 Estado 17/12/2026: propuesta versionada; no acceso a LAN, no contacto efectivo con Hermes, no pruebas de servicios ni activación de automatización. Dependencia: revisión PR #15 y aprobación QA. Próxima acción: inventario local y prueba aislada de contratos, en paralelo con selección de Shorts.
+
+## Operador de borradores · 17/12/2026
+
+[Auditoría y selección de modelo](benchmarks/hermes-bootstrap.md). Prueba sin servicios nuevos, en checkout revisado y temporal dentro del contenedor Hermes. Usar su intérprete Linux desde la raíz del repo. El directorio de estado debe ser privado, local y exclusivo del operador.
+
+```sh
+PY=/opt/hermes/.venv/bin/python
+STATE=$(mktemp -d)
+"$PY" -m unittest discover -s tests -p test_hermes_draft.py
+"$PY" -m factory.hermes_draft config/hermes/short.json --state "$STATE"
+"$PY" -m factory.hermes_draft config/hermes/routine.json --state "$STATE"
+```
+
+Asignación manual por ID. Conservar STATE para reanudar. Para uso permanente se necesita un directorio autorizado en volumen persistente. El operador lee la skill desde el checkout y verifica que ID y nombre coincidan con el catálogo vivo. Solo acepta los cuatro campos de los ejemplos. Perfil y prompt en config/hermes deben proceder de una revisión de confianza. El proceso de inferencia recibe un HOME temporal, sin credenciales heredadas, y aborta si Hermes habilita herramientas. Solo se admite texto editorial, nunca órdenes.
+
+- Short devuelve brief. La ruta custom actual compila rutinas largas y no sirve para Shorts.
+- Routine genera además timeline de imagen y voz con el compilador del Estudio y request para el worker. El gancho queda como propuesta separada. Tras autorización en pruebas, adaptar el patrón de infra/workflows/n8n/01_enqueue_demo.json para enviar solo request a POST /v1/jobs/custom. Conservar la clave al reintentar, consultar GET /v1/jobs/{job_id} como en 02_job_status.json. Detener ante 409. No importar ni activar automáticamente.
+- Estado por ID en JSON con reemplazo atómico y bloqueo local. RUNNING interrumpido consume intento. Repetir el mismo comando recupera DRAFT o agota dos intentos en total. Ante FAILED revisar reason, resolver la causa y asignar ID nuevo tras comprobar duplicados. Si cambia la entrada se exige otro ID. Este bloqueo no sustituye al claim distribuido H06.
+- Antes de activar en producción, obtener autorización, respaldar configuración y estado afectados en almacenamiento privado, verificar restauración y fijar SHA revisado. Probar primero H09 en entorno aislado. Revertir desactivando el disparador autorizado y restaurando versión y configuración anteriores. Conservar los estados para reconciliar trabajos en curso. Sin escritura directa en PostgreSQL.
+
+Evidencia GEEKOM, base 3826c38 más cambios de esta rama en clon temporal. Seis pruebas Linux correctas de validación, catálogo, exclusión, recuperación, límites y rutina. Ejecución real de generate con cada JSON y segunda lectura idéntica en el mismo directorio. Ambos DRAFT al primer intento, rutina de 440 s. No se verificó reinicio de contenedor ni persistencia en volumen. Windows ejecutó una prueba y omitió cinco específicas de Linux. Sin CI observada, envío, render, QA de medios ni publicación. A1–A4 pendientes.
