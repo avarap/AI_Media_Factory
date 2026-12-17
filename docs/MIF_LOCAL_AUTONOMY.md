@@ -50,3 +50,27 @@ Asignación manual por ID. Conservar STATE para reanudar. Para uso permanente se
 - Antes de activar en producción, obtener autorización, respaldar configuración y estado afectados en almacenamiento privado, verificar restauración y fijar SHA revisado. Probar primero H09 en entorno aislado. Revertir desactivando el disparador autorizado y restaurando versión y configuración anteriores. Conservar los estados para reconciliar trabajos en curso. Sin escritura directa en PostgreSQL.
 
 Evidencia GEEKOM, base 3826c38 más cambios de esta rama en clon temporal. Seis pruebas Linux correctas de validación, catálogo, exclusión, recuperación, límites y rutina. Ejecución real de generate con cada JSON y segunda lectura idéntica en el mismo directorio. Ambos DRAFT al primer intento, rutina de 440 s. No se verificó reinicio de contenedor ni persistencia en volumen. Windows ejecutó una prueba y omitió cinco específicas de Linux. Sin CI observada, envío, render, QA de medios ni publicación. A1–A4 pendientes.
+
+## Operación continua · 17/12/2026
+
+En n8n, carpeta MuscleinFrames, abrir «Muscle In Frames · Operador de borradores». La tabla de proyecto MIF_Hermes_Drafts es la lista de encargos. Añadir una fila por encargo y activar enabled al completar los campos. No clonar el workflow.
+
+| task | format | style | exercise | enabled |
+|---|---|---|---|---|
+| MIF-pilot-001 | Routine | CORE | wall | true |
+
+Usar un ID nuevo por pieza, Short o Routine, estilo CORE, ANATOMY o HOOK y un ejercicio del catálogo. Desactivar las filas procesadas para archivarlas. No reutilizar IDs ni añadir secretos. La tabla indica intención, el JSON privado en el volumen Hermes indica el resultado. No hay sincronización inversa. Un Short entrega un brief y una Routine añade guion, timeline y petición de render sin enviar.
+
+- Un único cron de Hermes, MIF-DRAFT, cada cinco minutos, con --no-agent y entrega local. El script config/hermes/amf-draft.sh se copia a scripts/ del volumen. En amf/repo queda el checkout fijado y en amf/state el bloqueo y los JSON privados. No seguir ramas automáticamente.
+- GET interno de n8n, respuesta de todas las filas enabled, limitado a la IP Docker de Hermes. Si al recrear contenedores aparece 403, verificar la dirección actual en la red compartida y actualizar la lista permitida del webhook previa copia, nunca quitar la restricción. No hay puertos nuevos. Mantener el conjunto activo por debajo del límite en config/hermes/poll.json.
+- La rama manual de diagnóstico comprueba el esquema de VoiceStudio con Header Auth de n8n y redirecciones desactivadas. No necesita que la voz esté disponible para atender encargos. ComfyUI de GEEKOM es bajo demanda. Atlantis es opcional, verificar /system_stats antes del uso. Ninguno se inicia desde el flujo.
+- Vigilar hermes cron status y hermes cron runs con el ID local de MIF-DRAFT. Si una fila falla, corregirla o deshabilitarla y comprobar el JSON antes de reintentar. No borrar el estado para reprocesar. El consumidor es único, no coordina otros agentes o réplicas.
+- Reversión con autorización: pausar MIF-DRAFT, verificar que no queda ejecución viva y desactivar solo este flujo. Guardar estado y tabla. La copia privada amf-backup-20261217 en el volumen documenta la ausencia previa del checkout y contiene el cron anterior. No reemplazar la base de cron en vivo ni eliminar trabajos de terceros.
+
+### Verificación de integración
+
+La plantilla de recuperación infra/workflows/n8n/hermes-drafts.sdk.js requiere sustituir en privado la IP Docker, el ID de tabla y la referencia de credencial, nunca el token. Validar en el SDK antes de restaurar. No recrear si ya existe. Se creó una tabla nueva y un único flujo nuevo, sin alterar los anteriores.
+
+- 22469dc, ocho pruebas Linux correctas en el contenedor sin privilegios de root. Windows ejecutó una y omitió siete. El script pasó bash -n. La ejecución directa del cron con MIF-pilot-001 generó DRAFT en un intento, 440 s, sin render. La relectura mantuvo el SHA-256. Hermes recibió 200 y otro origen recibió 403.
+- VoiceStudio 0.5.7, GET /openapi.json autenticado desde n8n. POST /generate documentado con multipart/form-data, 200 application/json y 422 de validación. No se envió texto a síntesis. Pendientes derechos, límites y verificación de audio.
+- Atlantis activo durante la comprobación. ComfyUI 0.44.2 respondió desde Hermes. /object_info devolvió 1042 entradas, con KSampler, SaveImage y CheckpointLoaderSimple. Cuatro JSON de workflow en el contenedor. Sin ejecución de GPU ni comprobación de licencias. No asumir disponibilidad permanente.
