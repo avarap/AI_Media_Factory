@@ -1,6 +1,6 @@
 # AI Media Factory — microtareas pendientes
 
-Fecha de corte: 17/12/2026. Fuente: CURRENT_STATE, BACKLOG, PR #15/#16, MIF_LOCAL_AUTONOMY, MIF_CONFIG_DRIVEN_PRODUCTION y AGENT_ASSIGNMENTS. Alcance: primera fábrica autónoma de Muscle In Frames y ciclo de crecimiento; no incluye expansión a otros nichos. Todas son propuestas pendientes de verificar/reconciliar antes de ejecutar; no duplicar trabajo ya terminado. Total: **81 tareas**; P=39, E=32, H=10. P0=68, P1=13.
+Fecha de corte: 17/12/2026. Fuente: CURRENT_STATE, BACKLOG, PR #15/#16, MIF_LOCAL_AUTONOMY, MIF_CONFIG_DRIVEN_PRODUCTION y AGENT_ASSIGNMENTS. Alcance: primera fábrica autónoma de Muscle In Frames y ciclo de crecimiento; no incluye expansión a otros nichos. Todas son propuestas pendientes de verificar/reconciliar antes de ejecutar; no duplicar trabajo ya terminado. Total: **93 tareas**; P=42, E=38, H=13. P0=79, P1=14.
 
 ## Cómo utilizar
 P = sí, delegable mediante prompt a agente con acceso al repo y herramientas; no significa que responder con texto baste. E = prompt puede asistir, pero requiere ejecución real, entorno, acceso o comprobación externa; se indica acción. H = decisión, revisión o permiso humano; ningún prompt sustituye esa acción. Responsables son candidatos, no asignaciones comunicadas. Respetar scopes de AGENT_ASSIGNMENTS; Codex/ChatGPT coordinar cambios de integración, Claude/Antigravity visual, Gemini contenido, Hermes ejecución local; Toni permisos y publicación. No comprar ni publicar automáticamente. No leer secretos. No saltar checks. No hardcodear contenido/config en Python.
@@ -127,7 +127,26 @@ Estados: TODO, DOING, BLOCKED, DONE, NA (justificar con evidencia). Una dependen
 | G11 | P0 | P | Hermes / Gemini / ChatGPT | G10,G05 | Elegir siguiente experimento de gancho/estilo; cambiar una variable dominante. | Nuevo brief original; objetivo 100k aspiracional. |
 | G12 | P1 | E | Hermes / Toni | F10,G11 | Demostrar feedback→brief→render local repetible y documentar excepciones. | Evidencia A1–A4 de autonomía; checkpoint final. |
 
+
+## H. Configuración y coordinación multiagente (12)
+
+| ID | Prioridad | Prompt | Quién podría hacerlo | Depende de | Instrucción / acción necesaria | Criterio de aceptación |
+|---|---|---|---|---|---|---|
+| H01 | P0 | H | Toni | — | Confirmar qué máquina y sesión autorizada usarán Codex y Hermes; habilitar acceso GitHub por mecanismos oficiales, sin compartir credenciales. | Acceso autorizado y alcance confirmado, sin secretos en Git. |
+| H02 | P0 | E | Toni / Codex | H01 | Abrir checkout del repo en Codex; git status, git rev-parse HEAD y lectura de AGENTS.md; si no existe, clonar en carpeta propia sin tocar checkout activo. | SHA, ruta y lectura confirmados. |
+| H03 | P0 | E | Toni / Hermes | H01 | Abrir Hermes existente en GEEKOM; comprobar versión y modelo Ollama, herramientas y acceso autorizado al repo; no reinstalar. | Inventario sanitizado y lectura real. |
+| H04 | P0 | P | ChatGPT / Codex | H02 | Preparar primer handoff Codex: A01, revisión de QA sin modificar código; registrar SHA, rutas y pruebas propuestas. | Informe en rama propia. |
+| H05 | P0 | E | Hermes | H03 | Ejecutar B01 y prueba de salida estructurada desde catálogo/skills, sin cambios de servicios. | Informe real de inventario y JSON válido. |
+| H06 | P0 | P | ChatGPT / Codex | H02,H03 | Definir contrato de registro de tarea/claim, lease y handoff; reutilizar API/cola si encaja, no duplicar infraestructura. | Contrato JSON y reglas de exclusión. |
+| H07 | P0 | E | Codex / Hermes | H04,H05,H06 | Demostrar dos tareas distintas en paralelo con ramas exclusivas, evidencias y sin pisar archivos. | Dos handoffs verificables; no se exige merge de pruebas. |
+| H08 | P0 | P | ChatGPT / Codex | H06,H07 | Auditar API/cola y n8n existente; preparar flujo de asignación manual y registro de estados, sin envío automático a apps sin API. | Workflow JSON sin credenciales y contrato probado con fixtures. |
+| H09 | P0 | E | Hermes / Toni | H08 | Importar flujo en entorno de prueba autorizado; comprobar claim exclusivo, expiración y reintento sin doble ejecución. | Prueba real de coordinación; ningún calendario activo. |
+| H10 | P0 | H | Toni | H09 | Aprobar alcance de ejecución autónoma local, horarios y permisos mínimos; mantener publicación y despliegue bajo autorización. | Permisos explícitos y límites documentados. |
+| H11 | P0 | E | Hermes / Codex | H10 | Ejecutar un ciclo de coordinación con tarea real asignada a Hermes y handoff Codex manual. | Evidencia de recepción, ejecución, checkpoint y revisión. |
+| H12 | P1 | H | Toni | H11 | Decidir incorporar Claude/Gemini/Antigravity según cuellos de botella y accesos reales; no asumir API incluida en suscripciones. | Decisión y responsables, sin contratar servicios. |
+
 ## Inicio paralelo recomendado
+- Antes de delegar a Codex/Hermes, completar H01–H05 según acceso. ChatGPT puede seguir trabajando por GitHub; Claude y Gemini quedan en segunda fase. No declarar agentes activos hasta H07.
 - ChatGPT/Codex: A01, A07; no editar #15 en paralelo sin coordinación.
 - Hermes: B01 y, con acceso/permiso, A02; avanzar B02–B09 por contratos reales.
 - Gemini: G09 y D01 cuando A07 esté listo; revisar investigación sin copiar.

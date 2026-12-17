@@ -30,3 +30,6 @@ Day 2: timeline fixture handoff; long routine draft, voice sample, isolated DB/q
 Day 3: integrated draft package (MP4, thumbnail brief, SRT, manifest); technique and licensing review.
 Days 4–7: first approved publications only if ready; metrics baseline.
 Each PR records agent, base SHA, backlog ID, executed tests, artifacts, blockers and next action. GitHub is shared source of truth. No claim that agents started until their work is observed.
+
+## Fase de arranque vigente
+ChatGPT es el único agente con acceso al repo comprobado desde esta conversación. Codex y Hermes deben completar H01–H05 antes de recibir trabajo regular; ver [guía](AGENT_BOOTSTRAP.md). Codex comparte ámbito de integración con ChatGPT por tarea/ruta exclusiva acordada, no por edición simultánea. Claude/Gemini/Antigravity se incorporan después según H12. n8n no puede invocar sesiones externas sin contrato real y autorizado; usar handoff manual mientras tanto.
