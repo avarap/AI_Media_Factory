@@ -36,3 +36,6 @@ Guardar al terminar cada bloque material y antes de agotar contexto: rama/PR, ar
 
 ## Reconciliación de ramas — 17/12/2026
 PR #15 ya fusionada en main, commit 685a59e593388dab7971a27ddc1c162c7be24153. Su backlog aún registra pruebas de servicio pendientes: no inferir que pasaron por el merge. Conservar worker y test de main y ambas ampliaciones del backlog. Revalidar A01–A06 contra evidencia actual; A07 sigue pendiente de checks/fusión #16. No ejecutar de nuevo una fusión ya realizada. Plantilla de microtareas: docs/prompts/MICROTASK_TEMPLATE.md.
+
+## Arranque multiagente — 17/12/2026
+PR #16 fusionada en main, commit 1718021b8aabcccf7d70fdfa325e00c8f4b7812c (A07 completada en lo relativo a fusión; no implica pruebas de servicios). Toni confirma que aún no tiene agentes coordinados. Bloque H añade 12 tareas: total 93, 42 P, 38 E, 13 H. Ver docs/AGENT_BOOTSTRAP.md y prompts CODEX_BOOTSTRAP/HERMES_BOOTSTRAP. Próximo H01 por Toni, luego H02/H03 en paralelo. ChatGPT puede continuar tareas independientes. No se ha conectado a LAN, activado n8n ni verificado ejecución de otros agentes.
