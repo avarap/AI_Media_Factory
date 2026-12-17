@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "channel": "muscle-in-frames",
+  "observed_at": "2026-12-17T05:49:00+01:00",
+  "source": "8 user-provided YouTube Studio screenshots; manual transcription; no API",
+  "historical_period": {
+    "start": "2026-11-18",
+    "end": "2026-12-15",
+    "views": 138,
+    "watch_hours_total": 3.6,
+    "watch_hours_ypp_valid": null,
+    "net_subscribers": 9,
+    "monthly_audience": 75,
+    "channel_traffic_pct": {
+      "suggested": 56,
+      "external": 18,
+      "direct_or_unknown": 9
+    },
+    "audience_pct": {
+      "new": 98.7,
+      "occasional": 1.3,
+      "regular": 0
+    },
+    "watch_time_device_pct": {
+      "tv": 47.3,
+      "mobile": 40.2,
+      "computer": 12.3,
+      "tablet": 0.3
+    },
+    "watch_time_subscriber_pct": {
+      "subscribed": 3.8,
+      "not_subscribed": 96.2
+    },
+    "geography_views_pct": {
+      "Spain": 13.8
+    },
+    "subtitles_views_pct": {
+      "none": 85.5,
+      "Spanish": 14.5
+    }
+  },
+  "realtime": {
+    "views_48h": 186,
+    "subscribers_total": 11,
+    "top_videos_48h": [
+      {
+        "title": "Full Body de pie en casa | 15 min desde cero, sin saltos ni esterilla",
+        "views": 33
+      },
+      {
+        "title": "Full Body en casa en 15 min | Con o sin mancuernas · Calentamiento de 90 s",
+        "views": 31
+      },
+      {
+        "title": "15 MIN FULL BODY WORKOUT",
+        "views": 26
+      }
+    ]
+  },
+  "shorts_historical": {
+    "views": 41,
+    "engaged_views": 17,
+    "likes": 0,
+    "net_subscribers": 0,
+    "stayed_to_watch_pct": 68,
+    "swiped_away_pct": 32,
+    "traffic_pct": {
+      "search": 80.5,
+      "shorts_feed": 12.2,
+      "channel_pages": 7.3,
+      "direct_or_unknown": 0
+    },
+    "top_shorts": [
+      {
+        "title": "Flexiones en pared",
+        "views": 19
+      },
+      {
+        "title": "Remo",
+        "views": 13
+      },
+      {
+        "title": "Press de hombros",
+        "views": 5
+      },
+      {
+        "title": "Sentadilla",
+        "views": 3
+      },
+      {
+        "title": "Gemelos en casa",
+        "views": 1
+      }
+    ]
+  },
+  "latest_long": {
+    "title": "Full Body de pie en casa",
+    "age_minutes": 1051,
+    "views": 33,
+    "impressions_ctr_pct": 2,
+    "average_view_duration_seconds": 142,
+    "duration_seconds": 901
+  },
+  "catalog": {
+    "longs": {
+      "public": 5,
+      "private": 4
+    },
+    "shorts": {
+      "public": 11,
+      "private": 4
+    }
+  },
+  "promotions": {
+    "status": "paused",
+    "reason_displayed": "identity verification required"
+  },
+  "research_observations": [
+    {
+      "topic": "5 ejercicios fáciles para el cuerpo",
+      "views_displayed": "220 K"
+    },
+    {
+      "topic": "Fuerza e independencia física",
+      "views_displayed": "105 K"
+    },
+    {
+      "topic": "Piernas a los 50 o 60",
+      "views_displayed": "86 K"
+    },
+    {
+      "topic": "Sentadillas diarias",
+      "views_displayed": "167 K"
+    },
+    {
+      "topic": "Fuerza después de los 50",
+      "views_displayed": "300 K"
+    },
+    {
+      "topic": "Ejercicio animado de suspensión",
+      "views_displayed": "1,7 M"
+    }
+  ],
+  "limitations": [
+    "Historical panels end on Dec 15; realtime window differs; do not sum.",
+    "No impressions count, retention curve or valid YPP hours available.",
+    "Device percentages are watch time across all content, rounding applies.",
+    "Research results are displayed examples, not proof of demand or forecasts.",
+    "No direct DB write performed."
+  ]
+}

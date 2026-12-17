@@ -12,3 +12,6 @@ description: Coordinar agentes, implementar el siguiente bloqueo y entregar camb
 6. Si una ejecución no puede avanzar, informar solo del bloqueo accionable. Priorizar render y piezas originales frente a infraestructura secundaria.
 
 Salida: enlace de PR, archivos, evidencia, pendientes y próxima acción.
+
+## Handoff obligatorio
+Leer docs/CURRENT_STATE.md al iniciar. Antes de perder contexto, guardar un commit pequeño de trabajo real y registrar rama, PR, base/HEAD observado, archivos, pruebas ejecutadas o pendientes, decisiones, bloqueos y siguiente acción. Actualizar checkpoint al consolidar, preservar avances concurrentes. Si falla el push, conservar parche/artefacto y declarar que no está en GitHub. No hacer cambios cosméticos de estado sin avance.

@@ -1,0 +1,38 @@
+# AI Media Factory — punto de reanudación
+
+Actualizado: 2026-12-17, después de las capturas de las 05:49 Europe/Madrid. Fuente de verdad: GitHub. Leer AGENTS.md, BACKLOG.md, este archivo y PRs abiertas al iniciar cada sesión. Este checkpoint describe evidencia observada, no promete ejecución futura.
+
+## Estado guardado
+- PR #15: borrador de integración QA worker; pruebas críticas todavía no ejecutadas según PR. No fusionar hasta evidencia y checks.
+- PR #16: rama chatgpt/shorts-visual-local-20261217; estrategia, skills, prompts, configuración externa, autonomía local y este checkpoint. Pendiente revisión final/fusión.
+- main: base observada de PR #16 c7991baef19237c6f2450167cec618b63aab5dcb; revalidar HEAD al retomar.
+- Catálogo: 60 movimientos en Estudio según backlog; 61–70 renderizados en GEEKOM, revisión pendiente. No equiparar revisión visual a aprobación profesional.
+- Studio: 5 largos y 11 Shorts públicos; 4 largos y 4 Shorts privados. No publicar ni cambiar visibilidad sin autorización.
+- No hay acceso directo a LAN ni prueba reciente de Hermes/ComfyUI/VoiceStudio. No inventar endpoints. No se ha actualizado PostgreSQL con esta captura.
+
+## Métricas
+Snapshot estructurado: [2026-12-17 05:49](../channels/MuscleInFrames/analytics/2026-12-17T0549+0100.json), commit 1494fccfa01d1b37c694db298c67fd3c91cf17fc. Fuente: capturas de Toni, no API. Frente al 16/12 11:30: 142→186 vistas 48 h (+31,0%), 9→11 suscriptores (+22,2%), 38→75 audiencia mensual (+97,4%). Ventanas móviles y paneles con retraso; no son incrementos acumulados independientes. Datos históricos hasta 15/12: 138 vistas, 3,6 horas totales, 9 suscriptores netos. Horas válidas YPP desconocidas.
+
+Shorts: 41 vistas, 17 interesadas, 0 likes y 0 suscriptores netos; 68% se quedaron viendo, 32% deslizaron; búsqueda 80,5%, feed 12,2%, páginas de canal 7,3%. Muestra pequeña; distribución escasa, no atribuir causalidad a estilo. Último largo: 33 vistas en 17h31m, CTR 2%, media 142 s sobre 901 s (15,8%). Dispositivos por tiempo de visualización agregado: TV 47,3%, móvil 40,2%; diseñar largos legibles en TV y Shorts con personaje grande y encuadre móvil. Promociones pausadas por verificación; no intentar eludirla ni pagar.
+
+## Decisiones vigentes
+- Prioridad: un Short de 100.000 vistas orgánicas como objetivo aspiracional; calidad y aprendizaje antes que volumen. Mantener largos.
+- CORE/ANATOMY/HOOK: ensayar tres prototipos privados, no publicar duplicados. Explorar fuerza y movilidad +40/+50 como hipótesis basada en Investigación Studio, no demografía confirmada. Primeros briefs: silla/control de bajada, anatomía sentadilla, progresión flexiones en pared.
+- Generación desde Estudio y n8n por la misma API/cola; Hermes+Ollama planifica, Blender controla movimiento, ComfyUI recursos visuales y VoiceStudio locución tras validar contratos reales. Prompts/config/recetas fuera de Python. Mantener QA y aprobación humana.
+- No gastar, no desplegar ni publicar sin autorización, no leer credenciales. No afirmar monetización garantizada.
+
+## Próxima acción concreta
+1. Resolver PR #15: recuperar archivos exactos por conector si clone falla; ejecutar tests de QA/worker en entorno aislado, registrar comando/salida/dependencias; revisar checks y fusionar únicamente si lista.
+2. Revisar PR #16 y este checkpoint; confirmar checks obligatorios antes de merge.
+3. En GEEKOM, Hermes inventaría contratos y versiones de VoiceStudio/ComfyUI de solo lectura y entrega evidencia sanitizada (docs/MIF_LOCAL_AUTONOMY.md). En paralelo, preparar perfiles JSON/YAML y brief validable para un Short privado.
+4. Integrar entrada Estudio/n8n idempotente sobre API existente; producir piloto privado con subtítulos y manifiesto, validar técnica y licencias.
+5. Importar snapshot a PostgreSQL solo tras comprobar esquema y permiso, con deduplicación y sin inventar IDs. Recoger impresiones, curva retención, vistas interesadas y horas YPP en siguiente observación.
+
+## Regla de checkpoint
+Guardar al terminar cada bloque material y antes de agotar contexto: rama/PR, archivos, evidencia de pruebas reales, pendientes, decisiones, próxima acción y dependencias. Commit pequeño, push y enlace verificable; si falla escritura, guardar parche o artefacto disponible y declarar bloqueo. No hacer commits de mero latido cuando nada cambió. No incluir secretos, capturas privadas ni binarios pesados en repo público. No sobrescribir trabajo ajeno; si cambió HEAD, reconciliar. Cada agente actualiza su PR/registro; quien consolide actualiza este checkpoint sin borrar otros avances.
+
+## Descomposición operativa
+81 microtareas identificadas en [MICROTASKS.md](MICROTASKS.md), commit 2cf76d3a48cfcb1c5763ea985c85de56d7d146e7. 39 delegables por prompt con herramientas, 32 requieren ejecución/acceso y 10 intervención humana. Grafo de dependencias validado. Siguiente: A01/A07, B01 y G03/G09 en paralelo según permisos. No se han ejecutado estas tareas en esta intervención.
+
+## Reconciliación de ramas — 17/12/2026
+PR #15 ya fusionada en main, commit 685a59e593388dab7971a27ddc1c162c7be24153. Su backlog aún registra pruebas de servicio pendientes: no inferir que pasaron por el merge. Conservar worker y test de main y ambas ampliaciones del backlog. Revalidar A01–A06 contra evidencia actual; A07 sigue pendiente de checks/fusión #16. No ejecutar de nuevo una fusión ya realizada. Plantilla de microtareas: docs/prompts/MICROTASK_TEMPLATE.md.

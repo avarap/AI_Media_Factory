@@ -79,3 +79,14 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] P0 G01: producir paquete de referencia (Full Body 15 min + 4 Shorts originales) según [plan operativo G01–G10](docs/MIF_GROWTH_SPRINT.md). Mantener DRAFT hasta QA; siguientes acciones G03 HUD y G05 Shorts.
 
 - [ ] P0 #6 (ChatGPT, 2026-12-17): worker draft QA reports blockers and verifies SRT digest; regression fixture added. Pending service tests and review. Renderer cannot grant human or license approval. Next: trusted approval workflow bound to final hash; no automatic READY or publishing.
+
+## P0 — Shorts de alto impacto y autonomía local
+- [ ] V01: probar CORE, ANATOMY y HOOK según docs/MIF_VISUAL_DIRECTION.md y skills/shorts-virality/SKILL.md; objetivo aspiracional 100.000 vistas orgánicas en una pieza, calidad antes que volumen.
+- [ ] V02: comprobar contratos reales de Hermes, ComfyUI y VoiceStudio; ejecutar un Short privado reproducible según docs/MIF_LOCAL_AUTONOMY.md.
+- [ ] V03: generación por Estudio y n8n con API/cola única y configuración externa según docs/MIF_CONFIG_DRIVEN_PRODUCTION.md; comprobar idempotencia y QA. No desplegado.
+- [ ] V04: tres ciclos locales consecutivos y feedback medible sin intervención externa salvo revisión humana.
+
+- [x] Snapshot de audiencia 17/12/2026 05:49 guardado en channels/MuscleInFrames/analytics/2026-12-17T0549+0100.json (PR #16; integración en main pendiente). Checkpoint: docs/CURRENT_STATE.md.
+- [ ] V05: importar snapshot a PostgreSQL tras confirmar esquema, permisos e idempotencia; conservar ventanas de métricas y valores desconocidos.
+
+- [ ] Ejecutar [plan de 81 microtareas](docs/MICROTASKS.md) por dependencias y evidencia; usar sus IDs en PRs y checkpoints, reconciliar con tareas existentes en vez de duplicarlas.
