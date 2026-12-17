@@ -30,3 +30,6 @@ Shorts: 41 vistas, 17 interesadas, 0 likes y 0 suscriptores netos; 68% se quedar
 
 ## Regla de checkpoint
 Guardar al terminar cada bloque material y antes de agotar contexto: rama/PR, archivos, evidencia de pruebas reales, pendientes, decisiones, próxima acción y dependencias. Commit pequeño, push y enlace verificable; si falla escritura, guardar parche o artefacto disponible y declarar bloqueo. No hacer commits de mero latido cuando nada cambió. No incluir secretos, capturas privadas ni binarios pesados en repo público. No sobrescribir trabajo ajeno; si cambió HEAD, reconciliar. Cada agente actualiza su PR/registro; quien consolide actualiza este checkpoint sin borrar otros avances.
+
+## Descomposición operativa
+81 microtareas identificadas en [MICROTASKS.md](MICROTASKS.md), commit 2cf76d3a48cfcb1c5763ea985c85de56d7d146e7. 39 delegables por prompt con herramientas, 32 requieren ejecución/acceso y 10 intervención humana. Grafo de dependencias validado. Siguiente: A01/A07, B01 y G03/G09 en paralelo según permisos. No se han ejecutado estas tareas en esta intervención.
