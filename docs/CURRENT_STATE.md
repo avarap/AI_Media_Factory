@@ -33,3 +33,6 @@ Guardar al terminar cada bloque material y antes de agotar contexto: rama/PR, ar
 
 ## Descomposición operativa
 81 microtareas identificadas en [MICROTASKS.md](MICROTASKS.md), commit 2cf76d3a48cfcb1c5763ea985c85de56d7d146e7. 39 delegables por prompt con herramientas, 32 requieren ejecución/acceso y 10 intervención humana. Grafo de dependencias validado. Siguiente: A01/A07, B01 y G03/G09 en paralelo según permisos. No se han ejecutado estas tareas en esta intervención.
+
+## Reconciliación de ramas — 17/12/2026
+PR #15 ya fusionada en main, commit 685a59e593388dab7971a27ddc1c162c7be24153. Su backlog aún registra pruebas de servicio pendientes: no inferir que pasaron por el merge. Conservar worker y test de main y ambas ampliaciones del backlog. Revalidar A01–A06 contra evidencia actual; A07 sigue pendiente de checks/fusión #16. No ejecutar de nuevo una fusión ya realizada. Plantilla de microtareas: docs/prompts/MICROTASK_TEMPLATE.md.
