@@ -95,3 +95,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 - [x] #5 H03/H05 y B01/B04, [prueba de Hermes en GEEKOM](docs/benchmarks/hermes-bootstrap.md). B02 parcial, B03 bloqueada. V02 continúa pendiente de piloto.
 - [x] #5 [Operador manual DRAFT](docs/MIF_LOCAL_AUTONOMY.md) probado en Linux con dos encargos. Pendiente H06/H09, persistencia en volumen y render privado autorizado.
+
+- [x] #5 Hermes con estado persistente y consumidor reutilizable n8n cada cinco minutos. [Operación y reversión](docs/MIF_LOCAL_AUTONOMY.md). Solo DRAFT editorial.
+- [ ] #5 Validar licencias B05/B06 y el contrato de salida real de voz antes del piloto de medios. Mantener publicación desactivada.

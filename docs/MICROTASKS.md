@@ -165,3 +165,7 @@ Validación del inventario: IDs únicos, referencias existentes y grafo acíclic
 
 H01 DONE para SSH y pruebas aisladas, H02/H03/H05/B01/B04 DONE en ese alcance. [Inventario y brief](benchmarks/hermes-bootstrap.md). B02 DOING (formulario confirmado en fuente, respuesta sin probar), B03 BLOCKED (servicio detenido). H07–H11 siguen sin ejecución. Sin permiso de despliegue.
 H05 ampliada con dos entradas JSON y seis pruebas Linux. H06/H09 pendientes, el bloqueo local por ID no cubre varios agentes. Ver [operador](MIF_LOCAL_AUTONOMY.md).
+
+### Actualización de operación 17/12 · #5
+
+B02 contrato confirmado por OpenAPI autenticado, pendiente validar límites y salida real. B03 Atlantis inventariado, GEEKOM bajo demanda. H03 checkout persistente. H05 DRAFT persistente por cron y entrada de tabla n8n. [Evidencia](MIF_LOCAL_AUTONOMY.md). No cerrar H06–H11 con esta prueba de consumidor único. No existe claim distribuido para desarrollo. Las tareas de medios y sus permisos siguen independientes.
