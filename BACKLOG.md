@@ -90,3 +90,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] V05: importar snapshot a PostgreSQL tras confirmar esquema, permisos e idempotencia; conservar ventanas de métricas y valores desconocidos.
 
 - [ ] Ejecutar [plan de 81 microtareas](docs/MICROTASKS.md) por dependencias y evidencia; usar sus IDs en PRs y checkpoints, reconciliar con tareas existentes en vez de duplicarlas.
+
+- [ ] P0 H01–H11: [arranque multiagente](docs/AGENT_BOOTSTRAP.md) con Codex y Hermes existentes; H12 ampliación opcional. 93 microtareas en [plan](docs/MICROTASKS.md). No declarar otros agentes activos sin evidencia.
