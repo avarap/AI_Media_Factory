@@ -77,3 +77,9 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 ## Muscle In Frames — sprint de crecimiento
 
 - [ ] P0 G01: producir paquete de referencia (Full Body 15 min + 4 Shorts originales) según [plan operativo G01–G10](docs/MIF_GROWTH_SPRINT.md). Mantener DRAFT hasta QA; siguientes acciones G03 HUD y G05 Shorts.
+
+## P0 — Shorts de alto impacto y autonomía local
+- [ ] V01: probar CORE, ANATOMY y HOOK según docs/MIF_VISUAL_DIRECTION.md y skills/shorts-virality/SKILL.md; objetivo aspiracional 100.000 vistas orgánicas en una pieza, calidad antes que volumen.
+- [ ] V02: comprobar contratos reales de Hermes, ComfyUI y VoiceStudio; ejecutar un Short privado reproducible según docs/MIF_LOCAL_AUTONOMY.md.
+- [ ] V03: generación por Estudio y n8n con API/cola única y configuración externa según docs/MIF_CONFIG_DRIVEN_PRODUCTION.md; comprobar idempotencia y QA. No desplegado.
+- [ ] V04: tres ciclos locales consecutivos y feedback medible sin intervención externa salvo revisión humana.
