@@ -21,3 +21,6 @@ Estas skills son instrucciones versionadas para agentes que tengan acceso al rep
 - `database-management`: esquema exclusivo y cola.
 - `production-monitoring`: trabajos, errores y artefactos.
 - `deployment`: Docker, actualizaciones y rollback.
+
+- `shorts-virality`: selección de ideas, ganchos, tres estilos y métricas de Shorts; leer antes de generar lotes.
+- Para producción local y configuración externa: docs/MIF_LOCAL_AUTONOMY.md y docs/MIF_CONFIG_DRIVEN_PRODUCTION.md.
