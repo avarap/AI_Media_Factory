@@ -7,3 +7,5 @@
 - Validar técnica de ejercicio, licencias y originalidad antes de aprobar un video.
 - Registrar pruebas reales, distinguir ejecución local, CI y GEEKOM. No inventar resultados.
 - No versionar videos pesados, credenciales ni música sin permiso.
+
+- Generación desde Estudio web y n8n mediante API/cola común. Externalizar prompts, guiones, perfiles, recetas, catálogos y parámetros a TXT/MD/JSON/CSV/YAML siempre que sea práctico; Python conserva lógica reutilizable y validaciones de seguridad. No hardcodear contenido editorial ni duplicar servicios. Ver docs/MIF_CONFIG_DRIVEN_PRODUCTION.md.
