@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from factory import db
+from factory.qa import evaluate_ready_gate
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -43,7 +44,22 @@ def execute(job):
             or result["file_sha256"] != digest
         ):
             raise ValueError("Invalid draft manifest")
+        # Renderer output is not trusted as human approval or license evidence.
+        captions = folder / "voice.srt"
+        captions_ok = False
+        if captions.is_file() and captions.stat().st_size:
+            with captions.open("rb") as src:
+                captions_ok = (
+                    hashlib.file_digest(src, "sha256").hexdigest()
+                    == result.get("captions_sha256")
+                )
+        qa = evaluate_ready_gate({
+            "sha256": digest,
+            "subtitles_present": captions_ok,
+            "provenance_manifest_present": True,
+        })
         return {
+            "qa_blockers": list(qa.blockers),
             "path": str(path.relative_to(ROOT)),
             "sha256": digest,
             "bytes": path.stat().st_size,
