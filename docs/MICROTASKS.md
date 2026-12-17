@@ -169,3 +169,4 @@ H05 ampliada con dos entradas JSON y seis pruebas Linux. H06/H09 pendientes, el 
 ### Actualización de operación 17/12 · #5
 
 B02 contrato confirmado por OpenAPI autenticado, pendiente validar límites y salida real. B03 Atlantis inventariado, GEEKOM bajo demanda. H03 checkout persistente. H05 DRAFT persistente por cron y entrada de tabla n8n. [Evidencia](MIF_LOCAL_AUTONOMY.md). No cerrar H06–H11 con esta prueba de consumidor único. No existe claim distribuido para desarrollo. Las tareas de medios y sus permisos siguen independientes.
+17/12 #5. [Piloto de pared](benchmarks/hermes-wall.md). B07 prueba interna ES completada, sin licencia comercial acreditada para OmniVoice. B05 comercial bloqueada para esos pesos. Variante privada con Kokoro y revisión humana pendiente. No cerrar A1–A4.
