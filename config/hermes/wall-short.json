@@ -1,0 +1,25 @@
+{
+  "source": "MIF-pilot-001",
+  "exercise": "wall",
+  "fps": 24, "duration": 20,
+  "brand": "MUSCLE IN FRAMES",
+  "voice": "ef_dora", "lang": "es", "speed": 1.03,
+  "beats": {"Uno.": 523, "Dos.": 659, "Tres.": 784},
+  "phases": ["ACÉRCATE", "EMPUJA"],
+  "scenes": [
+    [0, 4, "01", "Ritmo natural", 2],
+    [4, 12, "02", "Baja en tres", 3],
+    [12, 20, "03", "Ahora tú", 3]
+  ],
+  "speech": [
+    [0, "$hook"],
+    [2, "Flexión de pared."],
+    [4, "Acércate en tres segundos."],
+    [7, "Empuja y vuelve."],
+    [8.6, "Mueve el cuerpo en bloque."],
+    [12, "Uno."], [13, "Dos."], [14, "Tres."], [15, "Empuja."],
+    [16, "¿Con qué ritmo tienes más control?"]
+  ],
+  "title": "¿Ritmo lento o rápido? Prueba la flexión de pared #Shorts",
+  "description": "Dos ritmos para una flexión de pared. Fíjate en el tiempo de bajada y compara el control.\n\nAnimación original de Muscle In Frames · Voz sintética en español con Kokoro-82M (Apache 2.0)."
+}

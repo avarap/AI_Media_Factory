@@ -98,3 +98,4 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 - [x] #5 Hermes con estado persistente y consumidor reutilizable n8n cada cinco minutos. [Operación y reversión](docs/MIF_LOCAL_AUTONOMY.md). Solo DRAFT editorial.
 - [ ] #5 Validar licencias B05/B06 y el contrato de salida real de voz antes del piloto de medios. Mantener publicación desactivada.
+- [x] #5 [Piloto audiovisual de pared](docs/benchmarks/hermes-wall.md) privado con prueba VoiceStudio, render y QA. Sigue pendiente automatizar el arranque del worker mediante la cola común y validar técnica antes de difusión.

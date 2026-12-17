@@ -1,0 +1,296 @@
+{
+  "name": "MIF · Rama manual de render",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Piloto manual · preparar worker antes",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "name": "VoiceStudio · contrato",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "parameters": {
+        "method": "GET",
+        "url": "http://geekom-voicestudio:3900/openapi.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "position": [
+        260,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "__HEADER_AUTH_ID__",
+          "name": "VoiceStudio Header Auth"
+        }
+      }
+    },
+    {
+      "name": "Verificar síntesis disponible",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const spec=$input.first().json; if(!spec.paths?.['/generate']?.post) throw Error('POST /generate missing'); return [{json:{contract:true,version:spec.info.version}}];"
+      },
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "name": "Leer borrador",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/data/shorts/__JOB_DIR__/draft.json",
+        "options": {}
+      },
+      "position": [
+        780,
+        300
+      ]
+    },
+    {
+      "name": "Preparar prueba local",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const d=JSON.parse((await this.helpers.getBinaryDataBuffer(0,'data')).toString()); if(d.status!=='DRAFT'||!d.hook||!d.timeline?.title) throw Error('Borrador no válido'); return [{json:{text:d.hook+' '+d.timeline.title+'.',id:d.id}}];"
+      },
+      "position": [
+        1040,
+        300
+      ]
+    },
+    {
+      "name": "Sintetizar prueba local",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "parameters": {
+        "method": "POST",
+        "url": "http://geekom-voicestudio:3900/generate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "name": "language",
+              "value": "Spanish"
+            },
+            {
+              "name": "seed",
+              "value": "1729"
+            },
+            {
+              "name": "num_step",
+              "value": "16"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 240000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "position": [
+        1300,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "__HEADER_AUTH_ID__",
+          "name": "VoiceStudio Header Auth"
+        }
+      }
+    },
+    {
+      "name": "Entregar WAV local",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "write",
+        "fileName": "/data/shorts/__JOB_DIR__/test.wav",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "position": [
+        1560,
+        300
+      ]
+    },
+    {
+      "name": "Esperar render",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 45,
+        "unit": "seconds"
+      },
+      "position": [
+        1820,
+        300
+      ]
+    },
+    {
+      "name": "Leer control",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/data/shorts/__JOB_DIR__/qa.json",
+        "options": {}
+      },
+      "position": [
+        2080,
+        300
+      ]
+    },
+    {
+      "name": "Validar vídeo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const q=JSON.parse((await this.helpers.getBinaryDataBuffer(0,'data')).toString());if(q.source!==$('Preparar prueba local').first().json.id || q.status!=='DRAFT'||q.duration*24!==q.frames||q.voice!=='ef_dora'||!(/^[a-f0-9]{64}$/).test(q.sha256)||Date.now()-q.generated>90000) throw Error('Revisar render');return [{json:q}];"
+      },
+      "position": [
+        2340,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Piloto manual · preparar worker antes": {
+      "main": [
+        [
+          {
+            "node": "VoiceStudio · contrato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VoiceStudio · contrato": {
+      "main": [
+        [
+          {
+            "node": "Verificar síntesis disponible",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar síntesis disponible": {
+      "main": [
+        [
+          {
+            "node": "Leer borrador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer borrador": {
+      "main": [
+        [
+          {
+            "node": "Preparar prueba local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar prueba local": {
+      "main": [
+        [
+          {
+            "node": "Sintetizar prueba local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sintetizar prueba local": {
+      "main": [
+        [
+          {
+            "node": "Entregar WAV local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entregar WAV local": {
+      "main": [
+        [
+          {
+            "node": "Esperar render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar render": {
+      "main": [
+        [
+          {
+            "node": "Leer control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer control": {
+      "main": [
+        [
+          {
+            "node": "Validar vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
