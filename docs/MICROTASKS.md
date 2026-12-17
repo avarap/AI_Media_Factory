@@ -160,3 +160,7 @@ Estados: TODO, DOING, BLOCKED, DONE, NA (justificar con evidencia). Una dependen
 4. Feedback reproducible y autonomía demostrada (G12). Los 100.000 views son aspiración, no condición técnica ni promesa.
 
 Validación del inventario: IDs únicos, referencias existentes y grafo acíclico comprobados al generarlo. No se ejecutaron tareas técnicas, renders o despliegues en esta intervención. Actualizar estados con evidencia y revisar dependencias después de merges concurrentes.
+
+### Evidencia 17/12 · issue #5
+
+H01 DONE para SSH y pruebas aisladas, H02/H03/H05/B01/B04 DONE en ese alcance. [Inventario y brief](benchmarks/hermes-bootstrap.md). B02 DOING (formulario confirmado en fuente, respuesta sin probar), B03 BLOCKED (servicio detenido). H07–H11 siguen sin ejecución. Sin permiso de despliegue.
