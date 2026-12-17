@@ -164,3 +164,4 @@ Validación del inventario: IDs únicos, referencias existentes y grafo acíclic
 ### Evidencia 17/12 · issue #5
 
 H01 DONE para SSH y pruebas aisladas, H02/H03/H05/B01/B04 DONE en ese alcance. [Inventario y brief](benchmarks/hermes-bootstrap.md). B02 DOING (formulario confirmado en fuente, respuesta sin probar), B03 BLOCKED (servicio detenido). H07–H11 siguen sin ejecución. Sin permiso de despliegue.
+H05 ampliada con dos entradas JSON y seis pruebas Linux. H06/H09 pendientes, el bloqueo local por ID no cubre varios agentes. Ver [operador](MIF_LOCAL_AUTONOMY.md).

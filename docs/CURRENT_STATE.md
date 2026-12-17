@@ -43,3 +43,4 @@ PR #16 fusionada en main, commit 1718021b8aabcccf7d70fdfa325e00c8f4b7812c (A07 c
 ## GEEKOM · 17/12/2026 · codex/hermes-draft
 
 Base 3826c38, #5. [Resultados H03/H05](benchmarks/hermes-bootstrap.md). Clon anónimo temporal, Hermes Python + Gemma generaron JSON DRAFT. CLI aislada bloqueada por profile_mismatch. API accesible desde Hermes/n8n. VoiceStudio exige autenticación y ComfyUI está detenido. Siguiente paso: validar reanudación del operador aislado. Sin activación 24/7.
+Seguimiento #5. factory/hermes_draft.py, factory/hermes_infer.py y config/hermes probados en clon temporal. Seis pruebas Linux correctas, una en Windows y cinco omitidas allí. Short y Routine en DRAFT al primer intento, relectura idéntica, timeline de 440 s. [Procedimiento](MIF_LOCAL_AUTONOMY.md). Siguiente acción H06, revisar claim y expiración existentes antes de H09. Requiere autorización para persistencia, programación y prueba de render. Sin cambios en producción.

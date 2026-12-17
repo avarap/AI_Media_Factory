@@ -1,0 +1,3 @@
+Devuelve solo un objeto JSON sin markdown con exactamente dos campos de texto en español.
+"hook" será una pregunta visual de hasta cinco palabras sobre el ritmo del ejercicio.
+"hypothesis" explicará cómo medir la retención de audiencia. No prometas resultados, no diagnostiques ni des instrucciones médicas. El resultado es un borrador editorial.
