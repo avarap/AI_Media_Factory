@@ -1,0 +1,146 @@
+{
+  "id": "mif-short-curl-v5-001",
+  "style": "ANATOMY",
+  "format": "Short",
+  "exercise": "curl",
+  "character": "male_v5_54bones",
+  "duration": 20,
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "brand": "MUSCLE IN FRAMES",
+  "show_intro_logo": false,
+  "hypothesis": "Un gancho visual en 0-2 s con zoom sobre el bíceps activo en 3D semirrealista V5 y contraste claro de tempo excéntrico elevará retención (eligieron ver vs deslizar) frente a clay V3.",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "model_file": "kokoro-v1.0.onnx",
+    "voices_file": "voices-v1.0.bin",
+    "voice": "em_alex",
+    "fallback_voice": "ef_dora",
+    "lang": "es",
+    "speed": 1.06
+  },
+  "music": {
+    "enabled": true,
+    "file": "Cipher.mp3",
+    "title": "Cipher — Kevin MacLeod (incompetech.com)",
+    "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "volume": 0.085
+  },
+  "palette": {
+    "ink": "#0f232b",
+    "panel": "#102832",
+    "ivory": "#f7f5eb",
+    "orange": "#ff6a28",
+    "mint": "#78ebc0",
+    "muted": "#314c54"
+  },
+  "framing": {
+    "scale": 1.0,
+    "y_offset": 0
+  },
+  "hook": {
+    "start": 0.0,
+    "end": 2.2,
+    "title": "¿SUBES BIEN EL CURL?",
+    "badge": "ANATOMÍA · BÍCEPS",
+    "zoom": 1.0,
+    "focus_y": 0.42
+  },
+  "choreography": {
+    "bad_pose": {
+      "arm_tuck_deg": -6.5,
+      "arm_rot_y_deg": 10.0,
+      "arm_swing_fwd_deg": -34.0,
+      "arm_swing_back_deg": 12.0,
+      "spine1_back_deg": -8.5,
+      "spine2_back_deg": -4.5,
+      "spine1_fwd_deg": 5.0,
+      "bicep_glow_max": 0.30
+    },
+    "good_pose": {
+      "arm_tuck_deg": 11.0,
+      "arm_rot_y_bot_deg": 12.0,
+      "arm_rot_y_top_deg": 6.0,
+      "arm_swing_z_deg": 3.5,
+      "fore_sup_bot_deg": -2.0,
+      "fore_sup_top_deg": 24.0,
+      "tw_sup_bot_deg": -6.0,
+      "tw_sup_top_deg": 56.0,
+      "hand_sup_bot_deg": -2.0,
+      "hand_sup_top_deg": 20.0,
+      "bicep_glow_rest": 0.16,
+      "bicep_glow_max": 1.95
+    }
+  },
+  "sections": [
+    {
+      "start": 0.0,
+      "end": 2.6,
+      "headline": "¿SUBES BIEN EL CURL?",
+      "tag": "ERROR COMÚN",
+      "accent": "orange",
+      "phase": "ERROR · SUBE CON IMPULSO"
+    },
+    {
+      "start": 2.6,
+      "end": 6.8,
+      "headline": "NO SUELTES EL PESO",
+      "tag": "PIERDES ESTÍMULO",
+      "accent": "orange",
+      "phase": "ERROR · CODO SEPARADO Y CAÍDA"
+    },
+    {
+      "start": 6.8,
+      "end": 10.8,
+      "headline": "CODO FIJO AL COSTADO",
+      "tag": "CORRECCIÓN",
+      "accent": "mint",
+      "phase": "PEGA EL CODO · GIRA MUÑECA"
+    },
+    {
+      "start": 10.8,
+      "end": 15.2,
+      "headline": "BAJA EN 2 SEGUNDOS",
+      "tag": "MÁXIMA TENSIÓN",
+      "accent": "orange",
+      "phase": "PAUSA ARRIBA · EXCÉNTRICA LENTA"
+    },
+    {
+      "start": 15.2,
+      "end": 20.0,
+      "headline": "MENOS PESO, MÁS CONTROL",
+      "tag": "BÍCEPS ACTIVO",
+      "accent": "mint",
+      "phase": "TÉCNICA LIMPIA · PRUÉBALO HOY"
+    }
+  ],
+  "speech": [
+    {
+      "start": 0.15,
+      "text": "¿Subes rápido y dejas caer la mancuerna?"
+    },
+    {
+      "start": 2.85,
+      "text": "Si bajas sin control, pierdes la mitad del trabajo del bíceps."
+    },
+    {
+      "start": 6.95,
+      "text": "Pega el codo al costado y gira la muñeca al subir."
+    },
+    {
+      "start": 11.00,
+      "text": "Aguanta un instante arriba y baja despacio en dos segundos."
+    },
+    {
+      "start": 15.65,
+      "text": "Menos impulso y más control. Así trabaja de verdad tu bíceps."
+    }
+  ],
+  "seo": {
+    "title": "¿Haces bien el curl de bíceps? El error de la bajada #Shorts",
+    "description": "Si bajas la mancuerna demasiado rápido en el curl de bíceps pierdes gran parte del estímulo. Mantén el codo fijo al costado, gira la muñeca al subir y controla la fase excéntrica en 2 segundos.",
+    "hashtags": ["#CurlDeBiceps", "#Biceps", "#TecnicaFitness", "#MuscleInFrames", "#Shorts"],
+    "safety_note": "Adapta el peso a tu nivel y detente si notas dolor articular o molestia. Resaltado muscular ilustrativo; contenido informativo."
+  }
+}
