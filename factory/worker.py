@@ -19,6 +19,33 @@ RENDER = (
 
 
 def execute(job):
+    if job["kind"] == "localize_audio":
+        from factory.localization import LocalizationRecipe, source_files
+
+        recipe = LocalizationRecipe.model_validate(job["recipe"])
+        files = source_files(recipe.source_id)
+        folder = ROOT / str(job["id"]) / str(job["lease_token"])
+        folder.parent.mkdir(parents=True, exist_ok=True)
+        plan = recipe.plan.model_dump()
+        # Run in a child with the existing lease bound; input is JSON, never shell.
+        env = {k: v for k, v in os.environ.items()
+               if k not in ("DATABASE_URL", "AMF_API_TOKEN")}
+        args = [sys.executable, "-m", "longform.localize_package",
+                "--plan", "/dev/stdin", "--library", "/library",
+                "--voice", recipe.voice, "--out", str(folder)]
+        for key, path in files.items():
+            args.extend(["--" + key.replace("_", "-"), str(path)])
+        subprocess.run(args, input=json.dumps(plan).encode(), timeout=1050,
+                       env=env, check=True)
+        result = json.loads((folder / "manifest.json").read_text())
+        final = folder / "audio.en.m4a"
+        with final.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        if result["state"] != "DRAFT" or result["publishable"] is not False or result["file_sha256"] != digest:
+            raise ValueError("Invalid localized audio manifest")
+        return {"path": str(final.relative_to(ROOT)), "sha256": digest,
+                "bytes": final.stat().st_size, "editorial_state": "DRAFT",
+                "publishable": False, "qa_blockers": result["qa_blockers"]}
     if job["kind"] in ("workout_fullbody", "workout_hombros", "workout_custom"):
         recipe = job["kind"].removeprefix("workout_")
         folder = ROOT / str(job["id"]) / str(job["lease_token"])
@@ -126,3 +153,4 @@ def run():
 
 if __name__ == "__main__":
     run()
+

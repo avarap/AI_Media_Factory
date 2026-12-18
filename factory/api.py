@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from factory import catalog, db, screening, references
 from factory.gallery import gallery
 from factory.routines import Routine
+from factory.localization import LocalizationRecipe
 
 app = FastAPI(title="AMF internal API", docs_url=None, redoc_url=None, openapi_url=None)
 ROOT = Path(os.environ.get("AMF_OUTPUT_DIR", "/app/out")).resolve()
@@ -153,6 +154,19 @@ def custom(request: StudioRequest):
     return public(row)
 
 
+class LocalizationRequest(DemoRequest):
+    recipe: LocalizationRecipe
+
+
+@app.post("/v1/jobs/localize-audio", dependencies=[Depends(authorize)], status_code=202)
+def localize_audio(request: LocalizationRequest):
+    recipe = request.recipe.model_dump()
+    row = db.enqueue(request.idempotency_key, "localize_audio", recipe)
+    if row["kind"] != "localize_audio" or row["recipe"] != recipe:
+        raise HTTPException(409, "Key already used for a different recipe")
+    return public(row)
+
+
 @app.post("/v1/jobs/render-demo", dependencies=[Depends(authorize)], status_code=202)
 def enqueue(request: DemoRequest):
     row = db.enqueue(request.idempotency_key)
@@ -260,3 +274,4 @@ def screening_review(clip_id: str, request: ScreeningReviewRequest):
     if result is None:
         raise HTTPException(404, "Clip not found")
     return result
+
