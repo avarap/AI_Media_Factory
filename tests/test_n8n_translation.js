@@ -9,9 +9,10 @@ function run(wf,name,inputs,previous={}){
  const code=wf.nodes.find(n=>n.name===name).parameters.jsCode;
  const items=inputs.map(json=>({json}));
  const input={first:()=>items[0],all:()=>items};
- const ref=name=>({first:()=>previous[name][0],all:()=>previous[name]});
+ const ref=name=>({first:()=>name==="Configuración"&&!previous[name]?{json:configDefaults(wf)}:previous[name][0],all:()=>previous[name]});
  return new Function("$input","$",code)(input,ref);
 }
+const configDefaults=wf=>Object.fromEntries(wf.nodes.find(n=>n.name==="Configuración").parameters.assignments.assignments.map(x=>[x.name,x.value]));
 const response=obj=>({done:true,done_reason:"stop",response:JSON.stringify(obj)});
 test("both workflows inactive, manual and local only",()=>{
  for(const w of [meta,srt]){
@@ -48,4 +49,34 @@ test("SRT chunks and fails on duplicate cue IDs",()=>{
  const responses=items.map(x=>response({cues:x.json.cues.map(c=>({id:c.id,text:"Hello"}))}));
  assert.equal(JSON.parse(run(srt,"Validar y reconstruir SRT",responses,{"Preparar lotes":items})[1].json.content).cues.length,11);
  assert.throws(()=>run(srt,"Validar y reconstruir SRT",[responses[0],responses[0]],{"Preparar lotes":items}),/duplicate/);
+});
+
+test("SRT strictly serializes requests and validates only after done",()=>{
+ const loop="Traducir lote a lote";
+ const node=srt.nodes.find(n=>n.name===loop);
+ assert.equal(node.type,"n8n-nodes-base.splitInBatches"); assert.equal(node.typeVersion,3);
+ assert.equal(node.parameters.batchSize,1); assert.ok(!node.parameters.options.reset);
+ const dest=(name)=>srt.connections[name].main.map(output=>output.map(e=>e.node));
+ assert.deepEqual(dest("Preparar lotes"),[[loop]]);
+ assert.deepEqual(dest(loop),[["Validar y reconstruir SRT"],["Ollama local"]]);
+ assert.deepEqual(dest("Ollama local"),[[loop]]);
+ const http=srt.nodes.find(n=>n.name==="Ollama local");
+ assert.equal(http.parameters.options.timeout,"={{ $json.timeout_ms }}"); assert.ok(!http.parameters.options.batching);
+});
+
+test("config node controls model, batch size, sampling and timeout",()=>{
+ const config=configDefaults(srt);assert.equal(config.model,"qwen3.5:9b");
+ const dest=name=>srt.connections[name].main[0].map(e=>e.node);
+ assert.deepEqual(dest("Inicio manual"),["Configuración"]);assert.deepEqual(dest("Configuración"),["Datos del vídeo"]);
+ const override={...config,model:"qwen3:4b-instruct",batch_size:1,temperature:0.2,num_ctx:8192,num_predict:512,timeout_ms:90000};
+ const batches=run(srt,"Preparar lotes",[source],{"Configuración":[{json:override}]});
+ assert.equal(batches.length,2);assert.equal(batches[1].json.batch_id,2);assert.equal(batches[0].json.timeout_ms,90000);
+ assert.equal(batches[0].json.request.model,"qwen3:4b-instruct");assert.deepEqual(batches[0].json.request.options,{temperature:0.2,num_ctx:8192,num_predict:512});
+ for(const invalid of [{batch_size:0},{model:"unknown-cloud"},{timeout_ms:-1},{num_predict:99999},{temperature:NaN}]){
+  assert.throws(()=>run(srt,"Preparar lotes",[source],{"Configuración":[{json:{...config,...invalid}}]}),/Invalid config/);
+ }
+});
+test("truncated response reports exact batch, keeps validation strict",()=>{
+ const items=run(srt,"Preparar lotes",[source]);
+ assert.throws(()=>run(srt,"Validar y reconstruir SRT",[{done:true,done_reason:"length",response:"{"}],{"Preparar lotes":items}),/Incomplete Ollama response.*1.*length/);
 });
