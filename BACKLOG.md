@@ -128,3 +128,7 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] P0 #6: Probar corrección automática de duración y QA compartida en cola aislada con fuente real; revisión auditiva y derechos v3 antes de sustituir pista. No desplegar ni activar automáticamente.
 
 - [ ] V03/H06/H09: lote n8n de seis WFs 04–09, revisión paralela sin sobrescribir y piloto OAuth de investigación YouTube solo lectura; validar importación real y credencial local, sin activar ni retirar flujos anteriores. Ver infra/n8n/README.md.
+
+- [x] V03/H06/H09: importación real revisión 20261218-r2 en GEEKOM, CLI 2.49.9; 6 nuevos inactivos, 49 anteriores sin cambios, backup privado (terminal Toni, PR #43).
+- [ ] V03/H06/H09: prueba manual OAuth WF 09 y credenciales, mover lote y validar traducción antes de archivar versiones previas. Mantener WF 08 sin encolar hasta comprobar API/worker.
+- [ ] G05/G03: piloto de microrretos CTA para todas las edades, HUD moderno minimalista, sin introducir una segmentación por edad. Reutilizar animaciones aprobadas y revisión humana; no publicar automáticamente.
