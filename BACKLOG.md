@@ -126,3 +126,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 - [x] P0 #6: QA técnica real del M4A inglés v3 en GEEKOM: 900/900 s, -15.9 LUFS, -3.7 dBTP, sin fallos. [Evidencia](docs/MIF_AUDIO_QUEUE_PILOT.md). No equivale a aprobación editorial.
 - [ ] P0 #6: Probar corrección automática de duración y QA compartida en cola aislada con fuente real; revisión auditiva y derechos v3 antes de sustituir pista. No desplegar ni activar automáticamente.
+
+- [ ] V03/H06/H09: lote n8n de seis WFs 04–09, revisión paralela sin sobrescribir y piloto OAuth de investigación YouTube solo lectura; validar importación real y credencial local, sin activar ni retirar flujos anteriores. Ver infra/n8n/README.md.
