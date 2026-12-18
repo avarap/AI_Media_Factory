@@ -49,3 +49,7 @@ El [generador de Hombros y Full Body](docs/LONGFORM.md) usa las placas V3 ya ren
 Abrir [el ensayo de tiempos](channels/MuscleInFrames/routines/preview.html) en un navegador local. Incluye siete borradores, dos vueltas de cuatro bloques y selector de material. Jueves y domingo son sin carga en ambos modos. El ensayo carece de animaciones y audio. Validar las transiciones, el equipo disponible y la técnica antes de grabar.
 
     node --test channels/MuscleInFrames/routines/week.test.js
+
+## Operación cotidiana y crecimiento
+- [Paso a paso Hermes y n8n](docs/HERMES_USER_GUIDE.md): usar el consumidor de borradores existente, revisión y handoff a Estudio/cola.
+- [Plan de crecimiento vigente](docs/MIF_GROWTH_SPRINT.md): calendario condicionado a QA, métricas orgánicas frente a promociones y YPP; sin gasto ni publicación automáticos.
