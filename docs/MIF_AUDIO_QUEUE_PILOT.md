@@ -15,3 +15,6 @@ Toni probó n8n 2.49.9 (cuatro workflows importados y movidos), qwen3.5:9b en 12
 4. Ejecutar piloto desde WF, comprobar audio, escuchar y revisar manualmente. Exportar M4A por ruta resultante, conservar manifiesto. No publicar desde n8n.
 
 Pruebas de esta rama: Python con TTS simulado y FFmpeg real sobre pistas sintéticas (no Kokoro real), validación del contrato Pydantic y Node para grafo/confirmación. Sin conexión real a DB, n8n ni GEEKOM, sin migración aplicada. Mantener PR DRAFT.
+
+## Corrección de señales (18/12/2026)
+El inventario real reveló dos stems distintos (`timer.wav` y `chimes.wav`). Los mezcladores de Desde cero y Enero usan `timer.wav` como pista de efectos final. El registro del piloto apunta ahora a `timer.wav` (la clave interna `chimes` se conserva por compatibilidad). La mezcla inglesa manual anterior usó `chimes.wav`; regenerar desde la misma voz con `timer.wav` y revisar sincronía antes de sustituir en Studio. No se ha comprobado el montaje de las ediciones Reto-21 ni se ha desplegado esta corrección.
