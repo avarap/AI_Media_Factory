@@ -28,8 +28,8 @@ Desde la raíz del repo, una vez incorporado el cambio, seleccionar el MP4 origi
 ```bash
 ROOT=/srv/projects/ai-media-factory
 JOB="$ROOT/filebrowser/MuscleInFrames/Entrenamientos/Desde-cero/full"
-# Ajustar VIDEO al nombre real del MP4 original.
-VIDEO="$JOB/desde-cero-full.mp4"
+# Nombre real del MP4 original confirmado por Toni.
+VIDEO="$JOB/full.mp4"
 python3 -m channels.MuscleInFrames.longform.localize_qa \
   --video "$VIDEO" --audio "$JOB/desde-cero-full.en.v2.m4a"
 ```
@@ -37,3 +37,10 @@ python3 -m channels.MuscleInFrames.longform.localize_qa \
 Solo lectura, sin NumPy/Kokoro ni re-render. Compara los streams reales (duración y origen, tolerancia <0.1 s), exige AAC estéreo/48 kHz, mide LUFS y pico real, decodifica AAC y calcula SHA-256. Salida JSON, código 1 si no supera QA; errores de lectura/decodificación también fallan. DRAFT incluso con `technical_pass: true`; revisar voz, sincronización y pitidos, inicio/final y derechos antes de sustituir pista. No recortar automáticamente si falla: comprobar primero la última frase y el MP4 real. El paquete de cola ahora exige que el plan concuerde con el stream de vídeo y no solo con la duración de los stems; conserva tolerancia separada para música/timer.
 
 Pruebas aisladas: 8/8 Python (incluido FFmpeg 7.1.6 real con audio y vídeo sintéticos, TTS simulado para el paquete) y 9/9 Node (WF 04/05/08, sin servicios reales). No se ha medido el M4A de GEEKOM ni desplegado la cola.
+
+## QA real v3 y corrección de duración (18/12/2026)
+GEEKOM v3: video `full.mp4` 900.000 s, AAC 900.000 s, delta 0.000 s, starts 0, AAC 48 kHz stereo, -15.9 LUFS, -3.7 dBTP, technical_pass true, sin fallos técnicos. SHA-256 audio `187410c1d729f8d8562be358f926664dd38328b5aca791089fec3560ea8ceb80`; vídeo `39806eb29d37e3645207e1c58b91884baaddf301f9c747a5ec41cd898a480f78`. El último segundo de voz anterior midió -91 dB (volumedetect); v3 remezclada desde WAV originales +6.8 dB, limitador, 900 s, 19.07 s. Revisión humana, derechos y sincronía de stems pendientes.
+
+La duración real del stream de vídeo es canónica. El paquete permite corregir un exceso declarado de hasta 1.1 s (o redondeo inferior de <0.1 s), no admite otras diferencias, y valida todos los cues originales contra el tiempo real antes de sintetizar. No recorta TTS: si una frase excede su ventana se rechaza. El manifiesto registra duración solicitada, referencia y ajuste; el AAC final reutiliza el QA de la CLI (formato, timing, LUFS, pico, decodificación, hashes). El worker conserva su mezcla en dos pasadas y procesamiento de voz, no se afirma identidad con la mezcla manual v3.
+
+Pruebas: 8/8 Python en scratch, FFmpeg 7.1.6 real con medios sintéticos y TTS simulado; corrección 5→4 s, rechazo 3/6 s, cue fuera del vídeo y síntesis demasiado larga. No se ha ejecutado el worker en GEEKOM ni cambiado n8n. Siguiente: escuchar v3 con el vídeo original y validar derechos; probar cola aislada antes de conectar WF 05→08.
