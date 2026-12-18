@@ -44,22 +44,17 @@ def compile_routine(r):
         t += seconds
 
     count = len(r.moves)
-    say(1, "Vamos a entrenar a tu ritmo. Primero, revisa los movimientos de hoy.")
-    say(
-        10,
-        "Si aparecen dos opciones, puedes seguir sin peso o usar mancuernas ligeras.",
-    )
-    say(20, "Prepara tu espacio. Si notas dolor o mareo, detente.")
+    # Keep the existing duration contract, but replace the 30-second preview
+    # montage with active warm-up from frame zero. No new equipment is required
+    # for the opening; preparation for each move remains before its work block.
     catalog = approved_moves()
-    unique = list(dict.fromkeys(r.moves))
-    # Use even durations so each display ends on a frame boundary.
-    for i, m in enumerate(unique):
-        secs = 2 * ((i + 1) * 15 // len(unique) - i * 15 // len(unique))
-        block(m, secs, "HOY   /   " + catalog[m]["name"].upper())
-    say(0, "Empezamos sin peso. Camina suavemente en el sitio.")
+    say(0, "Camina suavemente en el sitio. Vamos a tu ritmo.")
+    say(10, "Deja espacio libre. Si notas dolor o mareo, detente.")
+    say(22, "Si aparecen dos opciones, puedes seguir sin peso.")
     say(45, "Deja que los brazos acompañen el paso.")
     say(98, "Mantén un ritmo que te permita hablar cómodamente.")
-    block("walk", 120, "CALENTAMIENTO")
+    say(135, "Ve reduciendo el paso.")
+    block("walk", 150, "CALENTAMIENTO")
     say(0, "Detén la marcha. Dibuja círculos pequeños con los hombros.")
     say(30, "Cambia de sentido y relaja el cuello.")
     block("roll", 60, "MOVILIDAD")
@@ -114,3 +109,4 @@ def compile_routine(r):
         "music": r.music,
         "custom": True,
     }
+

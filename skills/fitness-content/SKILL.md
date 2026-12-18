@@ -12,3 +12,6 @@ description: Diseñar contenido fitness original, guiones y rutinas para Shorts 
 - Crear variantes solo cuando cambie el objetivo, el nivel o la propuesta educativa; no duplicar contenido con cambios cosméticos.
 
 Entregable: guion, timeline con segundos, instrucciones visuales y cues, plan de revisión.
+
+
+- En nuevos largos MIF, movimiento o calentamiento activo antes de 10 s; dar instrucciones de preparación y seguridad durante el movimiento seguro. Priorizar cuerpo completo sin material; verificar que el vídeo no contradiga título ni miniatura. Títulos en español y beneficio claro en miniatura (hasta cinco palabras).

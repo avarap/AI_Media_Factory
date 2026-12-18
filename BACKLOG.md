@@ -1,3 +1,14 @@
+# Prioridad vigente — crecimiento MIF (18/12/2026)
+
+Prevalece sobre prioridades antiguas de expansión/localización; no reabre PRs fusionadas. Conserva histórico.
+
+- [x] G01/G05/G08: snapshot de feedback aportado por Toni, política y briefs DRAFT validables; inicio activo en generador Estudio. Pruebas focalizadas realizadas en scratch. No render real.
+- [ ] P0 G01: generar un nuevo largo de cuerpo completo sin material; catálogo y técnica revisados, inicio activo <10 s, título español y miniatura con beneficio real. Verificar primer movimiento en render, duración y voz. No alterar video publicado.
+- [ ] P0 G05: producir Short error/correcto original; respuesta visual <5 s, confirmar en vídeo y audio; adaptar coreografía o seleccionar placas reales, no adelantar solo rótulo.
+- [ ] P0 G01/G07: revisar miniaturas legibles en móvil/TV, correspondencia con vídeo y seguridad/licencias.
+- [ ] P1 G08: recoger CTR, retención 9/63 s, Short 5 s y vistas interesadas a 24/72/168 h, muestra y fuente cuando disponibles. Comparar pieza y tráfico equivalentes, no atribuir causalidad.
+- [ ] P2: localización y nuevos nichos; preservar trabajo previo, salvo errores críticos o dependencia P0.
+
 # Sprint inicial — 2026-12-14
 
 - [x] Desde cero. Generar el Full Body de 15 minutos y cuatro Shorts con dos ángulos y narración ampliada.
@@ -126,3 +137,4 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 - [x] P0 #6: QA técnica real del M4A inglés v3 en GEEKOM: 900/900 s, -15.9 LUFS, -3.7 dBTP, sin fallos. [Evidencia](docs/MIF_AUDIO_QUEUE_PILOT.md). No equivale a aprobación editorial.
 - [ ] P0 #6: Probar corrección automática de duración y QA compartida en cola aislada con fuente real; revisión auditiva y derechos v3 antes de sustituir pista. No desplegar ni activar automáticamente.
+

@@ -1,0 +1,42 @@
+{
+  "source": "Resumen de YouTube Studio aportado por Toni el 18/12/2026; no verificado por API",
+  "observed_date": "2026-12-18",
+  "sample_size": null,
+  "window": null,
+  "traffic_source": null,
+  "channel": {
+    "ctr_percent": 2.12
+  },
+  "videos": [
+    {
+      "video_id": "gWZ8IvLkKTw",
+      "format": "long",
+      "ctr_percent": 2.9,
+      "retention": [
+        {
+          "seconds": 9,
+          "percent": 69
+        },
+        {
+          "seconds": 63,
+          "percent": 23
+        }
+      ],
+      "first_round_seconds": 120
+    },
+    {
+      "video_id": "QSflAuKlNHM",
+      "format": "long",
+      "ctr_percent": 2.0
+    },
+    {
+      "video_id": "L88fjJ-SXh0",
+      "format": "short",
+      "chose_to_view_percent": 75,
+      "retention_drop_at_seconds": 5,
+      "retention_before_percent": 106.5,
+      "retention_after_percent": 67.4
+    }
+  ],
+  "notes": "No inferir causalidad ni origen orgánico. Retención puede superar 100% por repeticiones."
+}
