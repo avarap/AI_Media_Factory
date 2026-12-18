@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict
 from factory.qa import evaluate_ready_gate
 
 ROOT = Path(__file__).resolve().parents[1]
-Template = Literal["wall-cta-v1"]
+Template = Literal["wall-cta-v1", "wall-checks-v2"]
 
 
 class ShortSelection(BaseModel):
@@ -34,9 +34,10 @@ def snapshot(selection: ShortSelection) -> dict:
 
 
 def templates():
-    r = snapshot(ShortSelection(template_id="wall-cta-v1"))
+    from typing import get_args
+    profiles = [snapshot(ShortSelection(template_id=k)) for k in get_args(Template)]
     return [{"template_id": r["template_id"], "title": r["title"],
-             "hud": r["hud"], "duration": r["config"]["duration"]}]
+             "hud": r["hud"], "duration": r["config"]["duration"]} for r in profiles]
 
 
 def sha(path):
