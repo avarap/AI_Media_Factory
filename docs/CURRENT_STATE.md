@@ -69,3 +69,6 @@ Export privado analizado estáticamente: 45 workflows (39 MIF; 1 activo), 19 sub
 
 ## 18/12 — piloto de localización MIF
 Dos WFs parametrizados de traducción de metadata y SRT/guion en Ollama local, y CLI de narración inglesa Kokoro. 4/4 pruebas Node con respuestas simuladas y 2/2 Python con TTS simulado pasaron en scratch. No se probó importación, Ollama/Kokoro reales, mezcla, n8n en LAN ni YouTube. [Guía y aceptación](MIF_TRANSLATIONS.md). Mantener DRAFT; siguiente: probar importación y un largo con stems autorizados, luego conectar al worker existente.
+
+## 18/12 — lote n8n inicial en PR #33
+Toni confirmó CLI 2.49.9 (sin --folderId), export de 45 flujos, contenedores n8n/AMF/Ollama y modelo gemma4:12b instalado. API y Routine comprobadas en dd9657270f32. [Instalador](../infra/n8n/README.md) incluye 4 flujos manuales inactivos (metadata, SRT, largo, consulta estado). Preflight de colisiones, backup local, comprobación posterior; destino de carpeta manual. 3/3 tests Python de manifiesto/colisiones/verificación, 2/2 Node de contrato y bash -n pasaron en scratch. No ejecución de CLI real, endpoints o importación; no cambios en servidor ni publicación. Siguiente Toni: ejecutar dry-run en copia de PR, después importación explícita y validar conectividad. Mantener PR DRAFT, completar Shorts/QA/audio/subida e inventario antes de retirar antiguos.
