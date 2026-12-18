@@ -147,3 +147,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 - [ ] P0 G05/V03/#6: piloto wall-cta-v1 de 12 s, entrada Estudio y n8n WF 10 a cola común; validar migración 005 en amf_test, render/voz/QA reales, auth, idempotencia y preview, antes del despliegue. [Plan](docs/MIF_AUTOMATED_PRODUCTION.md).
 - [ ] P0 V03: CRUD persistente de tópicos y borradores (editar/duplicar/archivar), selector HUD, preview ficha/timeline y render DRAFT; reutilizar Estudio/API/cola, no otro servicio.
+
+- [x] P0 G05: primer render real wall-cta-v1 de 12 s/288 cuadros en GEEKOM, QA DRAFT emitido y copia a Filebrowser (terminal TONI, 19/12; [checkpoint](docs/CURRENT_STATE.md)). Pendiente revisión de imagen/voz/derechos; no equivale a prueba de cola ni permiso de publicación.
