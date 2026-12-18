@@ -109,3 +109,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] P0 #6 / PR #30: wall renderer --final-only removes diagnostic WAV dependency while preserving manual mode. Regression unit test passed in isolated Python 3.12.16 on 18/12; offline GEEKOM render with real plates and Kokoro remains pending. Next: queue adapter with validated draft and recipe, isolated output and hash verification.
 
 - [ ] P0 V03/H06/H09: consolidar n8n según [auditoría del export 18/12](docs/MIF_N8N_CONSOLIDATION.md): 39 MIF, 19 subidas con estructura idéntica; mantener operador Hermes; parametrizar, probar dry-run y piloto autorizado antes de archivar. Completar inventario editorial del reto, no duplicar workflows.
+
+- [ ] V03/H06/H09: piloto de [localización multilingüe](docs/MIF_TRANSLATIONS.md), dos WFs manuales reutilizables + narración inglesa offline; validar importación, inferencia, stems y revisión bilingüe antes de integración a cola. Sin publicación automática.

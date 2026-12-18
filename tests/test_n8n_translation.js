@@ -1,0 +1,51 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.join(__dirname,"..","infra","workflows","n8n");
+const load=(name)=>JSON.parse(fs.readFileSync(path.join(root,name),"utf8"));
+const meta=load("04_translate_metadata.json"),srt=load("05_translate_subtitles.json");
+function run(wf,name,inputs,previous={}){
+ const code=wf.nodes.find(n=>n.name===name).parameters.jsCode;
+ const items=inputs.map(json=>({json}));
+ const input={first:()=>items[0],all:()=>items};
+ const ref=name=>({first:()=>previous[name][0],all:()=>previous[name]});
+ return new Function("$input","$",code)(input,ref);
+}
+const response=obj=>({done:true,done_reason:"stop",response:JSON.stringify(obj)});
+test("both workflows inactive, manual and local only",()=>{
+ for(const w of [meta,srt]){
+  assert.equal(w.active,false);
+  assert.equal(w.nodes.filter(n=>n.type.endsWith(".manualTrigger")).length,1);
+  assert.equal(w.nodes.filter(n=>n.type.endsWith(".httpRequest")).length,1);
+  assert.ok(w.nodes.find(n=>n.type.endsWith(".httpRequest")).parameters.url.endsWith(":11434/api/generate"));
+  assert.ok(w.nodes.every(n=>!n.credentials&&!n.type.endsWith(".youTube")));
+  for(const [name,conn] of Object.entries(w.connections)){assert.ok(w.nodes.some(n=>n.name===name));for(const edge of conn.main.flat())assert.ok(w.nodes.some(n=>n.name===edge.node));}
+ }
+});
+const original={job_id:"day-04",locale:"en",title:"Movilidad",description:"Rutina https://example.com",credits:"Original credit"};
+test("metadata: draft, original link and credit, per-locale filename",()=>{
+ const items=run(meta,"Preparar traducción",[original]);
+ const result=run(meta,"Validar metadata",[response({title:"Mobility",description:"Workout https://example.com"})],{"Preparar traducción":items})[0].json;
+ assert.equal(result.status,"DRAFT");assert.match(result.description,/Original credit/);assert.equal(result.fileName,"day-04.metadata.en.json");
+ assert.throws(()=>run(meta,"Validar metadata",[response({title:"Mobility",description:"Workout"})],{"Preparar traducción":items}),/Missing source URL/);
+ assert.throws(()=>run(meta,"Preparar traducción",[{...original,job_id:"../bad"}]),/Invalid job_id/);
+ assert.throws(()=>run(meta,"Preparar traducción",[{...original,locale:"xx"}]),/Unsupported locale/);
+});
+const source={job_id:"day-04",locale:"en",duration_seconds:15,srt:"1\n00:00:00,000 --> 00:00:03,000\nComienza despacio.\n\n2\n00:00:05,000 --> 00:00:08,000\nDescansa."};
+test("SRT timestamps immutable; voice plan draft",()=>{
+ const items=run(srt,"Preparar lotes",[source]);assert.equal(items.length,1);
+ const result=run(srt,"Validar y reconstruir SRT",[response({cues:[{id:"2",text:"Rest."},{id:"1",text:"Start slowly."}]})],{"Preparar lotes":items});
+ assert.equal(result[0].json.content,"1\n00:00:00,000 --> 00:00:03,000\nStart slowly.\n\n2\n00:00:05,000 --> 00:00:08,000\nRest.\n");
+ const plan=JSON.parse(result[1].json.content);assert.equal(plan.status,"DRAFT");assert.equal(plan.cues[1].start_ms,5000);assert.equal(plan.duration_seconds,15);assert.equal(plan.requires_audio_fit_check,true);
+ assert.throws(()=>run(srt,"Validar y reconstruir SRT",[response({cues:[{id:"2",text:"Rest."}]})],{"Preparar lotes":items}),/Cue IDs mismatch/);
+ assert.throws(()=>run(srt,"Validar y reconstruir SRT",[{done:false,response:"{}"}],{"Preparar lotes":items}),/Incomplete/);
+ assert.throws(()=>run(srt,"Preparar lotes",[{...source,duration_seconds:7}]),/timing/);
+});
+test("SRT chunks and fails on duplicate cue IDs",()=>{
+ const big=Array.from({length:11},(_,i)=>`${i+1}\n00:00:${String(i*2).padStart(2,"0")},000 --> 00:00:${String(i*2+1).padStart(2,"0")},000\nHola`).join("\n\n");
+ const items=run(srt,"Preparar lotes",[{...source,duration_seconds:22,srt:big}]);assert.equal(items.length,2);
+ const responses=items.map(x=>response({cues:x.json.cues.map(c=>({id:c.id,text:"Hello"}))}));
+ assert.equal(JSON.parse(run(srt,"Validar y reconstruir SRT",responses,{"Preparar lotes":items})[1].json.content).cues.length,11);
+ assert.throws(()=>run(srt,"Validar y reconstruir SRT",[responses[0],responses[0]],{"Preparar lotes":items}),/duplicate/);
+});

@@ -66,3 +66,6 @@ Merged main cd43d8c35482f4ea7dc2e1f6e98150ab2409f757 into PR #30 branch (not int
 
 ## 18/12 — auditoría n8n y reto 21
 Export privado analizado estáticamente: 45 workflows (39 MIF; 1 activo), 19 subidas del mismo grafo. [Plan de consolidación y contrato](MIF_N8N_CONSOLIDATION.md), reutiliza V03/H06/H09. PR #30 ya figura fusionada en c77c530124996335bbf9152db42fd40c57a6366f; no inferir render real del merge. Sin conexión a n8n ni cambios de ejecución/creds/visibilidad. Próximo: inventario de piezas/recetas y un dispatcher privado genérico con dry-run. No versionar export ni archivar flujos antes de piloto.
+
+## 18/12 — piloto de localización MIF
+Dos WFs parametrizados de traducción de metadata y SRT/guion en Ollama local, y CLI de narración inglesa Kokoro. 4/4 pruebas Node con respuestas simuladas y 2/2 Python con TTS simulado pasaron en scratch. No se probó importación, Ollama/Kokoro reales, mezcla, n8n en LAN ni YouTube. [Guía y aceptación](MIF_TRANSLATIONS.md). Mantener DRAFT; siguiente: probar importación y un largo con stems autorizados, luego conectar al worker existente.
