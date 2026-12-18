@@ -99,3 +99,9 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [x] #5 Hermes con estado persistente y consumidor reutilizable n8n cada cinco minutos. [Operación y reversión](docs/MIF_LOCAL_AUTONOMY.md). Solo DRAFT editorial.
 - [ ] #5 Validar licencias B05/B06 y el contrato de salida real de voz antes del piloto de medios. Mantener publicación desactivada.
 - [x] #5 [Piloto audiovisual de pared](docs/benchmarks/hermes-wall.md) privado con prueba VoiceStudio, render y QA. Sigue pendiente automatizar el arranque del worker mediante la cola común y validar técnica antes de difusión.
+
+## 18/12 — revisión de crecimiento y Hermes (G08/V05, G01/G07, V02/H06/H09)
+- [x] Actualizar calendario y prioridades en [MIF_GROWTH_SPRINT.md](docs/MIF_GROWTH_SPRINT.md), snapshot sanitizado 18/12 y [guía de uso de Hermes](docs/HERMES_USER_GUIDE.md). Skills existentes reforzadas, no agente/scheduler nuevo.
+- [ ] G08/V05: contrastar YPP actualizado y origen orgánico vs pagado; importar solo tras validar esquema/permisos/idempotencia. No aumentar promoción.
+- [ ] G01/G07: seleccionar inventario privado del reto y brief de oficina; aprobar cada pieza antes de cambiar visibilidad.
+- [ ] V02/H06/H09/#6: PR #30 sigue DRAFT; validar pruebas y render offline, conectar Shorts al worker existente, demostrar tres ciclos privados recuperables. No tocar rama concurrente.

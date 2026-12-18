@@ -12,3 +12,8 @@ description: Medir rendimiento y priorizar experimentos sin inventar métricas.
 - Sin datos reales, definir experimento y no inventar resultados.
 
 Entregable: tabla de métricas, hallazgo con limitaciones, decisión y próximo test.
+
+## Tráfico pagado y YPP
+- Mantener métricas generales, campaña pagada y elegibilidad YPP como fuentes distintas, con fecha de corte y ventana. No restar vistas o suscripciones de campaña a totales con ventanas distintas. Registrar desconocido como null; cero histórico no equivale a cero actual.
+- Promociones no computan para umbrales YPP. Usar Ingresos como referencia; revalidar política oficial https://support.google.com/youtube/answer/16869935 y https://support.google.com/youtube/answer/12843009 cuando corresponda.
+- Recoger peticiones de rutinas sin nombres de espectadores; agrupar tópicos y convertir la demanda en brief con catálogo revisado. Escalar por retención, horas válidas y usuarios recurrentes, no solo adquisición pagada. No subir capturas privadas ni datos financieros a repo público.
