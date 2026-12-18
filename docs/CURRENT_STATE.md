@@ -106,3 +106,10 @@ Base f032f50. Toni prioriza automatización, biblioteca de tópicos/rutinas edit
 
 ## 19/12 — primer microrreto real (PR #44)
 Toni ejecutó aislado wall-cta-v1 desde 205f0bb en GEEKOM, amf-longform:v1, --final-only, biblioteca propia y voz ef_dora, sin red ni DB. Terminal aportado confirma QA DRAFT: 288 cuadros, 12 s, SHA-256 a3dd710aeb9f764364b6219597d1b52b0c0ee70bf4977928c9264a6af1c09488, captions a7884318738aff798a5a1ec87693edc0430667df60a260873cf706fb78a3f55c; receta adc71af47b120a42d36dfb14d0c71817af7751182c1af44828e8d3c24ce01815. El compositor realizó FFmpeg decode/ffprobe antes de emitir informe; copia a Filebrowser sin error reportado. No acceso directo ni revisión visual/sonora del resultado, no publicación. Próximo Toni: revisar preview; próximo integración: migration 005 en DB aislada y end-to-end Estudio/n8n; no volver a producir el mismo Short para probar la cola sin necesidad editorial. No repetir comandos por pieza; PR #44 sigue draft por validación de cola pendiente.
+
+
+## PR #44 · 19/12/2026 · wall-checks-v2
+
+En chatgpt/mif-short-queue-studio-20261218 se conserva v1 y se añade la opción universal al listado dinámico de Estudio y a la validación del WF10 inactivo (template_id wall-checks-v2, clave nueva). Un máster para un canal, 3×, checks al regresar en 3,5/7/10,5 s, ritmo generado y sin voz. «Sin excusas» en título ES y traducción EN en receta. SRT español separado de efectos. Sin subida ni sincronización de metadata con YouTube.
+
+Prueba local de sprint-coordination: 6 tests Python y 1 Node correctos. Preview derivada del MP4 del usuario. Render adicional con 37 placas reconstruidas del MP4, completando índices ausentes con el anterior, y módulo de voz simulado. FFmpeg real 1080×1920, 288 frames, 12 s, −18,2 LUFS, −4,5 dBTP tras limitar picos. Pendiente integración PostgreSQL, worker con originales en GEEKOM, revisión humana y derechos. Sin despliegue. Mantener DRAFT.
