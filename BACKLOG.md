@@ -144,3 +144,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [x] V03/H06/H09: prueba manual OAuth WF 09; Toni aportó salida JSON válida el 18/12. No versionar datos de terceros.
 - [ ] V03/H06/H09: mover lote y validar traducción antes de archivar versiones previas. Mantener WF 08 sin encolar hasta comprobar API/worker.
 - [ ] G05/G03: piloto de microrretos CTA para todas las edades, HUD moderno minimalista, sin introducir una segmentación por edad. Reutilizar animaciones aprobadas y revisión humana; no publicar automáticamente.
+
+- [ ] G03/#6: [HUD mínimo para Desde cero](docs/MIF_MINIMAL_HUD.md), prueba opt-in sobre placas existentes, sin textos de fase/cámara ni subtítulos incrustados; 4/4 tests y montaje de medios sintéticos. Pendiente render real, revisión de señales y legibilidad; conflictos de documentación reconciliados con #41/#43, 4/4 tests reejecutados. No sustituir originales ni fusionar sin validación real.
