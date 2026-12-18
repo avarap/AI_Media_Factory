@@ -113,3 +113,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] V03/H06/H09: piloto de [localización multilingüe](docs/MIF_TRANSLATIONS.md), dos WFs manuales reutilizables + narración inglesa offline; validar importación, inferencia, stems y revisión bilingüe antes de integración a cola. Sin publicación automática.
 
 - [ ] V03/H06/H09: [instalador piloto n8n](infra/n8n/README.md) con cuatro flujos manuales, contratos largos/status de la versión desplegada y preflight sin importación. Probar GEEKOM, mover a carpeta nueva, verificar conexiones y credencial local; completar adaptador Shorts, subida privada y paquete de audio antes de sustituir flujos antiguos.
+
+
+- [ ] V03/H06/H09: piloto de audio localizado con operación de cola y WF 08; [handoff y límites](docs/MIF_AUDIO_QUEUE_PILOT.md). Toni ha generado/subido pista inglesa (procesando en Studio); validar calidad y probar migración/API/worker en aislamiento antes de desplegar. Siguiente: enlace WF 05 → 08 y catálogo/idiomas, no publicar automáticamente.
