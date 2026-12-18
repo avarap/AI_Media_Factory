@@ -119,3 +119,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] V03/H06/H09: PR #34 — piloto inglés real 117/117 cues, 12 lotes y dos DRAFT con qwen3.5:9b; tiempos coinciden. Nodo Configuración editable y validado en tests. Pendiente probar nueva versión en n8n, revisión bilingüe/audio, reintentos por lote, checkpoints y ejecución de múltiples idiomas; no desplegar ni sustituir flujos previos automáticamente.
 
 - [ ] V03/H06/H09: piloto de audio localizado con operación de cola y WF 08; [handoff y límites](docs/MIF_AUDIO_QUEUE_PILOT.md). Toni ha generado/subido pista inglesa (procesando en Studio); validar calidad y probar migración/API/worker en aislamiento antes de desplegar. Siguiente: enlace WF 05 → 08 y catálogo/idiomas, no publicar automáticamente.
+
+- [ ] P0 #6 / V03: enforce per-batch cue membership in WF 05 before handoff to WF 08; direct JS checks passed (valid and swapped IDs), Node regression suite and real n8n pending. Keep manual review and DRAFT.

@@ -48,7 +48,7 @@ test("SRT chunks and fails on duplicate cue IDs",()=>{
  const items=run(srt,"Preparar lotes",[{...source,duration_seconds:22,srt:big}]);assert.equal(items.length,2);
  const responses=items.map(x=>response({cues:x.json.cues.map(c=>({id:c.id,text:"Hello"}))}));
  assert.equal(JSON.parse(run(srt,"Validar y reconstruir SRT",responses,{"Preparar lotes":items})[1].json.content).cues.length,11);
- assert.throws(()=>run(srt,"Validar y reconstruir SRT",[responses[0],responses[0]],{"Preparar lotes":items}),/duplicate/);
+ assert.throws(()=>run(srt,"Validar y reconstruir SRT",[responses[0],responses[0]],{"Preparar lotes":items}),/duplicate|Cue IDs mismatch/);
 });
 
 test("SRT strictly serializes requests and validates only after done",()=>{
@@ -80,3 +80,11 @@ test("truncated response reports exact batch, keeps validation strict",()=>{
  const items=run(srt,"Preparar lotes",[source]);
  assert.throws(()=>run(srt,"Validar y reconstruir SRT",[{done:true,done_reason:"length",response:"{"}],{"Preparar lotes":items}),/Incomplete Ollama response.*1.*length/);
 });
+
+ test("SRT rejects cue IDs swapped between batches even when global IDs match",()=>{
+ const big=Array.from({length:11},(_,i)=>`${i+1}\n00:00:${String(i*2).padStart(2,"0")},000 --> 00:00:${String(i*2+1).padStart(2,"0")},000\nHola`).join("\n\n");
+ const items=run(srt,"Preparar lotes",[{...source,duration_seconds:22,srt:big}]);
+ const chunks=items.map(x=>x.json.cues.map(c=>({id:c.id,text:"Hello"})));
+ [chunks[0][0],chunks[1][0]]=[chunks[1][0],chunks[0][0]];
+ assert.throws(()=>run(srt,"Validar y reconstruir SRT",chunks.map(cues=>response({cues})),{"Preparar lotes":items}),/Cue IDs mismatch: batch 1/);
+ });
