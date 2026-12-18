@@ -10,10 +10,10 @@ spec.loader.exec_module(installer)
 class InstallerTests(unittest.TestCase):
     def test_batch_is_manual_inactive_and_deterministic(self):
         batch = installer.batch()
-        self.assertEqual(len(batch), 4)
+        self.assertEqual(len(batch), 6)
         self.assertEqual(batch, installer.batch())
         self.assertTrue(all(w["active"] is False for _, w in batch))
-        self.assertEqual(len({w["id"] for _, w in batch}), 4)
+        self.assertEqual(len({w["id"] for _, w in batch}), 6)
 
     def test_duplicate_name_or_id_stops(self):
         batch = installer.batch()
@@ -21,6 +21,23 @@ class InstallerTests(unittest.TestCase):
         for old in ({"id": w["id"], "name": "old"}, {"id": "some-other-id", "name": w["name"]}):
             with self.assertRaisesRegex(ValueError, "no overwrite"):
                 installer.check_new(installer.index([old]), batch)
+
+    def test_revision_import_is_separate_and_collision_safe(self):
+        old = installer.batch()
+        new = installer.batch("20261218-r2")
+        self.assertEqual(len(new), 6)
+        self.assertEqual(new, installer.batch("20261218-r2"))
+        self.assertTrue(all(w["name"].endswith(" · 20261218-r2") for _, w in new))
+        self.assertTrue(all(not n.get("credentials") for _, w in new for n in w["nodes"]))
+        before = installer.index([w for _, w in old])
+        installer.check_new(before, new)
+        after = installer.index([w for _, w in old + new])
+        installer.verify(before, after, new)
+        with self.assertRaisesRegex(ValueError, "no overwrite"):
+            installer.check_new(after, new)
+        for invalid in ("", "a/b", "-x", "a" * 33):
+            with self.assertRaisesRegex(ValueError, "Invalid revision"):
+                installer.batch(invalid)
 
     def test_verify_preserves_existing_and_inactive(self):
         batch = installer.batch()
