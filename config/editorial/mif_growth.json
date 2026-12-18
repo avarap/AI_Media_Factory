@@ -1,0 +1,8 @@
+{
+  "language": "es",
+  "long_active_start_before_seconds": 10,
+  "short_response_before_seconds": 5,
+  "short_hook_max_words": 5,
+  "thumbnail_max_words": 5,
+  "review_windows_hours": [24, 72, 168]
+}

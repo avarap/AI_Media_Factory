@@ -13,7 +13,7 @@ WF_ROOT = ROOT.parent / "workflows" / "n8n"
 ALLOWED_TYPES = {
     "n8n-nodes-base.manualTrigger", "n8n-nodes-base.set", "n8n-nodes-base.code",
     "n8n-nodes-base.httpRequest", "n8n-nodes-base.convertToFile",
-    "n8n-nodes-base.splitInBatches",
+    "n8n-nodes-base.splitInBatches", "n8n-nodes-base.stickyNote",
 }
 
 
@@ -21,7 +21,9 @@ def run(*args):
     return subprocess.run(args, check=True, text=True, capture_output=True).stdout.strip()
 
 
-def batch():
+def batch(revision=None):
+    if revision is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}", revision):
+        raise ValueError("Invalid revision (1–32 ASCII letters, digits, _ or -)")
     manifest = json.loads((ROOT / "manifest.json").read_text())
     if manifest["schema_version"] != 1:
         raise ValueError("Unsupported manifest")
@@ -38,6 +40,8 @@ def batch():
         for n in nodes:
             if n["type"] not in ALLOWED_TYPES or n.get("credentials"):
                 raise ValueError("Unexpected node type or bound credentials")
+        if revision is not None:
+            obj["name"] += " · " + revision
         obj["id"] = hashlib.sha256(("mif-v2:" + obj["name"]).encode()).hexdigest()[:16]
         result.append((filename, obj))
     if len({o["name"] for _, o in result}) != len(result):
@@ -80,6 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--container", default="geekom-n8n")
     parser.add_argument("--project-id", required=True)
+    parser.add_argument("--revision", help="Create a separately named inactive batch; never overwrite existing workflows")
     parser.add_argument("--apply", action="store_true", help="Import inactive workflows after preflight")
     parser.add_argument("--backup-dir", default=str(Path.home() / "mif-n8n-backups"))
     args = parser.parse_args()
@@ -87,7 +92,7 @@ def main():
         if not re.fullmatch(r"[A-Za-z0-9_.-]+", s) or s.startswith("-"):
             parser.error("Invalid container or project ID")
     os.umask(0o077)
-    incoming = batch()
+    incoming = batch(args.revision)
     docker = ("docker", "exec", "-u", "node", args.container)
     version = run(*docker, "n8n", "--version")
     help_text = run(*docker, "n8n", "import:workflow", "--help")
@@ -131,7 +136,7 @@ def main():
         _, after = export("after.json")
         verify(before, after, incoming)
         print("Verified:", len(incoming), "new inactive workflows; all previous graphs unchanged.")
-        print("Move these four workflows to the new folder in n8n UI. No automatic folder move.")
+        print("Move these new workflows to the new folder in n8n UI. No automatic folder move.")
     finally:
         run(*docker, "rm", "-rf", "--", remote)
 

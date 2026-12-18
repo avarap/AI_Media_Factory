@@ -1,0 +1,171 @@
+{
+  "state": "DRAFT",
+  "publishable": false,
+  "language": "es",
+  "format": "long",
+  "title": "Cuerpo completo en casa | 15 min sin material",
+  "thumbnail": "15 MIN SIN MATERIAL",
+  "benefit": "Entrenamiento inicial de pie sin cargas ni saltos",
+  "hypothesis": "Inicio activo frente a la edición con presentación; comparar retención 9 s y 63 s a edades y fuentes equivalentes.",
+  "safety_note": "Adaptar el recorrido, parar ante dolor o mareo y ampliar descansos si hace falta.",
+  "duration": 900,
+  "equipment": [],
+  "segments": [
+    {
+      "start": 0,
+      "end": 120,
+      "kind": "warmup",
+      "visual": "Marcha suave desde el primer fotograma; paso lateral y movilidad de hombros. Indicaciones durante el movimiento."
+    },
+    {
+      "start": 120,
+      "end": 156,
+      "kind": "exercise",
+      "visual": "Sentadilla sin peso"
+    },
+    {
+      "start": 156,
+      "end": 180,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 180,
+      "end": 216,
+      "kind": "exercise",
+      "visual": "Remo sin peso"
+    },
+    {
+      "start": 216,
+      "end": 240,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 240,
+      "end": 276,
+      "kind": "exercise",
+      "visual": "Empuje de hombros sin peso"
+    },
+    {
+      "start": 276,
+      "end": 300,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 300,
+      "end": 336,
+      "kind": "exercise",
+      "visual": "Rodilla cruzada de pie"
+    },
+    {
+      "start": 336,
+      "end": 360,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 360,
+      "end": 396,
+      "kind": "exercise",
+      "visual": "Sentadilla sin peso"
+    },
+    {
+      "start": 396,
+      "end": 420,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 420,
+      "end": 456,
+      "kind": "exercise",
+      "visual": "Remo sin peso"
+    },
+    {
+      "start": 456,
+      "end": 480,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 480,
+      "end": 516,
+      "kind": "exercise",
+      "visual": "Empuje de hombros sin peso"
+    },
+    {
+      "start": 516,
+      "end": 540,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 540,
+      "end": 576,
+      "kind": "exercise",
+      "visual": "Rodilla cruzada de pie"
+    },
+    {
+      "start": 576,
+      "end": 600,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 600,
+      "end": 636,
+      "kind": "exercise",
+      "visual": "Sentadilla sin peso"
+    },
+    {
+      "start": 636,
+      "end": 660,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 660,
+      "end": 696,
+      "kind": "exercise",
+      "visual": "Remo sin peso"
+    },
+    {
+      "start": 696,
+      "end": 720,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 720,
+      "end": 756,
+      "kind": "exercise",
+      "visual": "Empuje de hombros sin peso"
+    },
+    {
+      "start": 756,
+      "end": 780,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 780,
+      "end": 816,
+      "kind": "exercise",
+      "visual": "Rodilla cruzada de pie"
+    },
+    {
+      "start": 816,
+      "end": 840,
+      "kind": "rest",
+      "visual": "Descanso; anticipar el siguiente movimiento en los últimos 8 s."
+    },
+    {
+      "start": 840,
+      "end": 900,
+      "kind": "cooldown",
+      "visual": "Marcha cada vez más suave y respiración sin forzar."
+    }
+  ]
+}
