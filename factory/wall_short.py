@@ -108,12 +108,19 @@ def compose(cfg, draft, captions):
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="Render a private wall Short")
+    parser.add_argument("--final-only", action="store_true",
+                        help="Use only Kokoro narration; skip VoiceStudio diagnostic")
+    args = parser.parse_args()
     cfg, draft = read("recipe.json"), read("draft.json")
     if (draft["id"] != cfg["source"] or draft["status"] != "DRAFT"
             or cfg["exercise"] != draft["exercise"] or cfg["exercise"] != "wall"):
         raise ValueError("Unreviewed source")
     import time
     import os
+    if args.final_only and os.getenv("WAIT_FOR_N8N") == "1":
+        raise ValueError("Final-only mode cannot wait for diagnostic audio")
     if os.getenv("WAIT_FOR_N8N") == "1":
         started = time.time()
         while not Path("test.wav").exists() or Path("test.wav").stat().st_mtime < started:
@@ -121,12 +128,16 @@ def main():
                 raise TimeoutError("Missing new n8n WAV")
             time.sleep(1)
         time.sleep(1)
-    with wave.open("test.wav", "rb") as wav:
-        if wav.getnframes() < wav.getframerate():
-            raise ValueError("Invalid VoiceStudio response")
+    if not args.final_only:
+        with wave.open("test.wav", "rb") as wav:
+            if wav.getnframes() < wav.getframerate():
+                raise ValueError("Invalid VoiceStudio response")
     captions = voices(cfg, draft)
     compose(cfg, draft, captions)
-    for audio, output in [("test.wav","local-test.mp4"), ("narration.wav","short.mp4")]:
+    outputs = [("narration.wav", "short.mp4")]
+    if not args.final_only:
+        outputs.insert(0, ("test.wav", "local-test.mp4"))
+    for audio, output in outputs:
         sp.run(["ffmpeg","-v","error","-y","-i","picture.mp4","-i",audio,
                 "-af","loudnorm=I=-16:TP=-2:LRA=7,apad","-t",str(cfg["duration"]),
                 "-c:v","copy","-ar","48000","-c:a","aac","-b:a","160k","-movflags","+faststart",output],check=True)

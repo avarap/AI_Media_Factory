@@ -105,3 +105,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] G08/V05: contrastar YPP actualizado y origen orgánico vs pagado; importar solo tras validar esquema/permisos/idempotencia. No aumentar promoción.
 - [ ] G01/G07: seleccionar inventario privado del reto y brief de oficina; aprobar cada pieza antes de cambiar visibilidad.
 - [ ] V02/H06/H09/#6: PR #30 sigue DRAFT; validar pruebas y render offline, conectar Shorts al worker existente, demostrar tres ciclos privados recuperables. No tocar rama concurrente.
+
+- [ ] P0 #6 / PR #30: wall renderer --final-only removes diagnostic WAV dependency while preserving manual mode. Regression unit test passed in isolated Python 3.12.16 on 18/12; offline GEEKOM render with real plates and Kokoro remains pending. Next: queue adapter with validated draft and recipe, isolated output and hash verification.
