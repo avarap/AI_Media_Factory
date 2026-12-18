@@ -103,3 +103,12 @@ No publicar cinco largos en una semana automáticamente: son huecos candidatos; 
 | P1 G08 | Gemini/hermes editor | Una hipótesis semanal y variable principal; priorizar rutina oficina, movilidad, espalda o fuerza inicial; medir 24 h/72 h/7 d |
 
 Hitos orientativos hasta 31/01, no pronóstico: 30–40 largos y 50–70 Shorts públicos solo si pasan QA, 100–300 subs orgánicos, 300–1.000 horas válidas, 3 formatos con evidencia comparable. Recalibrar semanalmente. Priorizar largos sobre búsqueda de viralidad como única estrategia; mantener Short 100k aspiracional. No abrir otro canal aún. Usar [guía Hermes](HERMES_USER_GUIDE.md) para operación diaria. 
+
+
+## Recalibración por retención — 18/12/2026 (prevalece)
+
+[Snapshot proporcionado por Toni](../channels/MuscleInFrames/analytics/2026-12-18-retention-feedback.json): CTR 2,12%; largo gWZ8IvLkKTw 69% a 9 s y 23% a 63 s; Short L88fjJ-SXh0 106,5%→67,4% a 5 s. Desconocemos denominadores, ventana y origen; no son prueba causal. Objetivos experimentales (no promesas): CTR 4–5%, retención a 63 s 40–50%, Short a 5 s >85%.
+
+G01: nuevo largo de pie sin material con movimiento desde inicio, indicaciones durante calentamiento seguro. G05: error visible al inicio, corrección visual antes de 5 s; revisar que pose real y rótulo coincidan. Título español, miniatura breve con beneficio honesto. Los briefs `config/editorial/fullbody_15min_draft.json` y `config/editorial/short_error_correct_draft.json` son planes, no recetas de render ni aprobaciones. Validar con `python -m factory.editorial <brief.json>`; confirma estructura y tiempos declarados, no el idioma real ni la imagen. El generador de rutinas Estudio inicia marcha en t=0 manteniendo duración total y tiempos de transición; las anteriores recetas fijas no cambian.
+
+Medir por vídeo a 24/72/168 h, conservar fuente, fecha, ventana, impresiones y denominadores, y separar campaña de orgánico. Comparar edades y formatos similares, testar una variable dominante por lote. P2 localización/otros nichos; terminar solo dependencias críticas. Próximo: renderizar piloto privado usando placas aprobadas, comprobar inicio y respuesta en vídeo real, voz, derechos y técnica; no publicar.

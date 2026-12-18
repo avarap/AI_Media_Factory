@@ -17,11 +17,11 @@ Fecha de revisión: 2026-12-18 (Europe/Madrid). Complementa BACKLOG.md (tareas) 
 ## Pendientes de decisión o validación
 | ID | Pendiente | Recomendación / criterio de cierre | Responsable |
 |---|---|---|---|
-| P01 | Consolidar workflows n8n (PR #43). | Importación 04–09 confirmada (18/12, 49 anteriores intactos, seis nuevos inactivos). Pendientes credenciales, resultado real y carpeta; archivar solo versiones reemplazadas tras validación. | Toni / ChatGPT |
+| P01 | Consolidar workflows n8n (PR #43). | Importación 04–09 confirmada (18/12, 49 anteriores intactos, seis nuevos inactivos). WF 09 OAuth real confirmado; pendientes carpeta, traducción y API/worker; archivar solo versiones reemplazadas tras validación. | Toni / ChatGPT |
 | P02 | HUD mínimo (PR #42). | Renderizar muestra real, comprobar lectura móvil y TV, temporizadores, descansos y SRT; decidir si sustituye la plantilla actual. | Toni |
 | P03 | Destino de la versión inglesa. | No subir aún ni sustituir vídeos existentes; validar audio v3, derechos y sincronía; decidir canal EN separado frente a pista y metadatos localizados cuando se apruebe vídeo maestro neutral. | Toni |
 | P04 | Inicio activo y plantillas de retención (PR #41). | Validar muestra y comparar métricas orgánicas de piezas nuevas; priorizar incremento CTR y retención frente a volumen. | Toni / ChatGPT |
-| P05 | Fuente y uso de investigación. | Probar OAuth manual y datos brutos; decidir cadencia y almacenamiento solo tras revisar condiciones de API; no activar ranking derivado sin permiso aplicable. | Toni / ChatGPT |
+| P05 | Fuente y uso de investigación. | OAuth manual probado con salida JSON válida. Decidir cadencia y almacenamiento solo tras revisar condiciones de API; no activar ranking derivado sin permiso aplicable. | Toni / ChatGPT |
 | P06 | Automatización de audio/producción y retirada de antiguos flujos. | API/worker en aislamiento, idempotencia, QA y rollback; demostrar ciclos recuperables antes de automatizar. | ChatGPT / Hermes |
 | P07 | Derechos y revisión de ejercicios, audio y modelos. | Confirmar licencia comercial y revisión profesional/humana antes de marcar READY y solicitar publicación. | Toni |
 | P08 | Promoción y gasto. | No ampliar campañas ni contratar servicios sin decisión explícita y métricas orgánicas separadas. | Toni |
