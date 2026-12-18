@@ -33,3 +33,6 @@ Each PR records agent, base SHA, backlog ID, executed tests, artifacts, blockers
 
 ## Fase de arranque vigente
 ChatGPT es el único agente con acceso al repo comprobado desde esta conversación. Codex y Hermes deben completar H01–H05 antes de recibir trabajo regular; ver [guía](AGENT_BOOTSTRAP.md). Codex comparte ámbito de integración con ChatGPT por tarea/ruta exclusiva acordada, no por edición simultánea. Claude/Gemini/Antigravity se incorporan después según H12. n8n no puede invocar sesiones externas sin contrato real y autorizado; usar handoff manual mientras tanto.
+
+## Reparto operativo 18/12
+No añadir agentes persistentes por ahora. Hermes es el único operador local existente: borradores acotados, revisión inicial de métricas facilitadas, detección de bloqueos y handoff; conservar un solo consumidor. ChatGPT/Codex integración, QA, analítica y PR; Claude rig V5 y visuales cuando reciba tarea; Gemini investigación y guiones bajo handoff manual; Toni decisión editorial, técnica, derechos y publicación. No delegar publicación, compras, SQL de producción ni shell libre al modelo. Cargar solo skills relevantes; reforzadas audience-analytics y production-monitoring. Ver [paso a paso](HERMES_USER_GUIDE.md). No se ha contactado ni activado agentes nuevos.
