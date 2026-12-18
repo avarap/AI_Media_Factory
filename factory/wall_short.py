@@ -166,9 +166,13 @@ def main():
     outputs = [("narration.wav", "short.mp4")]
     if not args.final_only:
         outputs.insert(0, ("test.wav", "local-test.mp4"))
+    filters = "loudnorm=I=-16:TP=-2:LRA=7,apad"
+    if cfg.get("hud") == "universal":
+        filters = ("volume=9,asoftclip=type=tanh,loudnorm=I=-16:TP=-4:LRA=7,"
+                   "aresample=48000,alimiter=limit=0.56:level=0:latency=1,apad")
     for audio, output in outputs:
         sp.run(["ffmpeg","-v","error","-y","-i","picture.mp4","-i",audio,
-                "-af","loudnorm=I=-16:TP=-2:LRA=7,apad","-t",str(cfg["duration"]),
+                "-af",filters,"-t",str(cfg["duration"]),
                 "-c:v","copy","-ar","48000","-c:a","aac","-b:a","160k","-movflags","+faststart",output],check=True)
         sp.run(["ffmpeg","-v","error","-xerror","-i",output,"-f","null","-"],check=True)
         info = json.loads(sp.check_output(["ffprobe","-v","error","-show_streams","-of","json",output]))
