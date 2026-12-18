@@ -121,3 +121,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] V03/H06/H09: piloto de audio localizado con operación de cola y WF 08; [handoff y límites](docs/MIF_AUDIO_QUEUE_PILOT.md). Toni ha generado/subido pista inglesa (procesando en Studio); validar calidad y probar migración/API/worker en aislamiento antes de desplegar. Siguiente: enlace WF 05 → 08 y catálogo/idiomas, no publicar automáticamente.
 
 - [ ] P0 #6 / V03: enforce per-batch cue membership in WF 05 before handoff to WF 08; direct JS checks passed (valid and swapped IDs), Node regression suite and real n8n pending. Keep manual review and DRAFT.
+
+- [ ] P0 #6: QA del M4A inglés v2 contra MP4 original en GEEKOM usando `longform.localize_qa`; diferencia de duración, formato, LUFS, pico, decodificación y hashes. 8/8 Python y 9/9 Node en scratch; pendiente escucha/QA real y despliegue aislado de cola. No sustituir automáticamente la pista.

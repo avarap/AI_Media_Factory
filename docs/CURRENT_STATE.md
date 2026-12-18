@@ -75,3 +75,6 @@ Toni confirmó CLI 2.49.9 (sin --folderId), export de 45 flujos, contenedores n8
 
 ## 18/12 — WF 05 batch integrity (#6)
 Base d8d2752f2f41e815bc8abe28c03ed583a114ae76. Branch chatgpt/mif-srt-batch-integrity-20261218. Reject responses containing cue IDs from another batch even when global IDs match. Direct isolated JavaScript execution: valid two-batch response accepted, swapped IDs rejected (2 checks). Node regression suite and actual n8n/Ollama not run. Next: run `node --test tests/test_n8n_translation.js`, validate real workflow, then design reviewed handoff to WF 08. No deployment/publication.
+
+## 18/12 — QA del audio inglés manual (#6)
+Base observada `1ac0884a4f1a10742ce179dbbf872ce9523759e3`; rama `chatgpt/mif-localized-audio-qa-20261218`. Toni ejecutó mezcla de voz + música 0.36 + timer.wav en GEEKOM, generó v2 AAC estéreo 48 kHz, 901 s, stems 900 s, 16.79 s; sin escuchar ni cotejar MP4. Añadido CLI de QA de solo lectura y comprobación estricta del stream de vídeo en el paquete. 8/8 Python con FFmpeg real y TTS simulado; 9/9 Node WF 04/05/08, incluyendo regresión de lotes de #37. Pruebas en scratch, no LAN, no n8n/Kokoro real ni despliegue/Studio. Próximo Toni: ejecutar QA v2 contra MP4 exacto siguiendo docs/MIF_AUDIO_QUEUE_PILOT.md y escuchar; después piloto de cola en DB aislada, antes de conectar WF 05 → 08. Mantener DRAFT y no publicar.
