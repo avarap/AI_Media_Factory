@@ -49,3 +49,16 @@ test("SRT chunks and fails on duplicate cue IDs",()=>{
  assert.equal(JSON.parse(run(srt,"Validar y reconstruir SRT",responses,{"Preparar lotes":items})[1].json.content).cues.length,11);
  assert.throws(()=>run(srt,"Validar y reconstruir SRT",[responses[0],responses[0]],{"Preparar lotes":items}),/duplicate/);
 });
+
+test("SRT strictly serializes requests and validates only after done",()=>{
+ const loop="Traducir lote a lote";
+ const node=srt.nodes.find(n=>n.name===loop);
+ assert.equal(node.type,"n8n-nodes-base.splitInBatches"); assert.equal(node.typeVersion,3);
+ assert.equal(node.parameters.batchSize,1); assert.ok(!node.parameters.options.reset);
+ const dest=(name)=>srt.connections[name].main.map(output=>output.map(e=>e.node));
+ assert.deepEqual(dest("Preparar lotes"),[[loop]]);
+ assert.deepEqual(dest(loop),[["Validar y reconstruir SRT"],["Ollama local"]]);
+ assert.deepEqual(dest("Ollama local"),[[loop]]);
+ const http=srt.nodes.find(n=>n.name==="Ollama local");
+ assert.equal(http.parameters.options.timeout,600000); assert.ok(!http.parameters.options.batching);
+});

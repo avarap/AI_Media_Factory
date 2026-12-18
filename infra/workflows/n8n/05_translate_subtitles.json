@@ -69,22 +69,30 @@
     },
     {
       "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-120000000007",
+      "name": "Traducir lote a lote",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
         "method": "POST",
         "url": "http://geekom-ollama:11434/api/generate",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.request) }}",
         "options": {
-          "timeout": 180000,
+          "timeout": 600000,
           "redirect": {
             "redirect": {
               "followRedirects": false
-            }
-          },
-          "batching": {
-            "batch": {
-              "batchSize": 1,
-              "batchInterval": 1000
             }
           }
         }
@@ -94,8 +102,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        780,
-        0
+        1040,
+        180
       ]
     },
     {
@@ -108,7 +116,7 @@
       "typeVersion": 2,
       "position": [
         1040,
-        0
+        -160
       ]
     },
     {
@@ -125,7 +133,7 @@
       "typeVersion": 1.1,
       "position": [
         1300,
-        0
+        -160
       ]
     }
   ],
@@ -156,7 +164,7 @@
       "main": [
         [
           {
-            "node": "Ollama local",
+            "node": "Traducir lote a lote",
             "type": "main",
             "index": 0
           }
@@ -167,7 +175,7 @@
       "main": [
         [
           {
-            "node": "Validar y reconstruir SRT",
+            "node": "Traducir lote a lote",
             "type": "main",
             "index": 0
           }
@@ -179,6 +187,24 @@
         [
           {
             "node": "Descargar archivos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Traducir lote a lote": {
+      "main": [
+        [
+          {
+            "node": "Validar y reconstruir SRT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ollama local",
             "type": "main",
             "index": 0
           }

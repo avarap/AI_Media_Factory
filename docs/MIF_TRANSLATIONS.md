@@ -44,3 +44,10 @@ python -m unittest discover -s tests -p test_localize_voice.py -v
 ```
 
 Referencias técnicas: [Ollama generate](https://docs.ollama.com/api/generate), [n8n Convert to File](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.converttofile/), [YouTube audio multilingüe](https://support.google.com/youtube/answer/13338784).
+
+## Incidente GEEKOM 18/12/2026 — lotes secuenciales
+El piloto `desde-cero-full` (901 s, 117 cues, 12 lotes) alcanzó Ollama, pero varias peticiones terminaron en HTTP 500 tras exactamente 180 s y se cancelaron; `/api/tags` devolvió 200 después. La ejecución mostraba HTTP batching=1, intervalo=1000 ms, no una espera garantizada de la respuesta anterior. Causa probable: peticiones solapadas en un servidor con un slot; no se ha probado aún si un lote aislado también es lento. Los datos no prueban OOM.
+
+Cambio: Loop Over Items (batch size 1, sin reset), salida loop → Ollama local → retorno al Loop; salida done → Validar y reconstruir SRT → Descargar archivos. Timeout de 600000 ms por petición, sin batching HTTP. Mismo modelo y validaciones. No publicar ni activar.
+
+Para el workflow existente, editar conexiones en n8n sin reinstalar ni tocar Datos del vídeo: eliminar conexión Preparar lotes → Ollama local y Ollama local → Validar; insertar Loop Over Items y conectar como arriba, borrar el placeholder Replace Me y ajustar Options de Ollama local. Ejecutar el flujo completo. Revisar 12 respuestas y 117 cues, ambos archivos; si falla un lote aislado, medir inferencia y revisar logs antes de cambiar modelo. No asumir que el aumento de timeout resuelve una inferencia bloqueada. Pendiente prueba GEEKOM; las pruebas Node verifican la estructura, no ejecutan n8n.
