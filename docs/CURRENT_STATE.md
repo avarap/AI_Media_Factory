@@ -84,3 +84,5 @@ Base `4d533ac02d96b732f168002043b0ffdf8824618b`, rama `chatgpt/mif-canonical-vid
 
 ## 18/12 — lote n8n revisado (V03/H06/H09, #6)
 Base e763af4; rama chatgpt/mif-n8n-batch-research-20261218. Manifiesto 04–09 incluye WF 08 de audio y WF 09 de búsqueda YouTube OAuth GET, sin referencias locales de credencial. --revision permite lote paralelo, IDs deterministas y preflight sin sobrescribir. 4/4 Python de instalador, 11/11 Node de traducción/investigación simulados y bash -n en scratch; no importación real ni llamada YouTube. Próximo Toni: preflight e importación explícita de revisión nueva (infra/n8n/README.md), seleccionar credenciales localmente, probar WF 09 y traducción, mantener WF 08 sin encolar hasta API/worker compatibles; no activar ni archivar los anteriores hasta validar.
+
+Registro consolidado de decisiones aprobadas y puertas pendientes: [DECISIONS.md](DECISIONS.md). PR #43, en borrador hasta prueba de importación real; no activar ni publicar.
