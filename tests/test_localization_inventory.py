@@ -42,6 +42,36 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("en", row["localized_file_candidates"])
         self.assertFalse(row["publishable"])
 
+    def test_timer_selection_is_edition_specific(self):
+        for name, folder in (("known", "cero01/work/full"),
+                             ("january", "enero27-v1/work/brazos"),
+                             ("unknown", "other/work/full")):
+            self.put(self.videos, name + ".mp4", name.encode())
+            self.put(self.videos, name + ".es.srt", b"Spanish")
+            self.stems(folder)
+            self.put(self.prod, folder + "/timer.wav", b"timer")
+            self.put(self.prod, folder + "/package/full.mp4", name.encode())
+        rows = {r["video"]: r for r in inventory(self.videos, self.prod)["videos"]}
+        for name in ("known", "january"):
+            row = rows[name + ".mp4"]
+            self.assertEqual(row["status"], "review_matched_assets")
+            match = row["source_matches"][0]
+            self.assertTrue(match["selected_signal"].endswith("/timer.wav"))
+            self.assertEqual(len(match["signal_candidates"]), 2)
+            self.assertFalse(row["publishable"])
+        row = rows["unknown.mp4"]
+        self.assertEqual(row["status"], "review_ambiguous_stems")
+        self.assertIsNone(row["source_matches"][0]["selected_signal"])
+
+    def test_known_edition_requires_timer(self):
+        self.put(self.videos, "full.mp4", b"exact")
+        self.put(self.videos, "full.es.srt", b"Spanish")
+        self.stems("cero01/work/full")
+        self.put(self.prod, "cero01/work/full/full.mp4", b"exact")
+        row = inventory(self.videos, self.prod)["videos"][0]
+        self.assertEqual(row["status"], "review_ambiguous_stems")
+        self.assertIsNone(row["source_matches"][0]["selected_signal"])
+
     def test_srt_is_only_hint_and_ambiguity_is_not_resolved(self):
         self.put(self.videos, "full.mp4", b"final")
         self.put(self.videos, "full.es.srt", b"Spanish")

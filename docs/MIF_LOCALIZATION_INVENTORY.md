@@ -17,12 +17,13 @@ Para otros directorios de exportación, ejecutar otra vez con la raíz real; no 
 ## Interpretación
 
 - `review_matched_assets`: vídeo fuente idéntico byte a byte (SHA-256), SRT español disponible y un candidato de música/señales. Aun así revisar duración, composición, derechos, correspondencia con el vídeo publicado y voz.
+- `review_ambiguous_stems`: vídeo coincidente y SRT disponible, pero no se ha seleccionado un par inequívoco de música y efectos.
 - `missing_source_assets`: coincide vídeo pero falta el SRT o un stem inequívoco.
 - `ambiguous_video_matches`: varias carpetas de producción contienen copia idéntica; elegir manualmente.
 - `review_srt_matches`: solo coincide el SRT español. No es evidencia suficiente para seleccionar automáticamente el audio.
 - `no_matching_workspace`: recuperar proyecto fuente o comprobar otro directorio.
 
-Escanea MP4 en la raíz de vídeos y espacios de producción con música o señales reconocibles; inspecciona el directorio de trabajo y su subdirectorio inmediato `package`. Reconoce archivos existentes por extensión, no verifica contenido audiovisual ni licencias, no infiere estado de publicación. La coincidencia del vídeo se calcula por tamaño y luego SHA-256; no se seleccionan automáticamente candidatos por nombres semejantes. Un archivo localizado es solo un candidato, puede ser un borrador no subido. Se ignoran symlinks. No se guarda ningún inventario real en Git.
+Escanea MP4 en la raíz de vídeos y espacios de producción con música o señales reconocibles; inspecciona el directorio de trabajo y su subdirectorio inmediato `package`. Reconoce archivos existentes por extensión, no verifica contenido audiovisual ni licencias, no infiere estado de publicación. Para `cero01/work/*` y `enero27-v1/work/*`, los mezcladores originales versionados usan `timer.wav`; el inventario lo selecciona como candidato y conserva `chimes.wav` en la lista de alternativas. No extrapolar a Reto-21 sin confirmar su receta. La coincidencia del vídeo se calcula por tamaño y luego SHA-256; no se seleccionan automáticamente candidatos por nombres semejantes. Un archivo localizado es solo un candidato, puede ser un borrador no subido. Se ignoran symlinks. No se guarda ningún inventario real en Git.
 
 ## Siguiente
 Toni/Hermes: ejecutar inventario real sin modificaciones en GEEKOM y devolver recuentos, candidatos ambiguos y carencias. Añadir correspondencias verificadas entre IDs de YouTube y fuentes al catálogo de localización, después integrar trabajos por idioma en cola y n8n. Mantener revisión humana; no usar la coincidencia como aprobación.

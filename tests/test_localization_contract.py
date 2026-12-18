@@ -14,6 +14,7 @@ class Contract(unittest.TestCase):
     def test_allowed(self):
         r = LocalizationRecipe.model_validate(self.recipe())
         self.assertEqual(source_files(r.source_id)["video"].name, "full.mp4")
+        self.assertEqual(source_files(r.source_id)["chimes"].name, "timer.wav")
 
     def test_reject_paths_and_extra(self):
         for key, value in [("source_id","../../etc"),("voice","../voice"),("path","/etc/passwd")]:
