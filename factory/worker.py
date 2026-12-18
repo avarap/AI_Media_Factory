@@ -19,6 +19,9 @@ RENDER = (
 
 
 def execute(job):
+    if job["kind"] == "short_template":
+        from factory.short_jobs import execute_short
+        return execute_short(job, ROOT)
     if job["kind"] == "localize_audio":
         from factory.localization import LocalizationRecipe, source_files
 

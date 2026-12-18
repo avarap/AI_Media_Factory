@@ -1,0 +1,33 @@
+{
+  "id": "wall-cta-v1",
+  "title": "Haz tres flexiones de pared",
+  "hud": "minimal",
+  "draft": {
+    "id": "wall-cta-v1",
+    "status": "DRAFT",
+    "exercise": "wall",
+    "hook": "Haz tres flexiones",
+    "timeline": {"title": "Reto de pared"}
+  },
+  "config": {
+    "source": "wall-cta-v1",
+    "exercise": "wall",
+    "fps": 24,
+    "duration": 12,
+    "hud": "minimal",
+    "brand": "MUSCLE IN FRAMES",
+    "voice": "ef_dora",
+    "lang": "es",
+    "speed": 1.03,
+    "beats": {},
+    "phases": ["ACÉRCATE", "EMPUJA"],
+    "scenes": [
+      [0, 4, "01", "En la pared", 2],
+      [4, 8, "02", "A tu ritmo", 2],
+      [8, 12, "03", "Última", 2]
+    ],
+    "speech": [[0, "$hook"], [2, "En la pared."], [4, "Dos."], [8, "Tres."], [10, "¡Hecho!"]],
+    "title": "Haz tres flexiones de pared",
+    "description": "Un microrreto a tu ritmo. Usa una pared estable. Si aparece dolor, detente. Animación original y voz sintética en español."
+  }
+}

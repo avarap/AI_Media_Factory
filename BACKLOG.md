@@ -144,3 +144,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [x] V03/H06/H09: prueba manual OAuth WF 09; Toni aportó salida JSON válida el 18/12. No versionar datos de terceros.
 - [ ] V03/H06/H09: mover lote y validar traducción antes de archivar versiones previas. Mantener WF 08 sin encolar hasta comprobar API/worker.
 - [ ] G05/G03: piloto de microrretos CTA para todas las edades, HUD moderno minimalista, sin introducir una segmentación por edad. Reutilizar animaciones aprobadas y revisión humana; no publicar automáticamente.
+
+- [ ] P0 G05/V03/#6: piloto wall-cta-v1 de 12 s, entrada Estudio y n8n WF 10 a cola común; validar migración 005 en amf_test, render/voz/QA reales, auth, idempotencia y preview, antes del despliegue. [Plan](docs/MIF_AUTOMATED_PRODUCTION.md).
+- [ ] P0 V03: CRUD persistente de tópicos y borradores (editar/duplicar/archivar), selector HUD, preview ficha/timeline y render DRAFT; reutilizar Estudio/API/cola, no otro servicio.

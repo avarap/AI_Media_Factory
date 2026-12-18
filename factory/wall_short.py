@@ -63,15 +63,19 @@ def compose(cfg, draft, captions):
     ink, ivory, mint, coral = "#112c35", "#f7f5eb", "#78ebc0", "#ffae85"
     fonts = {n: ImageFont.truetype("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf", n)
              for n in (28, 32, 38, 42, 48, 54, 60, 74)}
-    base = Image.new("RGB", (1080, 1920), ink)
+    minimal = cfg.get("hud") == "minimal"
+    base = Image.new("RGB", (1080, 1920), ivory if minimal else ink)
     d = ImageDraw.Draw(base)
-    d.rounded_rectangle((56, 326, 969, 1400), radius=60, fill=ivory)
-    for x in range(110, 933, 52):
-        for y in range(378, 1370, 52):
-            d.ellipse((x,y,x+3,y+3), fill="#d2dfd8")
+    if not minimal:
+        d.rounded_rectangle((56, 326, 969, 1400), radius=60, fill=ivory)
+    if not minimal:
+        for x in range(110, 933, 52):
+            for y in range(378, 1370, 52):
+                d.ellipse((x,y,x+3,y+3), fill="#d2dfd8")
     d.ellipse((270, 1274, 717, 1330), fill="#d8e3db")
-    d.text((83, 91), cfg["brand"], fill=mint, font=fonts[32])
-    d.text((942, 91), draft["timeline"]["title"].upper(), fill=ivory, font=fonts[32], anchor="ra")
+    d.text((83, 91), cfg["brand"], fill=ink if minimal else mint, font=fonts[32])
+    if not minimal:
+        d.text((942, 91), draft["timeline"]["title"].upper(), fill=ivory, font=fonts[32], anchor="ra")
     args = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
             "-s", "1080x1920", "-r", str(fps), "-i", "-", "-an", "-c:v", "libx264",
             "-threads", "4", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "picture.mp4"]
@@ -88,6 +92,15 @@ def compose(cfg, draft, captions):
             draw = ImageDraw.Draw(im)
             def label(x, y, line, size, color):
                 draw.text((x, y), line, font=fonts[size], fill=color, anchor="mm")
+            if minimal:
+                label(540, 230, draft["hook"] if t < 2 else title, 74, ink)
+                label(540, 1490, f"{int(number)} / {len(cfg['scenes'])}", 74, ink)
+                for a,b,line in captions:
+                    if 2 <= t and a <= t < b:
+                        label(540, 1594, line, 48, ink)
+                draw.rectangle((83, 1690, 83+840*t/cfg["duration"], 1701), fill="#008e91")
+                proc.stdin.write(im.tobytes())
+                continue
             label(510, 225, draft["hook"] if t < 2 else title, 74, ivory)
             draw.rounded_rectangle((91, 372, 213, 444), radius=34, fill=ink)
             label(152, 407, number, 38, mint)

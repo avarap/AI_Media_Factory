@@ -289,6 +289,25 @@ function confirmJob(slug,name){
  })
 }
 $('generate').onclick=()=>confirmJob(null,draft.title);
+$('shortGenerate').onclick=()=>authenticate(async()=>{
+ try{
+  const profiles=await (await api('/short-templates')).json();
+  const c=show('Generar Short');
+  for(const profile of profiles){
+   const info=document.createElement('p');info.textContent=profile.title+' · '+profile.duration+' s · HUD '+profile.hud+' · DRAFT';
+   const launch=button('Enviar a producción',async()=>{
+    if(submitting)return;
+    submitting=true;launch.disabled=true;
+    const route='/short:'+profile.template_id;
+    if(requestKey?.route!==route)requestKey={route,key:newKey()};
+    try{await api('/short',{idempotency_key:requestKey.key,recipe:{template_id:profile.template_id}});requestKey=null;closeModal();historyPage()}
+    catch(err){info.textContent=err.message}
+    finally{submitting=false;launch.disabled=false}
+   },'primary','play');c.append(info,launch)
+  }
+ }catch(err){toast(err.message)}
+});
+
 async function preview(job,download){
  try{
   const blob=await (await api('/'+job.id+'/preview')).blob();
@@ -307,7 +326,7 @@ async function refresh(){
    const el=document.createElement('article');el.className='job';el.innerHTML='<div><h3></h3><p></p></div>';
    el.querySelector('h3').textContent=j.recipe?.title||({workout_fullbody:'Full Body',workout_hombros:'Hombros',render_curl_demo:'Curl'})[j.kind]||j.kind;
    el.querySelector('p').textContent=({queued:'En cola',running:'Generando…',succeeded:'Borrador listo',failed:'Error de montaje'})[j.state]+' · '+new Date(j.created_at).toLocaleString('es-ES');
-   if(j.recipe)el.append(button('Editar copia',()=>{draft=structuredClone(j.recipe);save();fill();home()},'line'));
+   if(j.kind==='workout_custom'&&j.recipe)el.append(button('Editar copia',()=>{draft=structuredClone(j.recipe);save();fill();home()},'line'));
    if(j.state==='succeeded')el.append(button('Ver',()=>preview(j,false),'line','play'),button('Descargar',()=>preview(j,true),'line','download'));
    $('jobs').append(el)
   }

@@ -1,0 +1,18 @@
+# Producción casi autónoma desde Estudio y n8n
+
+Decisión Toni 18/12: uno o dos orquestadores según convenga, nunca uno por vídeo. Estudio es la entrada editorial; n8n orquesta y la API/cola PostgreSQL existente es la única entrada de ejecución. No ejecutar Docker por pieza ni montar el socket Docker en n8n. Automatizar hasta borrador revisable; difusión pública requiere aprobación humana separada.
+
+## Primer entregable P0
+- Plantilla wall-cta-v1: «Haz tres flexiones de pared», 12 s, español, HUD mínimo vertical, placas propias de pared y Kokoro. Es una hipótesis de retención, no garantía viral.
+- Estudio: Generar un Short → seleccionar plantilla → encolar → Producciones → Ver/Descargar. n8n WF 10 llama al mismo POST /v1/jobs/short; WF 07 consulta estado. Un único worker renderiza mediante factory.wall_short --final-only, sin diagnóstico ni n8n esperando un WAV. Snapshot de plantilla e idempotencia, carpeta exclusiva por lease, QA/hash, DRAFT no publicable.
+- No se ha desplegado ni renderizado con activos reales. Requiere migración 005 después de 004, backup y validación amf_test, build de imagen existente, prueba de worker con biblioteca/voz reales y comprobación del HUD/sincronía. Solo después importar WF 10 como inactivo, seleccionar credencial AMF local y validar entrada desde ambos canales. No importar de nuevo 04–09. No habilitar cron, publicar o archivar antiguos todavía. No tocar el vídeo largo PR #42.
+- Pruebas: 3/3 contrato/worker simulado, 5/5 TestClient con DB mock y módulo psycopg stub (sin PostgreSQL), 1/1 n8n JS, 1/1 wall final-only simulado, sintaxis JS/Python. No CI ni despliegue. Render, voz y licencias reales pendientes.
+
+## Próximos incrementos (en este orden)
+1. Validar un Short privado completo desde Estudio; revisar gancho en segundo 0, HUD, movimiento, voz y CTA. Repetir con n8n y mismo identificador idempotente para comprobar deduplicación; no duplicar render. Medir duración y revisar errores. Después variaciones originales (sentadilla, botella, talones) priorizando placas técnicas aprobadas.
+2. Biblioteca editorial persistente en PostgreSQL: tópicos editables (crear, editar, archivar); borradores de rutinas/Shorts versionados (crear, editar, duplicar, archivar). Archivar en vez de eliminar trabajos, hashes o vídeos existentes; solo borrar borradores sin referencias con confirmación. Web selecciona nivel, ejercicios, duración, idioma, voz, HUD y música permitida. Vista previa de ficha y timeline sin encolar; render provisional al solicitar preview, ver/descargar en Producciones. No almacenar tokens ni vídeos en DB. El piloto actual selecciona exactamente una plantilla allowlisted; no implementa aún CRUD, edición HUD independiente ni preview de rutina sin render.
+3. Perfiles de HUD y guiones externos, seleccionables por formato y previsualizables; nuevas versiones no cambian trabajos existentes. Reutilizar biblioteca de movimientos y módulos de composición. Integrar reedición de largos/HUD tras prueba real; no repetir montajes manuales.
+4. Hermés/n8n selecciona tópicos aprobados y propone briefs, validate editorial/QA, encola bajo calendario y cupo autorizados. PostgreSQL conserva estado, reintentos y artefactos; el Estudio es revisión y aprobación. Automatización de subida privada y publicación separadas sujetas a autorización.
+
+## Límites
+No garantía viral; comparar métricas orgánicas de piezas distintas cuando exista muestra suficiente. No segmentar por edad. Flujo de largos existente 06 y de Shorts 10 comparten API, cola y estado. Una sola actualización coordinada de API/worker tras pruebas; no pedir al operador comandos por cada vídeo.

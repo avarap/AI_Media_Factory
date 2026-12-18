@@ -158,3 +158,24 @@ class ApiTest(unittest.TestCase):
                 self.assertEqual(
                     client.post(path, headers=headers, json=data).status_code, 422
                 )
+
+    def test_short_templates_and_enqueue(self):
+        from fastapi.testclient import TestClient
+        from factory.api import app
+        from factory.short_jobs import ShortSelection, snapshot
+
+        client = TestClient(app)
+        token = "d" * 32
+        headers = {"Authorization": "Bearer " + token}
+        payload = {"idempotency_key":"short-web-1","recipe":{"template_id":"wall-cta-v1"}}
+        recipe = snapshot(ShortSelection(template_id="wall-cta-v1"))
+        with patch.dict(os.environ, {"AMF_API_TOKEN":token}):
+            self.assertEqual(client.post("/v1/jobs/short",json=payload).status_code,401)
+            self.assertEqual(client.get("/v1/jobs/short-templates",headers=headers).json()[0]["hud"],"minimal")
+            with patch("factory.db.enqueue",return_value={"kind":"short_template","recipe":recipe}) as enqueue:
+                self.assertEqual(client.post("/v1/jobs/short",headers=headers,json=payload).status_code,202)
+                enqueue.assert_called_once_with("short-web-1","short_template",recipe)
+                self.assertEqual(client.post("/v1/jobs/short",headers=headers,
+                    json={**payload,"recipe":{"template_id":"../bad"}}).status_code,422)
+            with patch("factory.db.enqueue",return_value={"kind":"workout_custom","recipe":{}}):
+                self.assertEqual(client.post("/v1/jobs/short",headers=headers,json=payload).status_code,409)

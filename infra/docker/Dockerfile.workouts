@@ -8,6 +8,7 @@ COPY --chown=1000:1000 channels/MuscleInFrames/catalog/ channels/MuscleInFrames/
 COPY --chown=1000:1000 channels/MuscleInFrames/routines/ channels/MuscleInFrames/routines/
 COPY --chown=1000:1000 channels/MuscleInFrames/scripts/ channels/MuscleInFrames/scripts/
 COPY --chown=1000:1000 channels/MuscleInFrames/renderer/render.py channels/MuscleInFrames/renderer/render.py
+COPY --chown=1000:1000 config/shorts/ config/shorts/
 COPY --chown=1000:1000 factory/ factory/
 COPY --chown=1000:1000 channels/MuscleInFrames/longform/ longform/
 ENTRYPOINT []
