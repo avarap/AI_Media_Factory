@@ -5,7 +5,7 @@ from factory.catalog import find_plate_dir, approved_moves
 from pathlib import Path
 from PIL import Image,ImageDraw
 from functools import lru_cache
-import os,json,textwrap,subprocess as sp,sys
+import argparse, os,json,re,shutil,textwrap,subprocess as sp
 
 @lru_cache(None)
 def source(m,sex,cam):
@@ -48,6 +48,37 @@ def cover(key):
     show(im,shorts[key][0] if key in shorts else "standing_cross","female","A",24,963,661,535,610)
     im.save("cover.jpg",quality=95)
 
+def minimal_phase(phase):
+    """Language-independent workout state; preview remains visibly a pause."""
+    match = re.fullmatch(r"VUELTA (\d+) DE (\d+)\s*/\s*(\d+) DE (\d+)", phase)
+    if match:
+        r, rounds, j, count = match.groups()
+        return f"▶   {r}/{rounds}  ·  {j}/{count}"
+    symbols = {"HOY": "▷", "CALENTAMIENTO": "↑", "DESCANSO": "Ⅱ",
+               "A CONTINUACIÓN": "Ⅱ  →", "VUELTA A LA CALMA": "↓"}
+    if phase not in symbols:
+        raise ValueError(f"Unknown workout phase: {phase}")
+    return symbols[phase]
+
+
+def minimal_backdrop(m):
+    """Keep the original palette, reserve bottom space for external captions."""
+    im = Image.new("RGB", (1280,720), white if m else "#d2ece3")
+    d = ImageDraw.Draw(im)
+    d.rectangle((0,0,1279,102), fill=ink)
+    label(d,(31,49),"MUSCLE IN FRAMES",23,lime,310)
+    # Distinct timer icons: interval stopwatch, total clock.
+    d.ellipse((927,19,947,39), outline=lime, width=2)
+    d.line((937,19,937,14), fill=lime, width=2)
+    d.line((937,29,943,25), fill=lime, width=2)
+    d.ellipse((1115,17,1137,39), outline=white, width=2)
+    d.line((1126,21,1126,28,1132,32), fill=white, width=2)
+    if not m:
+        for x in (565,675):
+            d.rounded_rectangle((x,229,x+40,432),13,fill=ink)
+    return im
+
+
 def backdrop(key,m,sub,cam):
     if key in shorts:
         im=Image.new("RGB",(1080,1920),ink)
@@ -80,9 +111,9 @@ def backdrop(key,m,sub,cam):
             label(d,(640,456),"Verás el próximo movimiento cuando queden 8 segundos",31,teal,1110,"mm")
     return im
 
-def loop(key,m,sub,cam,sex,dest):
+def loop(key,m,sub,cam,sex,dest,minimal=False):
     vertical=key in shorts
-    bg=backdrop(key,m,sub,cam)
+    bg=minimal_backdrop(m) if minimal else backdrop(key,m,sub,cam)
     cmd=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','%dx%d'%bg.size,'-r','24','-i','-','-an','-c:v','libx264','-preset','veryfast','-threads','5','-bf','0','-crf','15','-pix_fmt','yuv420p',dest]
     with sp.Popen(cmd,stdin=sp.PIPE) as enc:
         for i in range(96):
@@ -90,14 +121,31 @@ def loop(key,m,sub,cam,sex,dest):
             if vertical:
                 show(im,m,sex,cam,i,488,1208,796,760)
             elif m:
-                for s,cx in [('female',628),('male',1053)]:
-                    show(im,m,s,cam,i,cx,563,398,420)
+                layout = [('female',320),('male',960)] if minimal else [('female',628),('male',1053)]
+                for s,cx in layout:
+                    show(im,m,s,cam,i,cx,610 if minimal else 563,
+                         590 if minimal else 398, 490 if minimal else 420)
             enc.stdin.write(im.tobytes())
     assert enc.returncode==0
 
-def compose(key):
-    os.chdir(Path('/work')/key)
-    cover(key)
+def compose(key, minimal=False, source_dir=None, output_dir=None):
+    if minimal:
+        if key != "full" or source_dir is None or output_dir is None:
+            raise ValueError("Minimal HUD requires full, --source-dir and --output-dir")
+        source_dir, output_dir = Path(source_dir).resolve(), Path(output_dir).resolve()
+        for name in ("timing.json", "voice.srt"):
+            if not (source_dir/name).is_file():
+                raise FileNotFoundError(source_dir/name)
+        # Fresh directory protects legacy clips, subtitle files and the original master.
+        output_dir.mkdir(parents=True, exist_ok=False)
+        for name in ("timing.json", "voice.srt"):
+            shutil.copy2(source_dir/name, output_dir/name)
+        os.chdir(output_dir)
+    else:
+        if source_dir is not None or output_dir is not None:
+            raise ValueError("Custom work directories require --minimal-hud")
+        os.chdir(Path('/work')/key)
+        cover(key)
     vertical=key in shorts
     blocks,words=json.loads(Path("timing.json").read_text())
     width,height=(1080,1920) if vertical else (1280,720)
@@ -125,10 +173,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
             sex="female" if i<2 else "male"
             filename=f"{key}_{i}_{cam}.mp4" if vertical else f"{m}_{cam}.mp4"
             if not Path(filename).exists():
-                loop(key,m,sub,cam,sex,filename)
+                loop(key,m,sub,cam,sex,filename,minimal=minimal)
             files.append(f"file '{filename}'")
         if not vertical:
-            line(t,t+dur,548,50,"DESCANSO   /   A CONTINUACIÓN" if phase=="A CONTINUACIÓN" else phase,33)
+            if minimal:
+                line(t,t+dur,612,48,minimal_phase(phase),38)
+            else:
+                line(t,t+dur,548,50,"DESCANSO   /   A CONTINUACIÓN" if phase=="A CONTINUACIÓN" else phase,33)
         end=t+dur+(8 if phase=="DESCANSO" else 0)
         for sec in range(t,t+dur):
             if not vertical:
@@ -136,13 +187,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
                 line(sec,sec+1,1168,63,mm(total-sec),38)
             length=max(2,int(width*(sec+1)/total))
             line(sec,sec+1,0,389 if vertical else 96,f"m 0 0 l {length} 0 {length} 7 0 7",10,"\\an7\\p1\\c&H62FBD1&")
-    for start,end,phrase in words:
-        lines=textwrap.wrap(phrase,28 if vertical else 62)
-        line(start,end,488 if vertical else 640,1497 if vertical else 656,r"\N".join(lines),47 if vertical else 32)
+    if not minimal:
+        for start,end,phrase in words:
+            lines=textwrap.wrap(phrase,28 if vertical else 62)
+            line(start,end,488 if vertical else 640,1497 if vertical else 656,r"\N".join(lines),47 if vertical else 32)
     Path('playlist.txt').write_text('\n'.join(files)+'\n')
     Path('layout.ass').write_text('\n'.join(ass)+'\n')
     sp.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i','playlist.txt','-vf','ass=layout.ass','-c:v','libx264','-preset','veryfast','-crf','17','-threads','7','-pix_fmt','yuv420p','-an','master.mp4'],check=True)
     print("Master",key,flush=True)
 
 if __name__=="__main__":
-    for key in sys.argv[1:]: compose(key)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("keys", nargs="+", choices=["full", *shorts])
+    parser.add_argument("--minimal-hud", action="store_true")
+    parser.add_argument("--source-dir", type=Path)
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    if args.minimal_hud and args.keys != ["full"]:
+        parser.error("--minimal-hud currently applies only to full")
+    for key in args.keys:
+        compose(key, minimal=args.minimal_hud, source_dir=args.source_dir,
+                output_dir=args.output_dir)
