@@ -1,0 +1,154 @@
+{
+  "name": "MIF · V2 · Producción de Shorts (DRAFT)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "7574ff32-6865-40b8-814c-70799be92057",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "short-0",
+              "name": "confirm_enqueue",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "short-1",
+              "name": "idempotency_key",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "short-2",
+              "name": "template_id",
+              "value": "wall-cta-v1",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Parámetros",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "8cfe55d8-6d87-4f5e-bf1c-3ba3da859e2f",
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p=$input.first().json;\nif(p.confirm_enqueue!==true)throw Error(\"Confirm reviewed draft\");\nif(!/^[A-Za-z0-9._:-]{8,128}$/.test(p.idempotency_key||\"\"))throw Error(\"Invalid idempotency key\");\nif(![\"wall-cta-v1\",\"wall-checks-v2\"].includes(p.template_id))throw Error(\"Unknown Short template\");\nreturn [{json:{idempotency_key:p.idempotency_key,recipe:{template_id:p.template_id}}}];"
+      },
+      "name": "Validar encargo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "23656586-3deb-47eb-98d9-895301bab179",
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "name": "Encolar DRAFT",
+      "parameters": {
+        "method": "POST",
+        "url": "http://amf-api:8000/v1/jobs/short",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "e73ad4e1-86ca-4d69-9706-7cd3d2769b50",
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const j=$input.first().json;if(!j.id||!j.state)throw Error(\"Unexpected API response\");return [{json:{job_id:j.id,queue_state:j.state,editorial_state:\"DRAFT\",publishable:false}}];"
+      },
+      "name": "Resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "da727f10-d74b-4cfa-8c13-8a587d4356bf",
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Parámetros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parámetros": {
+      "main": [
+        [
+          {
+            "node": "Validar encargo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar encargo": {
+      "main": [
+        [
+          {
+            "node": "Encolar DRAFT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encolar DRAFT": {
+      "main": [
+        [
+          {
+            "node": "Resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

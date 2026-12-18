@@ -14,6 +14,7 @@ from factory import catalog, db, screening, references
 from factory.gallery import gallery
 from factory.routines import Routine
 from factory.localization import LocalizationRecipe
+from factory.short_jobs import ShortSelection, snapshot, templates
 
 app = FastAPI(title="AMF internal API", docs_url=None, redoc_url=None, openapi_url=None)
 ROOT = Path(os.environ.get("AMF_OUTPUT_DIR", "/app/out")).resolve()
@@ -150,6 +151,24 @@ def custom(request: StudioRequest):
     recipe = request.recipe.model_dump()
     row = db.enqueue(request.idempotency_key, "workout_custom", recipe)
     if row["kind"] != "workout_custom" or row["recipe"] != recipe:
+        raise HTTPException(409, "Key already used for a different recipe")
+    return public(row)
+
+
+class ShortRequest(DemoRequest):
+    recipe: ShortSelection
+
+
+@app.get("/v1/jobs/short-templates", dependencies=[Depends(authorize)])
+def short_templates():
+    return templates()
+
+
+@app.post("/v1/jobs/short", dependencies=[Depends(authorize)], status_code=202)
+def short(request: ShortRequest):
+    recipe = snapshot(request.recipe)
+    row = db.enqueue(request.idempotency_key, "short_template", recipe)
+    if row["kind"] != "short_template" or row["recipe"] != recipe:
         raise HTTPException(409, "Key already used for a different recipe")
     return public(row)
 

@@ -18,3 +18,5 @@
 - P0: español primero, inicio activo antes de 10 s en largos, respuesta visual antes de 5 s en Shorts error/correcto, título en español y miniatura de beneficio breve verificable; cuerpo completo sin material como primer formato. Preservar recetas publicadas; nuevos IDs para variantes y encargos Hermes tras cambios de prompt/skill.
 - P1: medir resultados comparables por vídeo, ventana, muestra y fuente de tráfico; usar datos aportados, no inventar resultados. P2: doblaje inglés y otros nichos aplazados, salvo correcciones críticas o dependencias.
 - Usar `python -m factory.editorial <brief.json>` para prevalidar los nuevos briefs; no equivale a aprobación de render, técnica, idioma real, licencias o publicación. Ver docs/MIF_GROWTH_SPRINT.md.
+
+- Prioridad operativa: Estudio para tópicos, rutinas y selección HUD; n8n y API/cola común para producción automatizada DRAFT de largos/Shorts. No crear un workflow ni exigir Docker manual por vídeo. Ver docs/MIF_AUTOMATED_PRODUCTION.md. Mantener publicación humana y no confundir hipótesis de viralidad con garantía.

@@ -145,4 +145,11 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] V03/H06/H09: mover lote y validar traducción antes de archivar versiones previas. Mantener WF 08 sin encolar hasta comprobar API/worker.
 - [ ] G05/G03: piloto de microrretos CTA para todas las edades, HUD moderno minimalista, sin introducir una segmentación por edad. Reutilizar animaciones aprobadas y revisión humana; no publicar automáticamente.
 
+- [ ] P0 G05/V03/#6: piloto wall-cta-v1 de 12 s, entrada Estudio y n8n WF 10 a cola común; validar migración 005 en amf_test, render/voz/QA reales, auth, idempotencia y preview, antes del despliegue. [Plan](docs/MIF_AUTOMATED_PRODUCTION.md).
+- [ ] P0 V03: CRUD persistente de tópicos y borradores (editar/duplicar/archivar), selector HUD, preview ficha/timeline y render DRAFT; reutilizar Estudio/API/cola, no otro servicio.
+
+- [x] P0 G05: primer render real wall-cta-v1 de 12 s/288 cuadros en GEEKOM, QA DRAFT emitido y copia a Filebrowser (terminal TONI, 19/12; [checkpoint](docs/CURRENT_STATE.md)). Pendiente revisión de imagen/voz/derechos; no equivale a prueba de cola ni permiso de publicación.
+
+
+- [ ] PR #44 · Probar wall-checks-v2 desde Estudio y WF10 en cola aislada con PostgreSQL, worker y placas originales. Revisar audio, técnica y derechos. Mantener publicación manual.
 - [ ] G03/#6: [HUD mínimo para Desde cero](docs/MIF_MINIMAL_HUD.md), prueba opt-in sobre placas existentes, sin textos de fase/cámara ni subtítulos incrustados; 4/4 tests y montaje de medios sintéticos. Pendiente render real, revisión de señales y legibilidad; conflictos de documentación reconciliados con #41/#43, 4/4 tests reejecutados. No sustituir originales ni fusionar sin validación real.

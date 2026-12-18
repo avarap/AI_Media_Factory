@@ -62,22 +62,38 @@ def compose(cfg, draft, captions):
         raise ValueError("Unexpected cycle")
     ink, ivory, mint, coral = "#112c35", "#f7f5eb", "#78ebc0", "#ffae85"
     fonts = {n: ImageFont.truetype("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf", n)
-             for n in (28, 32, 38, 42, 48, 54, 60, 74)}
-    base = Image.new("RGB", (1080, 1920), ink)
+             for n in (28, 32, 38, 42, 48, 54, 60, 74) if cfg.get("hud") != "universal"}
+    universal = cfg.get("hud") == "universal"
+    if universal:
+        from factory.challenge import decorate, phase
+        large = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 154)
+    minimal = universal or cfg.get("hud") == "minimal"
+    base = Image.new("RGB", (1080, 1920), ivory if minimal else ink)
     d = ImageDraw.Draw(base)
-    d.rounded_rectangle((56, 326, 969, 1400), radius=60, fill=ivory)
-    for x in range(110, 933, 52):
-        for y in range(378, 1370, 52):
-            d.ellipse((x,y,x+3,y+3), fill="#d2dfd8")
+    if not minimal:
+        d.rounded_rectangle((56, 326, 969, 1400), radius=60, fill=ivory)
+    if not minimal:
+        for x in range(110, 933, 52):
+            for y in range(378, 1370, 52):
+                d.ellipse((x,y,x+3,y+3), fill="#d2dfd8")
     d.ellipse((270, 1274, 717, 1330), fill="#d8e3db")
-    d.text((83, 91), cfg["brand"], fill=mint, font=fonts[32])
-    d.text((942, 91), draft["timeline"]["title"].upper(), fill=ivory, font=fonts[32], anchor="ra")
+    if not universal:
+        d.text((83, 91), cfg["brand"], fill=ink if minimal else mint, font=fonts[32])
+    if not minimal:
+        d.text((942, 91), draft["timeline"]["title"].upper(), fill=ivory, font=fonts[32], anchor="ra")
     args = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
             "-s", "1080x1920", "-r", str(fps), "-i", "-", "-an", "-c:v", "libx264",
             "-threads", "4", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "picture.mp4"]
     with sp.Popen(args, stdin=sp.PIPE) as proc:
         for i in range(fps * cfg["duration"]):
             t = i / fps
+            if universal:
+                idx = round(18 * (1-math.cos(2*math.pi*phase(i))))
+                im = base.copy()
+                im.paste(plates[idx], (107, 365), plates[idx])
+                decorate(im, i, large)
+                proc.stdin.write(im.tobytes())
+                continue
             start, stop, number, title, down = next(s for s in cfg["scenes"] if s[0] <= t < s[1])
             local = (t-start) % 4
             returning = local >= down
@@ -88,6 +104,15 @@ def compose(cfg, draft, captions):
             draw = ImageDraw.Draw(im)
             def label(x, y, line, size, color):
                 draw.text((x, y), line, font=fonts[size], fill=color, anchor="mm")
+            if minimal:
+                label(540, 230, draft["hook"] if t < 2 else title, 74, ink)
+                label(540, 1490, f"{int(number)} / {len(cfg['scenes'])}", 74, ink)
+                for a,b,line in captions:
+                    if 2 <= t and a <= t < b:
+                        label(540, 1594, line, 48, ink)
+                draw.rectangle((83, 1690, 83+840*t/cfg["duration"], 1701), fill="#008e91")
+                proc.stdin.write(im.tobytes())
+                continue
             label(510, 225, draft["hook"] if t < 2 else title, 74, ivory)
             draw.rounded_rectangle((91, 372, 213, 444), radius=34, fill=ink)
             label(152, 407, number, 38, mint)
@@ -132,14 +157,22 @@ def main():
         with wave.open("test.wav", "rb") as wav:
             if wav.getnframes() < wav.getframerate():
                 raise ValueError("Invalid VoiceStudio response")
-    captions = voices(cfg, draft)
+    if cfg.get("hud") == "universal":
+        from factory.challenge import soundtrack
+        captions = soundtrack(cfg)
+    else:
+        captions = voices(cfg, draft)
     compose(cfg, draft, captions)
     outputs = [("narration.wav", "short.mp4")]
     if not args.final_only:
         outputs.insert(0, ("test.wav", "local-test.mp4"))
+    filters = "loudnorm=I=-16:TP=-2:LRA=7,apad"
+    if cfg.get("hud") == "universal":
+        filters = ("volume=9,asoftclip=type=tanh,loudnorm=I=-16:TP=-4:LRA=7,"
+                   "aresample=48000,alimiter=limit=0.56:level=0:latency=1,apad")
     for audio, output in outputs:
         sp.run(["ffmpeg","-v","error","-y","-i","picture.mp4","-i",audio,
-                "-af","loudnorm=I=-16:TP=-2:LRA=7,apad","-t",str(cfg["duration"]),
+                "-af",filters,"-t",str(cfg["duration"]),
                 "-c:v","copy","-ar","48000","-c:a","aac","-b:a","160k","-movflags","+faststart",output],check=True)
         sp.run(["ffmpeg","-v","error","-xerror","-i",output,"-f","null","-"],check=True)
         info = json.loads(sp.check_output(["ffprobe","-v","error","-show_streams","-of","json",output]))

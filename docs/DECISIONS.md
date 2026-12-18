@@ -14,6 +14,8 @@ Fecha de revisión: 2026-12-18 (Europe/Madrid). Complementa BACKLOG.md (tareas) 
 | D06 | Público de todas las edades, segmentación por nivel, no edad. | Captura demográfica inicial limitada; no cambiar estrategia por primeros días. |
 | D07 | Incorporar una tirada de Shorts de microrretos y HUD moderno limpio. | Primer movimiento inmediato, una llamada a la acción, reutilizar animación propia. Duración 10–20 s y variantes Challenge/Timer/Follow Along son propuestas de piloto, no aprobación de publicación. |
 
+| D08 | Automatizar al máximo la producción desde Estudio con n8n y cola existentes; uno/dos orquestadores según convenga. | Tópicos y rutinas editables, duplicables y archivables, perfiles HUD seleccionables y preview; no Docker manual por pieza. Priorizar microrreto en español; sin auto-publicar. |
+
 ## Pendientes de decisión o validación
 | ID | Pendiente | Recomendación / criterio de cierre | Responsable |
 |---|---|---|---|
