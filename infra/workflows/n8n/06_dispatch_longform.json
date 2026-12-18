@@ -1,0 +1,154 @@
+{
+  "name": "MIF · V2 · Producción de largos",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "00000000-0000-4000-8000-130000000001",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "long-0",
+              "name": "confirm_enqueue",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "long-1",
+              "name": "idempotency_key",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "long-2",
+              "name": "recipe_json",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Parámetros",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "00000000-0000-4000-8000-130000000002",
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p=$input.first().json;\nif(p.confirm_enqueue!==true)throw Error(\"Set confirm_enqueue=true only for a reviewed new draft\");\nif(!/^[A-Za-z0-9._:-]{8,128}$/.test(p.idempotency_key||\"\"))throw Error(\"Invalid idempotency key\");\nif(typeof p.recipe_json!==\"string\"||p.recipe_json.length>16000)throw Error(\"Invalid recipe\");\nconst r=JSON.parse(p.recipe_json);\nif(!r||Object.keys(r).sort().join(\",\")!==\"moves,music,rest,title,work\")throw Error(\"Expected title,moves,work,rest,music\");\nif(typeof r.title!==\"string\"||!/^\\p{L}[\\p{L}\\p{N} ._-]{0,31}$/u.test(r.title)||!Array.isArray(r.moves)||r.moves.length<1||r.moves.length>12||r.moves.some(m=>typeof m!==\"string\"||!/^[a-zA-Z0-9_-]{1,80}$/.test(m))||![20,30,40,50,60].includes(r.work)||![10,20,30,40].includes(r.rest)||typeof r.music!==\"boolean\")throw Error(\"Invalid recipe fields\");\nreturn [{json:{idempotency_key:p.idempotency_key,recipe:r}}];"
+      },
+      "name": "Validar encargo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "00000000-0000-4000-8000-130000000003",
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "name": "Encolar DRAFT",
+      "parameters": {
+        "method": "POST",
+        "url": "http://amf-api:8000/v1/jobs/custom",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "00000000-0000-4000-8000-130000000004",
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const j=$input.first().json;if(!j.id||!j.state)throw Error(\"Unexpected API response\");return [{json:{job_id:j.id,queue_state:j.state,editorial_state:\"DRAFT\",publishable:false}}];"
+      },
+      "name": "Resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "00000000-0000-4000-8000-130000000005",
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Parámetros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parámetros": {
+      "main": [
+        [
+          {
+            "node": "Validar encargo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar encargo": {
+      "main": [
+        [
+          {
+            "node": "Encolar DRAFT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encolar DRAFT": {
+      "main": [
+        [
+          {
+            "node": "Resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
