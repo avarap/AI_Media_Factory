@@ -18,3 +18,22 @@ Pruebas de esta rama: Python con TTS simulado y FFmpeg real sobre pistas sintét
 
 ## Corrección de señales (18/12/2026)
 El inventario real reveló dos stems distintos (`timer.wav` y `chimes.wav`). Los mezcladores de Desde cero y Enero usan `timer.wav` como pista de efectos final. El registro del piloto apunta ahora a `timer.wav` (la clave interna `chimes` se conserva por compatibilidad). La mezcla inglesa manual anterior usó `chimes.wav`; regenerar desde la misma voz con `timer.wav` y revisar sincronía antes de sustituir en Studio. No se ha comprobado el montaje de las ediciones Reto-21 ni se ha desplegado esta corrección.
+
+## QA técnica del M4A manual (18/12/2026)
+
+Toni generó `desde-cero-full.en.v2.m4a` en GEEKOM: AAC estéreo 48 kHz, 901 s (voz), música y timer 900 s, FFmpeg 8.0.1, 16.79 s de ejecución. No se ha escuchado ni cotejado con el MP4. No confundir éxito FFmpeg con sincronía.
+
+Desde la raíz del repo, una vez incorporado el cambio, seleccionar el MP4 original exacto (no un archivo elegido solo por similitud de nombre):
+
+```bash
+ROOT=/srv/projects/ai-media-factory
+JOB="$ROOT/filebrowser/MuscleInFrames/Entrenamientos/Desde-cero/full"
+# Ajustar VIDEO al nombre real del MP4 original.
+VIDEO="$JOB/desde-cero-full.mp4"
+python3 -m channels.MuscleInFrames.longform.localize_qa \
+  --video "$VIDEO" --audio "$JOB/desde-cero-full.en.v2.m4a"
+```
+
+Solo lectura, sin NumPy/Kokoro ni re-render. Compara los streams reales (duración y origen, tolerancia <0.1 s), exige AAC estéreo/48 kHz, mide LUFS y pico real, decodifica AAC y calcula SHA-256. Salida JSON, código 1 si no supera QA; errores de lectura/decodificación también fallan. DRAFT incluso con `technical_pass: true`; revisar voz, sincronización y pitidos, inicio/final y derechos antes de sustituir pista. No recortar automáticamente si falla: comprobar primero la última frase y el MP4 real. El paquete de cola ahora exige que el plan concuerde con el stream de vídeo y no solo con la duración de los stems; conserva tolerancia separada para música/timer.
+
+Pruebas aisladas: 8/8 Python (incluido FFmpeg 7.1.6 real con audio y vídeo sintéticos, TTS simulado para el paquete) y 9/9 Node (WF 04/05/08, sin servicios reales). No se ha medido el M4A de GEEKOM ni desplegado la cola.
