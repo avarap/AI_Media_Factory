@@ -12,6 +12,7 @@ test('manual draft only; same API contract as web',()=>{
  const run=json=>f({first:()=>({json})});
  const payload={confirm_enqueue:true,idempotency_key:'short-001',template_id:'wall-cta-v1'};
  assert.deepEqual(run(payload),[{json:{idempotency_key:'short-001',recipe:{template_id:'wall-cta-v1'}}}]);
+ assert.equal(run({...payload,template_id:"wall-checks-v2"})[0].json.recipe.template_id,"wall-checks-v2");
  assert.throws(()=>run({...payload,confirm_enqueue:false}));
  assert.throws(()=>run({...payload,template_id:'../foo'}));
 });
