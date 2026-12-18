@@ -50,7 +50,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const p=$input.first().json;\nif(p.confirm_enqueue!==true)throw Error(\"Confirm reviewed draft\");\nif(!/^[A-Za-z0-9._:-]{8,128}$/.test(p.idempotency_key||\"\"))throw Error(\"Invalid idempotency key\");\nif(p.template_id!==\"wall-cta-v1\")throw Error(\"Unknown Short template\");\nreturn [{json:{idempotency_key:p.idempotency_key,recipe:{template_id:p.template_id}}}];"
+        "jsCode": "const p=$input.first().json;\nif(p.confirm_enqueue!==true)throw Error(\"Confirm reviewed draft\");\nif(!/^[A-Za-z0-9._:-]{8,128}$/.test(p.idempotency_key||\"\"))throw Error(\"Invalid idempotency key\");\nif(![\"wall-cta-v1\",\"wall-checks-v2\"].includes(p.template_id))throw Error(\"Unknown Short template\");\nreturn [{json:{idempotency_key:p.idempotency_key,recipe:{template_id:p.template_id}}}];"
       },
       "name": "Validar encargo",
       "type": "n8n-nodes-base.code",
