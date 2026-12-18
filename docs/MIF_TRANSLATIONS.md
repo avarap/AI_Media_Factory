@@ -51,3 +51,21 @@ El piloto `desde-cero-full` (901 s, 117 cues, 12 lotes) alcanzó Ollama, pero va
 Cambio: Loop Over Items (batch size 1, sin reset), salida loop → Ollama local → retorno al Loop; salida done → Validar y reconstruir SRT → Descargar archivos. Timeout de 600000 ms por petición, sin batching HTTP. Mismo modelo y validaciones. No publicar ni activar.
 
 Para el workflow existente, editar conexiones en n8n sin reinstalar ni tocar Datos del vídeo: eliminar conexión Preparar lotes → Ollama local y Ollama local → Validar; insertar Loop Over Items y conectar como arriba, borrar el placeholder Replace Me y ajustar Options de Ollama local. Ejecutar el flujo completo. Revisar 12 respuestas y 117 cues, ambos archivos; si falla un lote aislado, medir inferencia y revisar logs antes de cambiar modelo. No asumir que el aumento de timeout resuelve una inferencia bloqueada. Pendiente prueba GEEKOM; las pruebas Node verifican la estructura, no ejecutan n8n.
+
+## Configuración editable (PR #34, 18/12/2026)
+Evidencia real suministrada por Toni: Qwen3 4B Instruct produjo 11/12 lotes estructuralmente válidos (107/117 cues, 176 s de duración acumulada de las peticiones; lote 2 truncado). Qwen3.5 9B, con Loop Over Items tamaño 1 y timeout 1800000 ms, completó la cadena: 12 lotes, 2 archivos DRAFT. Se cotejaron los 117 IDs y timestamps del SRT original con el inglés, y los 117 textos y tiempos del plan de voz con el SRT traducido: coincidencia exacta. No es aprobación lingüística/fitness ni evidencia de audio sintetizado. No se versiona el export ni el contenido privado.
+
+La versión de esta PR cambia el modelo por defecto a `qwen3.5:9b` y añade el nodo Edit Fields `Configuración` antes de `Datos del vídeo`. Los valores operativos se leen y validan en Preparar lotes; no editar JavaScript para modificarlos. El timeout por solicitud se toma de cada lote; la secuencialidad se mantiene fija a 1. El timeout inicial de 600000 ms es una propuesta no probada en GEEKOM: para reproducir el piloto, poner 1800000. El idioma único y SRT siguen en Datos del vídeo.
+
+| Campo | Tipo | Por defecto | Límite |
+|---|---|---|---|
+| model | String | qwen3.5:9b | allowlist de los modelos locales instalados observados |
+| batch_size | Number | 10 | 1–10 |
+| temperature | Number | 0 | 0–1 |
+| num_ctx | Number | 4096 | 2048–16384 |
+| num_predict | Number | 1800 | 128–4096, inferior a num_ctx |
+| timeout_ms | Number | 600000 | 10000–1800000 |
+
+Migración segura: descargar los dos archivos generados desde el nodo Descargar archivos antes de editar. Guardar export privado del workflow. Para probar la versión nueva, importar el JSON de esta PR en un workflow aparte inactivo con nombre distinto (no usar instalador para sobrescribir); introducir el SRT del original y job_id/duración/idioma. Alternativamente, sobre una copia del workflow existente: insertar Configuración entre Inicio manual y Datos del vídeo con los campos de la tabla, copiar los códigos de Preparar lotes y Validar y reconstruir SRT del JSON de repo, quitar batching HTTP y fijar Timeout en modo expresión `={{ $json.timeout_ms }}`. Mantener Loop Over Items con batch size 1. No publicar. El mensaje de error identifica lote, IDs y motivo de fin para el diagnóstico.
+
+Pruebas locales: 7/7 Node (incluye configuración inválida, propagación y diagnóstico) y 3/3 Python installer. Pendiente repetir la prueba real con el nuevo nodo. El workflow sigue siendo monolingüe por ejecución; fallback automático, reintentos selectivos, resultados persistentes, pt-BR y selección múltiple son siguientes incrementos, no campos ficticios. Extender patrón de configuración a metadata, largos y Shorts en sus PRs, no duplicar flujos ni introducir parámetros sin uso.

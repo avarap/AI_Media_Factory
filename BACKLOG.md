@@ -113,3 +113,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] V03/H06/H09: piloto de [localización multilingüe](docs/MIF_TRANSLATIONS.md), dos WFs manuales reutilizables + narración inglesa offline; validar importación, inferencia, stems y revisión bilingüe antes de integración a cola. Sin publicación automática.
 
 - [ ] V03/H06/H09: [instalador piloto n8n](infra/n8n/README.md) con cuatro flujos manuales, contratos largos/status de la versión desplegada y preflight sin importación. Probar GEEKOM, mover a carpeta nueva, verificar conexiones y credencial local; completar adaptador Shorts, subida privada y paquete de audio antes de sustituir flujos antiguos.
+
+- [ ] V03/H06/H09: PR #34 — piloto inglés real 117/117 cues, 12 lotes y dos DRAFT con qwen3.5:9b; tiempos coinciden. Nodo Configuración editable y validado en tests. Pendiente probar nueva versión en n8n, revisión bilingüe/audio, reintentos por lote, checkpoints y ejecución de múltiples idiomas; no desplegar ni sustituir flujos previos automáticamente.
