@@ -1,12 +1,13 @@
 """Generate a DRAFT English audio package, without touching the source assets."""
 import argparse
-import hashlib
 import json
+import math
 import re
 import subprocess
 from pathlib import Path
 
 from .localize_voice import render
+from .localize_qa import levels, probe, reference_timeline, sha
 
 STAMP = re.compile(r"(\d\d):(\d\d):(\d\d),(\d{3})")
 TIMING = re.compile(r"(\d\d:\d\d:\d\d,\d{3}) --> (\d\d:\d\d:\d\d,\d{3})")
@@ -49,36 +50,21 @@ def fit_plan(plan, source):
     return {**plan, "cues": fitted}
 
 
-def probe(path):
-    return float(subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(path)], text=True, timeout=30))
-
-
-def sha(path):
-    with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
-
-
 def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
                     "-n", *map(str, args)], check=True, timeout=180)
 
 
-def levels(path):
-    p = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(path),
-                        "-af", "ebur128=peak=true", "-f", "null", "-"],
-                       capture_output=True, text=True, check=True, timeout=180)
-    s = p.stderr.rsplit("Summary:", 1)[-1]
-    return float(s.split("I:")[1].split()[0]), float(s.split("Peak:")[1].split()[0])
-
-
 def package(plan, library, voice, video, source_srt, music, chimes, out, tts_factory=None):
     """All destinations must be fresh. No upload or approval is performed."""
     duration = plan["duration_seconds"]
-    if not isinstance(duration, (int, float)) or not 1 <= duration <= 1800:
+    if not isinstance(duration, (int, float)) or not math.isfinite(duration) or not 1 <= duration <= 1800:
         raise ValueError("Invalid duration")
-    for p in (video, music, chimes):
+    # The translated plan must match the video; only background stems may be shorter.
+    video_duration, video_start = reference_timeline(video)
+    if abs(video_duration - duration) >= .1 or abs(video_start) >= .1:
+        raise ValueError("Plan duration inconsistent with reference video")
+    for p in (music, chimes):
         if abs(probe(p) - duration) > 1.1:
             raise ValueError(f"Duration inconsistent with source: {p.name}")
     fitted = fit_plan(plan, source_srt)
@@ -127,3 +113,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
