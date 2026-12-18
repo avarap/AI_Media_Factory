@@ -13,6 +13,7 @@ WF_ROOT = ROOT.parent / "workflows" / "n8n"
 ALLOWED_TYPES = {
     "n8n-nodes-base.manualTrigger", "n8n-nodes-base.set", "n8n-nodes-base.code",
     "n8n-nodes-base.httpRequest", "n8n-nodes-base.convertToFile",
+    "n8n-nodes-base.splitInBatches",
 }
 
 
