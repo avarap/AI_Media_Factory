@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 from .localize_voice import render
-from .localize_qa import levels, probe, reference_timeline, sha
+from .localize_qa import audit, levels, probe, reference_timeline, sha
 
 STAMP = re.compile(r"(\d\d):(\d\d):(\d\d),(\d{3})")
 TIMING = re.compile(r"(\d\d:\d\d:\d\d,\d{3}) --> (\d\d:\d\d:\d\d,\d{3})")
@@ -57,17 +57,23 @@ def ffmpeg(*args):
 
 def package(plan, library, voice, video, source_srt, music, chimes, out, tts_factory=None):
     """All destinations must be fresh. No upload or approval is performed."""
-    duration = plan["duration_seconds"]
-    if not isinstance(duration, (int, float)) or not math.isfinite(duration) or not 1 <= duration <= 1800:
+    requested_duration = plan["duration_seconds"]
+    if not isinstance(requested_duration, (int, float)) or not math.isfinite(requested_duration) or not 1 <= requested_duration <= 1800:
         raise ValueError("Invalid duration")
-    # The translated plan must match the video; only background stems may be shorter.
+    # The actual video stream owns the timeline. Accept only the observed class
+    # of small positive padding or sub-frame rounding, not a different video.
     video_duration, video_start = reference_timeline(video)
-    if abs(video_duration - duration) >= .1 or abs(video_start) >= .1:
+    delta = requested_duration - video_duration
+    if not 1 <= video_duration <= 1800 or not -.1 < delta <= 1.1 or abs(video_start) >= .1:
         raise ValueError("Plan duration inconsistent with reference video")
+    duration = math.floor(video_duration * 1000 + 1e-6) / 1000
     for p in (music, chimes):
-        if abs(probe(p) - duration) > 1.1:
+        stem_duration = probe(p)
+        if not math.isfinite(stem_duration) or abs(stem_duration - duration) > 1.1:
             raise ValueError(f"Duration inconsistent with source: {p.name}")
-    fitted = fit_plan(plan, source_srt)
+    # Revalidate every original cue against the shorter timeline BEFORE TTS.
+    # A speech overrun raises in render(); do not truncate existing narration.
+    fitted = fit_plan({**plan, "duration_seconds": duration}, source_srt)
     out.mkdir(parents=True, exist_ok=False)
     stem = out / "voice.en.wav"
     render(fitted, library, stem, voice, tts_factory=tts_factory)
@@ -84,18 +90,22 @@ def package(plan, library, voice, video, source_srt, music, chimes, out, tts_fac
     ffmpeg("-i", premix, "-af",
            f"volume={-15.7-loud}dB,alimiter=limit=0.78:attack=5:release=100:latency=1:level=0",
            "-c:a", "aac", "-b:a", "192k", final)
-    loud, peak = levels(final)
-    if not (-18 < loud < -13 and peak <= -1 and abs(probe(final) - duration) < .1):
-        raise ValueError("Final audio QA failed")
-    ffmpeg("-xerror", "-i", final, "-f", "null", "-")
+    checked = audit(video, final)
+    if not checked["technical_pass"]:
+        raise ValueError("Final audio QA failed: " + ", ".join(checked["technical_failures"]))
     (out / "voice.en.fit.json").write_text(json.dumps(fitted, ensure_ascii=False, indent=2))
     manifest = {
         "state": "DRAFT", "publishable": False, "language": "en", "voice": voice,
-        "duration_seconds": probe(final), "lufs": loud, "true_peak": peak,
-        "file_sha256": sha(final),
-        "sources": {name: sha(p) for name, p in
-                    (("video", video), ("srt", source_srt), ("music", music), ("chimes", chimes))},
-        "qa_blockers": ["human_review", "rights_review", "stem_alignment_review"],
+        "duration_seconds": checked["audio_seconds"],
+        "requested_duration_seconds": requested_duration,
+        "reference_duration_seconds": video_duration,
+        "duration_adjustment_seconds": round(duration - requested_duration, 6),
+        "lufs": checked["lufs"], "true_peak": checked["true_peak_dbtp"],
+        "file_sha256": checked["file_sha256"],
+        "sources": {"video": checked["video_sha256"],
+                    **{name: sha(p) for name, p in
+                       (("srt", source_srt), ("music", music), ("chimes", chimes))}},
+        "qa_blockers": checked["qa_blockers"],
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return manifest
@@ -113,4 +123,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
