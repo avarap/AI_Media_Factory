@@ -149,3 +149,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] P0 V03: CRUD persistente de tópicos y borradores (editar/duplicar/archivar), selector HUD, preview ficha/timeline y render DRAFT; reutilizar Estudio/API/cola, no otro servicio.
 
 - [x] P0 G05: primer render real wall-cta-v1 de 12 s/288 cuadros en GEEKOM, QA DRAFT emitido y copia a Filebrowser (terminal TONI, 19/12; [checkpoint](docs/CURRENT_STATE.md)). Pendiente revisión de imagen/voz/derechos; no equivale a prueba de cola ni permiso de publicación.
+
+
+- [ ] PR #44 · Probar wall-checks-v2 desde Estudio y WF10 en cola aislada con PostgreSQL, worker y placas originales. Revisar audio, técnica y derechos. Mantener publicación manual.
