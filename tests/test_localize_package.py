@@ -1,4 +1,5 @@
 import shutil
+import subprocess
 import tempfile
 import unittest
 import wave
@@ -44,8 +45,17 @@ class Tests(unittest.TestCase):
                 w.setparams((1, 2, 24000, 0, "NONE", ""))
                 w.writeframes((amplitude * 32000 * np.sin(2*np.pi*220*t)).astype("<i2").tobytes())
             return p
-        video, music, chimes = wav("reference.wav", 0), wav("music.wav", .08), wav("chimes.wav", .02)
+        video = self.root / "reference.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                        "color=c=black:s=64x64:r=25:d=4", "-c:v", "mpeg4", str(video)],
+                       check=True)
+        music, chimes = wav("music.wav", .08), wav("chimes.wav", .02)
         out = self.root / "out"
+        wrong_plan = {**self.plan, "duration_seconds": 5}
+        with self.assertRaisesRegex(ValueError, "reference video"):
+            package(wrong_plan, self.root, "af_heart", video, self.srt,
+                    music, chimes, out, tts_factory=lambda _: FakeTTS())
+        self.assertFalse(out.exists())
         result = package(self.plan, self.root, "af_heart", video, self.srt,
                          music, chimes, out, tts_factory=lambda _: FakeTTS())
         self.assertFalse(result["publishable"])
@@ -54,3 +64,4 @@ class Tests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             package(self.plan, self.root, "af_heart", video, self.srt,
                     music, chimes, out, tts_factory=lambda _: FakeTTS())
+
