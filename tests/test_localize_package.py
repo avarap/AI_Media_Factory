@@ -1,3 +1,4 @@
+import json
 import shutil
 import subprocess
 import tempfile
@@ -51,17 +52,43 @@ class Tests(unittest.TestCase):
                        check=True)
         music, chimes = wav("music.wav", .08), wav("chimes.wav", .02)
         out = self.root / "out"
-        wrong_plan = {**self.plan, "duration_seconds": 5}
-        with self.assertRaisesRegex(ValueError, "reference video"):
-            package(wrong_plan, self.root, "af_heart", video, self.srt,
+        for wrong_duration in (3, 6):
+            with self.assertRaisesRegex(ValueError, "reference video"):
+                package({**self.plan, "duration_seconds": wrong_duration},
+                        self.root, "af_heart", video, self.srt,
+                        music, chimes, out, tts_factory=lambda _: FakeTTS())
+            self.assertFalse(out.exists())
+        # A cue from the original SRT outside the actual video must never be clipped.
+        long_srt = self.root / "long.srt"
+        long_srt.write_text("1\n00:00:04,000 --> 00:00:04,800\nHola\n")
+        invalid = {**self.plan, "duration_seconds": 5,
+                   "cues": [{"id": "1", "start_ms": 4000, "end_ms": 4800, "text": "Hi"}]}
+        with self.assertRaisesRegex(ValueError, "Invalid cue timing"):
+            package(invalid, self.root, "af_heart", video, long_srt,
                     music, chimes, out, tts_factory=lambda _: FakeTTS())
         self.assertFalse(out.exists())
-        result = package(self.plan, self.root, "af_heart", video, self.srt,
+        padded_plan = {**self.plan, "duration_seconds": 5}
+        result = package(padded_plan, self.root, "af_heart", video, self.srt,
                          music, chimes, out, tts_factory=lambda _: FakeTTS())
         self.assertFalse(result["publishable"])
         self.assertEqual(result["state"], "DRAFT")
+        self.assertEqual(result["requested_duration_seconds"], 5)
+        self.assertEqual(result["reference_duration_seconds"], 4)
+        self.assertEqual(result["duration_adjustment_seconds"], -1)
+        self.assertEqual(json.loads((out/"voice.en.fit.json").read_text())["duration_seconds"], 4)
+        self.assertEqual(padded_plan["duration_seconds"], 5)
+        self.assertEqual(result["qa_blockers"],
+                         ["human_review", "rights_review", "stem_alignment_review"])
+        # If speech itself exceeds its (now shorter) slot, reject rather than cut it.
+        class LongTTS:
+            def create(self, *args, **kwargs):
+                return np.full(48000, .1, dtype="float32"), 24000
+        rejected = self.root / "speech-overrun"
+        with self.assertRaisesRegex(ValueError, "exceeds slot"):
+            package(padded_plan, self.root, "af_heart", video, self.srt,
+                    music, chimes, rejected, tts_factory=lambda _: LongTTS())
+        self.assertFalse((rejected/"audio.en.m4a").exists())
         self.assertAlmostEqual(probe(out/"audio.en.m4a"), 4, places=1)
         with self.assertRaises(FileExistsError):
             package(self.plan, self.root, "af_heart", video, self.srt,
                     music, chimes, out, tts_factory=lambda _: FakeTTS())
-

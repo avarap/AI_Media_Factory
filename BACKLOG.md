@@ -123,3 +123,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] P0 #6 / V03: enforce per-batch cue membership in WF 05 before handoff to WF 08; direct JS checks passed (valid and swapped IDs), Node regression suite and real n8n pending. Keep manual review and DRAFT.
 
 - [ ] P0 #6: QA del M4A inglés v2 contra MP4 original en GEEKOM usando `longform.localize_qa`; diferencia de duración, formato, LUFS, pico, decodificación y hashes. 8/8 Python y 9/9 Node en scratch; pendiente escucha/QA real y despliegue aislado de cola. No sustituir automáticamente la pista.
+
+- [x] P0 #6: QA técnica real del M4A inglés v3 en GEEKOM: 900/900 s, -15.9 LUFS, -3.7 dBTP, sin fallos. [Evidencia](docs/MIF_AUDIO_QUEUE_PILOT.md). No equivale a aprobación editorial.
+- [ ] P0 #6: Probar corrección automática de duración y QA compartida en cola aislada con fuente real; revisión auditiva y derechos v3 antes de sustituir pista. No desplegar ni activar automáticamente.
