@@ -3,6 +3,6 @@
     "video": "/localization/source/full.mp4",
     "source_srt": "/localization/source/full.es.srt",
     "music": "/localization/stems/music.wav",
-    "chimes": "/localization/stems/chimes.wav"
+    "chimes": "/localization/stems/timer.wav"
   }
 }
