@@ -82,11 +82,22 @@ def inventory(video_root, production_root):
         if not music and not signals:
             continue
         key = relative(folder, production_root)
+        # These two edition mixers explicitly consume timer.wav, not the
+        # intermediate chimes.wav. Other editions still require review.
+        parts = Path(key).parts
+        uses_timer = len(parts) == 3 and parts[0] in ("cero01", "enero27-v1") and parts[1] == "work"
+        preferred = [p for p in signals if p.name.lower() == "timer.wav"]
+        selected = (preferred[0] if uses_timer and len(preferred) == 1
+                    else signals[0] if not uses_timer and len(signals) == 1
+                    else None)
         siblings = items + prod_by_dir.get(folder / "package", [])
         sources[key] = {"workspace": key,
                         "music_candidates": [relative(p, production_root) for p in music],
                         "signal_candidates": [relative(p, production_root) for p in signals],
-                        "complete_pair": len(music) == len(signals) == 1}
+                        "selected_signal": relative(selected, production_root),
+                        "signal_selection": ("edition_timer" if selected and uses_timer
+                                             else "single_candidate" if selected else "needs_review"),
+                        "complete_pair": len(music) == 1 and selected is not None}
         for p in siblings:
             name = p.name.lower()
             if p.suffix.lower() == ".mp4":
@@ -113,8 +124,12 @@ def inventory(video_root, production_root):
             if len(exact) > 1:
                 status = "ambiguous_video_matches"
             elif len(exact) == 1:
-                status = ("review_matched_assets" if exact[0]["complete_pair"] and caption
-                          else "missing_source_assets")
+                if exact[0]["complete_pair"] and caption:
+                    status = "review_matched_assets"
+                elif caption and exact[0]["music_candidates"] and exact[0]["signal_candidates"]:
+                    status = "review_ambiguous_stems"
+                else:
+                    status = "missing_source_assets"
             elif matches:
                 status = "review_srt_matches"
             else:
