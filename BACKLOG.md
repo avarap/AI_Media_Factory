@@ -172,3 +172,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 - [x] Producciones con búsqueda, paginación, carpeta, estado, origen y detección de pistas externas.
 - [ ] Exportar automáticamente una carpeta por versión con vídeo base y audios y subtítulos por idioma, sin sobrescribir material.
+
+- [x] WF10 y Estudio comparten síntesis VoxCPM2 opcional ES/EN para tres flexiones de pared.
+- [ ] Probar perfil MIF-Coach-ES-01 en GEEKOM desde ambos clientes y escuchar las dos versiones.

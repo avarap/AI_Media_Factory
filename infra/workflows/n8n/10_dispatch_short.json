@@ -58,6 +58,12 @@
               "name": "narration",
               "value": true,
               "type": "boolean"
+            },
+            {
+              "id": "short-vox",
+              "name": "vox",
+              "value": "",
+              "type": "string"
             }
           ]
         },
@@ -74,7 +80,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const p=$input.first().json;\nif(p.confirm_enqueue!==true)throw Error(\"Confirm reviewed draft\");\nif(!/^[A-Za-z0-9._:-]{8,128}$/.test(p.idempotency_key||\"\"))throw Error(\"Invalid idempotency key\");\nif(p.template_id===\"challenge-v3\"){\n const {template_id,exercise,reps,hud,narration}=p;\n if(![\"wall\",\"squat\"].includes(exercise)||![2,3,4].includes(reps)||![\"checks\",\"counter\"].includes(hud)||typeof narration!==\"boolean\")throw Error(\"Invalid challenge\");\n return [{json:{idempotency_key:p.idempotency_key,recipe:{template_id,exercise,reps,hud,narration}}}];\n}\nif(![\"wall-cta-v1\",\"wall-checks-v2\"].includes(p.template_id))throw Error(\"Unknown Short template\");\nreturn [{json:{idempotency_key:p.idempotency_key,recipe:{template_id:p.template_id}}}];"
+        "jsCode": "const p=$input.first().json;\nif(p.confirm_enqueue!==true)throw Error(\"Confirm reviewed draft\");\nif(!/^[A-Za-z0-9._:-]{8,128}$/.test(p.idempotency_key||\"\"))throw Error(\"Invalid idempotency key\");\nconst vox=p.vox??\"\";\nif(vox!==\"\"&&(![\"es\",\"en\"].includes(vox)||p.template_id!==\"challenge-v3\"||p.exercise!==\"wall\"||p.reps!==3||p.narration!==true))throw Error(\"Invalid Vox challenge\");\nif(p.template_id===\"challenge-v3\"){\n const {template_id,exercise,reps,hud,narration}=p;\n if(![\"wall\",\"squat\"].includes(exercise)||![2,3,4].includes(reps)||![\"checks\",\"counter\"].includes(hud)||typeof narration!==\"boolean\")throw Error(\"Invalid challenge\");\n return [{json:{idempotency_key:p.idempotency_key,recipe:{template_id,exercise,reps,hud,narration,...(vox?{vox}:{})}}}];\n}\nif(![\"wall-cta-v1\",\"wall-checks-v2\"].includes(p.template_id))throw Error(\"Unknown Short template\");\nreturn [{json:{idempotency_key:p.idempotency_key,recipe:{template_id:p.template_id}}}];"
       },
       "name": "Validar encargo",
       "type": "n8n-nodes-base.code",

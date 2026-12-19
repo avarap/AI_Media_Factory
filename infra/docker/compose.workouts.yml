@@ -42,6 +42,7 @@ services:
     cpus: 6
     mem_limit: 4g
     volumes:
+      - "${AMF_ROOT}/voicestudio-client:/run/amf-voice:ro"
       - "${AMF_ROOT}/production/exports:/app/out"
       - "${AMF_ROOT}/library/releases/v3-7ede7e48:/library:ro"
       - "${AMF_ROOT}/motion:/motion_plates:ro"

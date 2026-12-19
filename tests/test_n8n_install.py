@@ -15,6 +15,12 @@ class InstallerTests(unittest.TestCase):
         self.assertTrue(all(w["active"] is False for _, w in batch))
         self.assertEqual(len({w["id"] for _, w in batch}), 6)
 
+    def test_only_short(self):
+        (filename, w), = installer.batch("vox-v1", shorts_only=True)
+        self.assertEqual(filename, "10_dispatch_short.json")
+        self.assertFalse(w["active"])
+        self.assertTrue(w["name"].endswith("vox-v1"))
+
     def test_duplicate_name_or_id_stops(self):
         batch = installer.batch()
         w = batch[0][1]
