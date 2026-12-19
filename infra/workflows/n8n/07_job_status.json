@@ -1,0 +1,139 @@
+{
+  "name": "MIF · V2 · Estado del trabajo",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "00000000-0000-4000-8000-140000000001",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "job-0",
+              "name": "job_id",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Parámetros",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "00000000-0000-4000-8000-140000000002",
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const id=$input.first().json.job_id;if(typeof id!==\"string\"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error(\"Invalid job UUID\");return [{json:{job_id:id}}];"
+      },
+      "name": "Validar UUID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "00000000-0000-4000-8000-140000000003",
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "name": "Consultar API",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://amf-api:8000/v1/jobs/' + $json.job_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "00000000-0000-4000-8000-140000000004",
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const j=$input.first().json;if(!j.id||!j.state)throw Error(\"Unexpected API response\");return [{json:{job_id:j.id,queue_state:j.state,editorial_state:\"DRAFT\",publishable:false,result:j.result??null}}];"
+      },
+      "name": "Resultado DRAFT",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "00000000-0000-4000-8000-140000000005",
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Parámetros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parámetros": {
+      "main": [
+        [
+          {
+            "node": "Validar UUID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar UUID": {
+      "main": [
+        [
+          {
+            "node": "Consultar API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar API": {
+      "main": [
+        [
+          {
+            "node": "Resultado DRAFT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

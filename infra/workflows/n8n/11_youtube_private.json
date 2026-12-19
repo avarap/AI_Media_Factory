@@ -1,0 +1,689 @@
+{
+  "name": "MIF · 11 · YouTube privado ES EN · 3x",
+  "nodes": [
+    {
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "f34de5e8-7882-4271-b198-39046cd35ed8",
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Prueba",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "09a9941b-e34e-4e94-91cf-506a5397305c",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6965f05a-4c57-4691-bdff-5a29f4a85f5f",
+              "name": "subirPrivado",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "6641bbad-8e3f-462f-ab7f-6ad990d18650",
+              "name": "canal",
+              "value": "Muscle In Frames",
+              "type": "string"
+            },
+            {
+              "id": "9e5f72ce-f330-42a6-945b-3ce02ff2cea9",
+              "name": "canalId",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "3a74d84f-d5a0-432b-a291-771be6202270",
+              "name": "videoId",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        225,
+        0
+      ]
+    },
+    {
+      "name": "Canal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "517163eb-9b85-47e6-8a07-7de41b7c940e",
+      "parameters": {
+        "method": "GET",
+        "url": "https://youtube.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&mine=true",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 120000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "position": [
+        450,
+        0
+      ]
+    },
+    {
+      "name": "Destino",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "83ee4341-107f-490d-84ae-5bf919b90476",
+      "parameters": {
+        "jsCode": "const a=$input.first().json.items, p=$('Prueba').first().json;\nconst c=a?.length===1 && a[0];\nif(!c || c.snippet.title.trim().toLowerCase()!==p.canal.trim().toLowerCase() || (p.canalId && c.id!==p.canalId))throw Error('Revisa el canal OAuth');\nif(p.videoId && !/^[A-Za-z0-9_-]{11}$/.test(p.videoId))throw Error('videoId inválido');\nif(p.subirPrivado===true && !p.canalId)throw Error('Falta canalId verificado');\nreturn [{json:{channel:c.id,canal:c.snippet.title,uploads:c.contentDetails.relatedPlaylists.uploads,write:p.subirPrivado===true}}];"
+      },
+      "position": [
+        675,
+        0
+      ]
+    },
+    {
+      "name": "Recientes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "39652bca-530b-4d78-9849-f1d3487295a4",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://youtube.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId={{ $json.uploads }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 120000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "position": [
+        900,
+        0
+      ]
+    },
+    {
+      "name": "Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "aa64de4f-00aa-4b5b-888f-3efc465a69b8",
+      "parameters": {
+        "jsCode": "const title='Sin excusas · 3 flexiones de pared';\nconst matches=$input.first().json.items.filter(x=>x.snippet.title===title);\nconst id=$('Prueba').first().json.videoId;\nif(!id && matches.length)throw Error('Ya existe. Revisa y usa videoId: '+matches.map(x=>x.contentDetails.videoId).join(', '));\nreturn [{json:{title,id,create:!id}}];"
+      },
+      "position": [
+        1125,
+        0
+      ]
+    },
+    {
+      "name": "Nuevo",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "id": "2bc80c2e-13fd-49eb-8924-7f2b50dad90f",
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbf752f5-03de-4a90-a9b0-a6277dadcac4",
+              "leftValue": "={{ $json.create }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        1350,
+        0
+      ]
+    },
+    {
+      "name": "MP4 privado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "5ba6d434-c5ad-45c1-9239-35b81d4f163c",
+      "parameters": {
+        "jsCode": "function media(meta,bytes,type){\n const b='mif_3x_9c43d2c5';\n const start='--'+b+'\\r\\nContent-Type: application/json; charset=UTF-8\\r\\n\\r\\n'+JSON.stringify(meta)+'\\r\\n--'+b+'\\r\\nContent-Type: '+type+'\\r\\n\\r\\n';\n const data=Buffer.concat([Buffer.from(start),bytes,Buffer.from('\\r\\n--'+b+'--\\r\\n')]).toString('base64');\n return {json:{},binary:{data:{data,mimeType:'multipart/related; boundary='+b,fileName:'upload.bin'}}};\n}\nconst bytes=Buffer.from('__LOCAL_MP4__','base64');\nif(bytes.length!==2688938 || bytes.toString('ascii',4,8)!=='ftyp')throw Error('Usa el JSON empaquetado con el MP4 del piloto');\nreturn [media({snippet:{title:$('Plan').first().json.title,description:'Tres flexiones de pared a tu ritmo. ¿Te apuntas?',categoryId:'17',defaultLanguage:'es',defaultAudioLanguage:'es',tags:['mif-3x-561390b801da']},localizations:{en:{title:'No excuses · 3 wall push-ups',description:'Three wall push-ups at your own pace. Are you in?'}},status:{privacyStatus:'private'}},bytes,'video/mp4')];"
+      },
+      "position": [
+        1575,
+        0
+      ]
+    },
+    {
+      "name": "Subir privado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "3dae72d6-4918-4ce4-991a-77312c5460af",
+      "parameters": {
+        "method": "POST",
+        "url": "https://youtube.googleapis.com/upload/youtube/v3/videos?uploadType=multipart&part=snippet,status,localizations&notifySubscribers=false",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 120000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data"
+      },
+      "position": [
+        1800,
+        0
+      ]
+    },
+    {
+      "name": "Leer vídeo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "cb404593-c6de-4d37-a4ce-dcd5cf0a7a0c",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://youtube.googleapis.com/youtube/v3/videos?part=snippet,status,localizations&id={{ $json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 120000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "position": [
+        2025,
+        0
+      ]
+    },
+    {
+      "name": "Verificar vídeo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "a3818d18-8a13-4990-914f-499f5c2ba5d7",
+      "parameters": {
+        "jsCode": "const v=$input.first().json.items?.[0];\nif(!v || v.snippet.channelId!==$('Destino').first().json.channel || v.status.privacyStatus!=='private' || !v.snippet.tags?.includes('mif-3x-561390b801da') || v.snippet.defaultLanguage!=='es' || !v.localizations?.en?.title || ['failed','rejected','deleted'].includes(v.status.uploadStatus))throw Error('Comprueba ID, procesamiento, canal, privacidad y traducción EN antes de continuar');\nreturn [{json:{id:v.id,status:v.status.uploadStatus,privacy:v.status.privacyStatus}}];"
+      },
+      "position": [
+        2250,
+        0
+      ]
+    },
+    {
+      "name": "Pistas actuales",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "d35d8a12-3c39-49d6-bc20-53fb903fb0c1",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://youtube.googleapis.com/youtube/v3/captions?part=snippet&videoId={{ $(\"Verificar vídeo\").first().json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 120000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "position": [
+        2475,
+        0
+      ]
+    },
+    {
+      "name": "Faltantes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "f3968d37-59ac-43f2-82b5-854f86a005a2",
+      "parameters": {
+        "jsCode": "const items=$input.first().json.items;\nconst langs=['es','en'].filter(l=>!items.some(i=>i.snippet.language===l && i.snippet.trackKind!=='ASR'));\nreturn [{json:{langs,needed:langs.length>0}}];"
+      },
+      "position": [
+        2700,
+        0
+      ]
+    },
+    {
+      "name": "Faltan pistas",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "id": "8b0bbb1d-c4f4-476a-84a5-e9f538a3f181",
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0daea8c-9124-420d-a6fb-cf64764a0a41",
+              "leftValue": "={{ $json.needed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        2925,
+        0
+      ]
+    },
+    {
+      "name": "Preparar SRT",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "394453a0-cbb9-4337-8496-486fd8fcc4c8",
+      "parameters": {
+        "jsCode": "function media(meta,bytes,type){\n const b='mif_3x_9c43d2c5';\n const start='--'+b+'\\r\\nContent-Type: application/json; charset=UTF-8\\r\\n\\r\\n'+JSON.stringify(meta)+'\\r\\n--'+b+'\\r\\nContent-Type: '+type+'\\r\\n\\r\\n';\n const data=Buffer.concat([Buffer.from(start),bytes,Buffer.from('\\r\\n--'+b+'--\\r\\n')]).toString('base64');\n return {json:{},binary:{data:{data,mimeType:'multipart/related; boundary='+b,fileName:'upload.bin'}}};\n}\nconst subs={\"es\": \"1\\n00:00:00,180 --> 00:00:01,330\\n¡Sin excusas!\\n\\n2\\n00:00:01,380 --> 00:00:02,950\\nTres flexiones de pared.\\n\\n3\\n00:00:03,450 --> 00:00:04,230\\n¡Una!\\n\\n4\\n00:00:04,480 --> 00:00:06,020\\n¡Vamos, tú puedes!\\n\\n5\\n00:00:06,900 --> 00:00:07,640\\n¡Dos!\\n\\n6\\n00:00:08,000 --> 00:00:09,650\\nUna más, conmigo.\\n\\n7\\n00:00:10,240 --> 00:00:11,090\\n¡Y tres!\\n\\n8\\n00:00:11,100 --> 00:00:11,990\\n¡Bien hecho!\\n\\n\", \"en\": \"1\\n00:00:00,180 --> 00:00:01,330\\nNo excuses!\\n\\n2\\n00:00:01,380 --> 00:00:02,950\\nThree wall push-ups.\\n\\n3\\n00:00:03,450 --> 00:00:04,230\\nOne!\\n\\n4\\n00:00:04,480 --> 00:00:06,020\\nCome on, you've got this!\\n\\n5\\n00:00:06,900 --> 00:00:07,640\\nTwo!\\n\\n6\\n00:00:08,000 --> 00:00:09,650\\nOne more, with me.\\n\\n7\\n00:00:10,130 --> 00:00:11,100\\nAnd three!\\n\\n8\\n00:00:11,120 --> 00:00:11,990\\nWell done!\\n\\n\"};\nreturn $input.first().json.langs.map(language=>media({snippet:{videoId:$('Verificar vídeo').first().json.id,language,name:language==='es'?'Español':'English',isDraft:false}},Buffer.from(subs[language]),'application/octet-stream'));"
+      },
+      "position": [
+        3150,
+        0
+      ]
+    },
+    {
+      "name": "Subir SRT",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "290f659d-269f-4c7e-b320-a1fe9e3b5353",
+      "parameters": {
+        "method": "POST",
+        "url": "https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 120000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data"
+      },
+      "position": [
+        3375,
+        0
+      ]
+    },
+    {
+      "name": "Unificar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "8c2b632a-54ec-4016-ac1b-07f7b53cb9cd",
+      "parameters": {
+        "jsCode": "return [{json:{pistas:$input.all().length}}];"
+      },
+      "position": [
+        3600,
+        0
+      ]
+    },
+    {
+      "name": "Leer pistas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "be2a909c-e6bf-4d62-acc2-a6e5867ea3d7",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://youtube.googleapis.com/youtube/v3/captions?part=snippet&videoId={{ $(\"Verificar vídeo\").first().json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 120000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "position": [
+        3825,
+        0
+      ]
+    },
+    {
+      "name": "Resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "200a8964-314c-4dcf-8371-8a3a9ed7cc1f",
+      "parameters": {
+        "jsCode": "const v=$('Verificar vídeo').first().json;\nconst tracks=$input.first().json.items.map(x=>x.snippet).filter(s=>s.trackKind!=='ASR');\nconst status=['es','en'].map(l=>({language:l,status:tracks.find(s=>s.language===l&&!s.isDraft)?.status||'missing'}));\nreturn [{json:{...v,tracks:status,verified:v.status==='processed'&&status.every(x=>x.status==='serving'),studio:'https://studio.youtube.com/video/'+v.id+'/edit',audioEN:'Añadir manualmente MIF-3x.en.m4a en Idiomas'}}];"
+      },
+      "position": [
+        4050,
+        0
+      ]
+    },
+    {
+      "name": "Permiso privado",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "id": "ee61abcf-1f8c-4ba2-b9e5-08f0a572276c",
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "48d17309-c832-4ac9-893e-ef4b53814446",
+              "leftValue": "={{ $json.write }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        850,
+        320
+      ]
+    },
+    {
+      "name": "Simulación OK",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "8ed36259-b698-4467-b4f4-59c541664741",
+      "parameters": {
+        "jsCode": "return [{json:{canalId:$json.channel,canal:$json.canal,mensaje:'Sin escritura. Comprueba el canal y copia canalId en Prueba antes de activar subirPrivado.'}}];"
+      },
+      "position": [
+        850,
+        560
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Prueba",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prueba": {
+      "main": [
+        [
+          {
+            "node": "Canal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Canal": {
+      "main": [
+        [
+          {
+            "node": "Destino",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recientes": {
+      "main": [
+        [
+          {
+            "node": "Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan": {
+      "main": [
+        [
+          {
+            "node": "Nuevo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nuevo": {
+      "main": [
+        [
+          {
+            "node": "MP4 privado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Leer vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MP4 privado": {
+      "main": [
+        [
+          {
+            "node": "Subir privado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Subir privado": {
+      "main": [
+        [
+          {
+            "node": "Leer vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer vídeo": {
+      "main": [
+        [
+          {
+            "node": "Verificar vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar vídeo": {
+      "main": [
+        [
+          {
+            "node": "Pistas actuales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pistas actuales": {
+      "main": [
+        [
+          {
+            "node": "Faltantes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Faltantes": {
+      "main": [
+        [
+          {
+            "node": "Faltan pistas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Faltan pistas": {
+      "main": [
+        [
+          {
+            "node": "Preparar SRT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Leer pistas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar SRT": {
+      "main": [
+        [
+          {
+            "node": "Subir SRT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Subir SRT": {
+      "main": [
+        [
+          {
+            "node": "Unificar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unificar": {
+      "main": [
+        [
+          {
+            "node": "Leer pistas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer pistas": {
+      "main": [
+        [
+          {
+            "node": "Resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Destino": {
+      "main": [
+        [
+          {
+            "node": "Permiso privado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Permiso privado": {
+      "main": [
+        [
+          {
+            "node": "Recientes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Simulación OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  }
+}

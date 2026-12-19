@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "channel": "muscle-in-frames",
+  "observed_at": "2026-12-18T07:26:00+01:00",
+  "source": "User-provided Studio screenshots 07:18–07:26; manual transcription; no API",
+  "historical_period": {
+    "start": "2026-11-19",
+    "end": "2026-12-16",
+    "views": 251,
+    "watch_hours_total": 6.3,
+    "watch_hours_ypp_valid": null,
+    "net_subscribers": 11,
+    "monthly_audience": 122,
+    "channel_traffic_pct": {
+      "suggested": 62,
+      "external": 12,
+      "channel_pages": 8
+    },
+    "audience_pct": {
+      "new": 99.2,
+      "occasional": 0.8,
+      "regular": 0
+    },
+    "watch_time_device_pct": {
+      "tv": 53,
+      "mobile": 38.5,
+      "computer": 8,
+      "tablet": 0.6
+    },
+    "watch_time_subscriber_pct": {
+      "subscribed": 5.6,
+      "not_subscribed": 94.4
+    }
+  },
+  "realtime": {
+    "views_48h": 388,
+    "subscribers_total": 37,
+    "top_videos_48h": [
+      {
+        "title": "Full Body de pie en casa",
+        "views": 202,
+        "promoted": true
+      },
+      {
+        "title": "¿Haces bien el curl de bíceps?",
+        "views": 56
+      },
+      {
+        "title": "Brazos en casa para principiantes",
+        "views": 21
+      }
+    ]
+  },
+  "shorts_historical": {
+    "views": 80,
+    "engaged_views": 28,
+    "likes": 0,
+    "net_subscribers": 0,
+    "stayed_to_watch_pct": 50,
+    "swiped_away_pct": 50,
+    "traffic_pct": {
+      "search": 75,
+      "shorts_feed": 11.2,
+      "browse": 10,
+      "channel_pages": 3.8,
+      "direct_or_unknown": 0
+    }
+  },
+  "latest_short": {
+    "title": "¿Haces bien el curl de bíceps?",
+    "age_minutes": 1056,
+    "views": 56,
+    "average_percentage_viewed": 105.3,
+    "likes": 0
+  },
+  "catalog": {
+    "longs": {
+      "public": 5,
+      "private": 4
+    },
+    "shorts": {
+      "total": 18
+    },
+    "playlists": {
+      "public": 2,
+      "private": 1
+    }
+  },
+  "promotions": {
+    "status": "active",
+    "promoted_title": "Full Body de pie en casa",
+    "organic_views": null,
+    "organic_subscribers": null
+  },
+  "ypp_display": {
+    "as_of": "2026-12-12",
+    "displayed_subscribers": 37,
+    "displayed_valid_watch_hours": 0,
+    "displayed_valid_shorts_views": 0,
+    "current_valid_watch_hours": null,
+    "current_valid_shorts_views": null,
+    "current_eligible_subscribers": null
+  },
+  "limitations": [
+    "Historical panels end on Dec 16; realtime and promotion reporting windows differ; do not subtract or sum.",
+    "Promotion active; channel-level acquisition cannot be identified as organic from totals. Campaign financial details remain private.",
+    "YPP counter cutoff precedes launch, unknown current valid hours/views; displayed zeros are not current zeros.",
+    "No direct DB write performed; no screenshots, usernames or credentials included."
+  ]
+}

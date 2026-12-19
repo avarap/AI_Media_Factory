@@ -72,3 +72,43 @@ Fuente: dos capturas de YouTube Studio aportadas por Toni; no acceso directo a A
 | Primeras 11 h 39 min | Short sentadilla: vistas / porcentaje medio visto | 3 / 15 % |
 
 Decisión: 89/142 (62,7 %) vistas recientes corresponden a los dos largos identificados. Priorizar una nueva rutina larga diferenciada (tren superior si catálogo y revisión lo permiten), no duplicar Full Body publicado. Mantener Shorts complementarios y medir a edad comparable. No concluir que bilingüe supera español: faltan impresiones, edad y retención por pieza. Tres vistas no permiten evaluar el Short de sentadilla. Media agregada aproximada 94 s/vista, mezcla formatos. Horas válidas YPP desconocidas. No comprar tráfico. Solicitar en próxima revisión CTR, impresiones, retención y horas válidas; no imputar valores faltantes. No se ha escrito en PostgreSQL.
+
+
+## Revisión operativa — 18/12/2026 (prevalece sobre calendario anterior)
+
+Fuente: capturas de Studio de Toni, 07:18–07:26 Madrid, sin API. Ver [snapshot](../channels/MuscleInFrames/analytics/2026-12-18T0726+0100.json). Se observa 388 vistas recientes (48 h), 37 suscriptores totales, 251 vistas y 6,3 h totales con corte 16/12, 122 audiencia mensual. El Full Body de pie registra 202 vistas recientes y está promocionado; no atribuirlas a orgánico. Campaña activa, métricas de adquisición separadas y ventanas no reconciliadas. No aumentar gasto. El 62% sugeridos corresponde al panel histórico, no prueba que el crecimiento reciente sea orgánico. TV 53% del tiempo agregado; diseñar largos legibles en TV. Short curl 56 vistas y 105,3% visto a 17h36m, 0 likes; muestra insuficiente. Shorts históricos 80 vistas, 28 interesadas, 0 subs netos, 50% se quedaron viendo, 11,2% feed. Probar gancho y encuadre móvil. Ingresos muestra fecha de corte 12/12 y 0 horas/vistas válidas: **dato atrasado, no cero actual**. No inferir elegibilidad de los 37 subs. Oficial: https://support.google.com/youtube/answer/16869935 (exclusión de adquisición por promociones); https://support.google.com/youtube/answer/12843009 (desde 1/2/27 8.000 h o 20 M vistas válidas Shorts y 1.000 suscriptores para nuevos solicitantes). El acceso temprano permanece 500/3.000 h o 3 M Shorts, otras condiciones aplican. A 6 min/vista, 40.000 vistas válidas para 4.000 h y 80.000 para 8.000 h. No prometer fecha de aprobación.
+
+### 18–24 diciembre — usar inventario antes de renderizar
+Hay 9 largos totales (5 públicos, 4 privados), 18 Shorts totales y 3 listas; el reto 21 días está privado. Proponer a Toni revisar y hacer pública la lista ordenada; no cambiar visibilidad sin aprobación. Prioridad de cola editorial: responder a solicitud de rutina después de oficina, continuar reto, fuerza/movilidad inicial. Fechas tentativas, sujetas a QA y decisión humana; si no pasa revisión mover al siguiente hueco.
+
+| Fecha | Largo candidato | Short candidato |
+|---|---|---|
+| 18 dic | Movilidad de pie (privado) | Giro de pie (privado) |
+| 19 dic | Espalda y hombros (privado) | Remo vs apertura (privado) |
+| 20 dic | — | Comparación de curl (privado) |
+| 21 dic | Abdomen y coordinación (privado) | Coordinación de rodilla (privado) |
+| 22 dic | Descanso activo (privado) | Paso lateral (privado) |
+| 23–24 dic | Oficina 10–15 min (nuevo; adaptar rutina revisada si procede) | Un movimiento autónomo del largo |
+
+No publicar cinco largos en una semana automáticamente: son huecos candidatos; seleccionar hasta 3 según revisión y datos. Agrupar Shorts útiles sin upload duplicado. Desde 25 dic, mantener 2–3 largos y 5–7 Shorts por semana como techo operativo, ajustar cada semana, sin producir por volumen.
+
+### Prioridades (reutilizan IDs existentes, no duplican microtareas)
+
+| Prioridad / IDs | Responsable | Entrega / aceptación |
+|---|---|---|
+| P0 G08/V05 | ChatGPT/Codex + Toni | Separar observaciones orgánicas, pagadas y YPP, registrar fecha de corte, no imputar desconocidos; importación SQL pendiente de permiso/esquema/idempotencia |
+| P0 G01/G07 | Toni + Hermes editor | Inventario privado, calendario y primer brief oficina; aprobación técnica/licencia por pieza, no cambiar visibilidad automáticamente |
+| P0 V02/H06/H09/#6 | Codex + Hermes operador | Revisar PR #30, prueba offline real, conectar render privado al worker común; tres ciclos sin duplicados, registro DRAFT y hash |
+| P1 G03/G05/V01 | Claude/Codex | TV: texto, reloj y figura legibles en 16:9. Short: figura grande y demostración 9:16 sin marcos laterales innecesarios, comparar CORE/ANATOMY/HOOK sin duplicar subidas. V5 requiere licencia y revisión; no bloquear publicación de piezas ya revisadas. |
+| P1 G08 | Gemini/hermes editor | Una hipótesis semanal y variable principal; priorizar rutina oficina, movilidad, espalda o fuerza inicial; medir 24 h/72 h/7 d |
+
+Hitos orientativos hasta 31/01, no pronóstico: 30–40 largos y 50–70 Shorts públicos solo si pasan QA, 100–300 subs orgánicos, 300–1.000 horas válidas, 3 formatos con evidencia comparable. Recalibrar semanalmente. Priorizar largos sobre búsqueda de viralidad como única estrategia; mantener Short 100k aspiracional. No abrir otro canal aún. Usar [guía Hermes](HERMES_USER_GUIDE.md) para operación diaria. 
+
+
+## Recalibración por retención — 18/12/2026 (prevalece)
+
+[Snapshot proporcionado por Toni](../channels/MuscleInFrames/analytics/2026-12-18-retention-feedback.json): CTR 2,12%; largo gWZ8IvLkKTw 69% a 9 s y 23% a 63 s; Short L88fjJ-SXh0 106,5%→67,4% a 5 s. Desconocemos denominadores, ventana y origen; no son prueba causal. Objetivos experimentales (no promesas): CTR 4–5%, retención a 63 s 40–50%, Short a 5 s >85%.
+
+G01: nuevo largo de pie sin material con movimiento desde inicio, indicaciones durante calentamiento seguro. G05: error visible al inicio, corrección visual antes de 5 s; revisar que pose real y rótulo coincidan. Título español, miniatura breve con beneficio honesto. Los briefs `config/editorial/fullbody_15min_draft.json` y `config/editorial/short_error_correct_draft.json` son planes, no recetas de render ni aprobaciones. Validar con `python -m factory.editorial <brief.json>`; confirma estructura y tiempos declarados, no el idioma real ni la imagen. El generador de rutinas Estudio inicia marcha en t=0 manteniendo duración total y tiempos de transición; las anteriores recetas fijas no cambian.
+
+Medir por vídeo a 24/72/168 h, conservar fuente, fecha, ventana, impresiones y denominadores, y separar campaña de orgánico. Comparar edades y formatos similares, testar una variable dominante por lote. P2 localización/otros nichos; terminar solo dependencias críticas. Próximo: renderizar piloto privado usando placas aprobadas, comprobar inicio y respuesta en vídeo real, voz, derechos y técnica; no publicar.

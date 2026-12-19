@@ -1,0 +1,40 @@
+{
+  "state": "DRAFT",
+  "publishable": false,
+  "language": "es",
+  "format": "short",
+  "title": "Sentadilla: baja con control",
+  "thumbnail": "BAJA CON CONTROL",
+  "benefit": "Demostración visual de un descenso controlado",
+  "hypothesis": "Corrección visible antes de 5 s; comparar retención a 5 s y vistas interesadas con Shorts de duración similar.",
+  "safety_note": "Demostración sin carga, rango cómodo; no imitar el error y parar si duele.",
+  "hook": "¿Bajas demasiado rápido?",
+  "duration": 28,
+  "segments": [
+    {
+      "start": 0,
+      "end": 2,
+      "kind": "error",
+      "visual": "Mostrar brevemente descenso precipitado, rotulado ERROR. No pedir que lo imiten."
+    },
+    {
+      "start": 2,
+      "end": 5,
+      "kind": "correction",
+      "visual": "Corte a descenso controlado, rotulado CORRECTO; pies y cadera visibles.",
+      "cue": "Baja despacio, sin dejarte caer."
+    },
+    {
+      "start": 5,
+      "end": 23,
+      "kind": "demonstration",
+      "visual": "Dos repeticiones controladas con vista lateral y luego tres cuartos. Explicar rango cómodo."
+    },
+    {
+      "start": 23,
+      "end": 28,
+      "kind": "closing",
+      "visual": "Una repetición limpia; recordar detenerse si hay dolor."
+    }
+  ]
+}

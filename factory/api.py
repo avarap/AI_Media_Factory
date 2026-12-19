@@ -13,6 +13,8 @@ from pydantic import BaseModel, Field
 from factory import catalog, db, screening, references
 from factory.gallery import gallery
 from factory.routines import Routine
+from factory.localization import LocalizationRecipe
+from factory.short_jobs import ShortSelection, snapshot, templates
 
 app = FastAPI(title="AMF internal API", docs_url=None, redoc_url=None, openapi_url=None)
 ROOT = Path(os.environ.get("AMF_OUTPUT_DIR", "/app/out")).resolve()
@@ -140,6 +142,12 @@ def asset(asset: Literal["studio.css", "studio.js", "references.js"]):
     )
 
 
+@app.post("/v1/jobs/custom/preview", dependencies=[Depends(authorize)])
+def preview_routine(recipe: Routine):
+    from factory.routines import compile_routine
+    return compile_routine(recipe)
+
+
 class StudioRequest(DemoRequest):
     recipe: Routine
 
@@ -147,8 +155,44 @@ class StudioRequest(DemoRequest):
 @app.post("/v1/jobs/custom", dependencies=[Depends(authorize)], status_code=202)
 def custom(request: StudioRequest):
     recipe = request.recipe.model_dump()
+    if recipe["hud"] == "classic":
+        recipe.pop("hud")
     row = db.enqueue(request.idempotency_key, "workout_custom", recipe)
     if row["kind"] != "workout_custom" or row["recipe"] != recipe:
+        raise HTTPException(409, "Key already used for a different recipe")
+    return public(row)
+
+
+class ShortRequest(DemoRequest):
+    recipe: ShortSelection
+
+
+@app.get("/v1/jobs/short-templates", dependencies=[Depends(authorize)])
+def short_templates():
+    return templates()
+
+
+@app.post("/v1/jobs/short", dependencies=[Depends(authorize)], status_code=202)
+def short(request: ShortRequest):
+    try:
+        recipe = snapshot(request.recipe)
+    except ValueError as exc:
+        raise HTTPException(422, "Invalid challenge") from exc
+    row = db.enqueue(request.idempotency_key, "short_template", recipe)
+    if row["kind"] != "short_template" or row["recipe"] != recipe:
+        raise HTTPException(409, "Key already used for a different recipe")
+    return public(row)
+
+
+class LocalizationRequest(DemoRequest):
+    recipe: LocalizationRecipe
+
+
+@app.post("/v1/jobs/localize-audio", dependencies=[Depends(authorize)], status_code=202)
+def localize_audio(request: LocalizationRequest):
+    recipe = request.recipe.model_dump()
+    row = db.enqueue(request.idempotency_key, "localize_audio", recipe)
+    if row["kind"] != "localize_audio" or row["recipe"] != recipe:
         raise HTTPException(409, "Key already used for a different recipe")
     return public(row)
 
@@ -260,3 +304,4 @@ def screening_review(clip_id: str, request: ScreeningReviewRequest):
     if result is None:
         raise HTTPException(404, "Clip not found")
     return result
+

@@ -1,0 +1,166 @@
+{
+  "name": "MIF · Traducción · Audio completo (DRAFT)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "00000000-0000-4000-8000-150000000001",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "audio-0",
+              "name": "confirm_enqueue",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "audio-1",
+              "name": "idempotency_key",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audio-2",
+              "name": "source_id",
+              "value": "desde-cero-full",
+              "type": "string"
+            },
+            {
+              "id": "audio-3",
+              "name": "voice",
+              "value": "af_heart",
+              "type": "string"
+            },
+            {
+              "id": "audio-4",
+              "name": "plan_json",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Parámetros",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "00000000-0000-4000-8000-150000000002",
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p=$input.first().json;\nif(p.confirm_enqueue!==true)throw Error(\"Confirm reviewed draft first\");\nif(!/^[A-Za-z0-9._:-]{8,128}$/.test(p.idempotency_key||\"\"))throw Error(\"Invalid idempotency key\");\nif(p.source_id!==\"desde-cero-full\"||![\"af_heart\",\"bf_emma\"].includes(p.voice))throw Error(\"Source or voice not configured\");\nif(typeof p.plan_json!==\"string\"||p.plan_json.length>180000)throw Error(\"Invalid plan\");\nconst plan=JSON.parse(p.plan_json);\nif(plan.locale!==\"en\"||plan.status!==\"DRAFT\")throw Error(\"Expected English draft plan\");\nreturn [{json:{idempotency_key:p.idempotency_key,recipe:{source_id:p.source_id,voice:p.voice,plan}}}];"
+      },
+      "name": "Validar encargo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "00000000-0000-4000-8000-150000000003",
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "name": "Encolar DRAFT",
+      "parameters": {
+        "method": "POST",
+        "url": "http://amf-api:8000/v1/jobs/localize-audio",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "00000000-0000-4000-8000-150000000004",
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const j=$input.first().json;if(!j.id||!j.state)throw Error(\"Unexpected API response\");return [{json:{job_id:j.id,queue_state:j.state,editorial_state:\"DRAFT\",publishable:false}}];"
+      },
+      "name": "Resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "00000000-0000-4000-8000-150000000005",
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Parámetros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parámetros": {
+      "main": [
+        [
+          {
+            "node": "Validar encargo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar encargo": {
+      "main": [
+        [
+          {
+            "node": "Encolar DRAFT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encolar DRAFT": {
+      "main": [
+        [
+          {
+            "node": "Resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -23,7 +23,7 @@ def run(*args):
     )
 
 
-def assemble(plan, captions):
+def assemble(plan, captions, hud="classic"):
     total = sum(b["seconds"] for b in plan)
     ass = r"""[Script Info]
  ScriptType: v4.00+
@@ -54,14 +54,15 @@ def assemble(plan, captions):
     files = ""
     for i, block in enumerate(plan):
         m, secs, title = block["scene"], block["seconds"], block["title"]
-        n = 4 if m in spec else 2
+        n = 4 if m in spec or "•" in title else 2
         files += f"file '{m}.mp4'\n" * (secs // n)
         if secs % n:
             files += f"file '{m}.mp4'\noutpoint 2\n"
-        line(t, t + secs, 600, 44, title, 28)
-        if m in ("rest", "ready"):
+        if hud == "classic":
+            line(t, t + secs, 600, 44, title, 28)
+        if hud == "classic" and m in ("rest", "ready"):
             nxt = plan[i + 1]["scene"]
-            msg = names[nxt]
+            msg = names.get(nxt, plan[i+1]["title"].split("•")[-1].strip())
             line(t, t + secs, 353, 495, "Después   /   " + msg, 32, "5D6609")
         for s in range(t, t + secs):
             line(
@@ -69,11 +70,11 @@ def assemble(plan, captions):
                 s + 1,
                 993,
                 43,
-                mm(30 - s if t < 30 else t + secs - s),
+                mm(t + secs - s),
                 54,
-                "79FAC8" if (30 - s if t < 30 else t + secs - s) > 3 else "88B2FF",
+                "79FAC8" if (t + secs - s) > 3 else "88B2FF",
             )
-            line(s, s + 1, 1175, 44, mm(total - s) + " total", 23)
+            line(s, s + 1, 1175, 44, mm(total - s) + (" total" if hud == "classic" else ""), 23)
             ass += f"Dialogue: 0,{tm(s)},{tm(s + 1)},A,,0,0,0,,{{\\an7\\pos(0,83)\\p1\\c&H79FAC8&}}m 0 0 l {int((s + 1) * 1280 / total)} 0 {int((s + 1) * 1280 / total)} 5 0 5\n"
         t += secs
 

@@ -1,0 +1,14 @@
+{
+  "id": "wall-checks-v2",
+  "title": "Sin excusas · 3 flexiones de pared",
+  "hud": "universal",
+  "draft": {"id":"wall-checks-v2","status":"DRAFT","exercise":"wall","timeline":{"title":"3×"}},
+  "config": {
+    "source":"wall-checks-v2","exercise":"wall","fps":24,"duration":12,
+    "hud":"universal","brand":"MUSCLE IN FRAMES","voice":null,
+    "title":"Sin excusas · 3 flexiones de pared",
+    "description":"¿Te apuntas al reto? Tres flexiones de pared a tu ritmo.",
+    "localizations":{"en":{"title":"No excuses · 3 wall push-ups","description":"Join the challenge. Three wall push-ups at your own pace."}},
+    "cues":["[Ritmo instrumental]","[Primera señal]","[Segunda señal]","[Señal final]"]
+  }
+}

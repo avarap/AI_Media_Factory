@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "workflows": [
+    "04_translate_metadata.json",
+    "05_translate_subtitles.json",
+    "06_dispatch_longform.json",
+    "07_job_status.json",
+    "08_localize_audio.json",
+    "09_youtube_research.json"
+  ]
+}

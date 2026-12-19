@@ -38,6 +38,8 @@ services:
       - "${AMF_ROOT}/production/exports:/app/out"
       - "${AMF_ROOT}/library/releases/v3-7ede7e48:/library:ro"
       - "${AMF_ROOT}/motion:/motion_plates:ro"
+      - "${AMF_ROOT}/filebrowser/MuscleInFrames/Entrenamientos/Desde-cero/full:/localization/source:ro"
+      - "${AMF_ROOT}/production/cero01/work/full:/localization/stems:ro"
       - "${AMF_ROOT}/brand/audio_clips:/app/channels/MuscleInFrames/brand/audio_clips:ro"
     depends_on:
       amf-api:
@@ -46,3 +48,4 @@ networks:
   shared:
     external: true
     name: geekom-services-shared
+

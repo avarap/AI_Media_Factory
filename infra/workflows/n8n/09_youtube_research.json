@@ -1,0 +1,224 @@
+{
+  "name": "MIF · Investigación YouTube · OAuth · Solo lectura",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "daac5b58-3026-4c48-954e-170c8d525e12",
+      "name": "Ejecutar manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Edita estos términos. Máximo 4 consultas; 10 resultados por consulta.\nconst queries = [\n  'rutina cuerpo completo en casa principiantes',\n  'entrenamiento 15 minutos sin material',\n  'calistenia principiantes sin saltos',\n  'flexiones errores comunes principiantes'\n];\nconst publishedAfter = new Date(Date.now() - 90 * 86400000).toISOString();\nreturn queries.slice(0, 4).map(q => ({json: {q, publishedAfter}}));\n"
+      },
+      "id": "0bcbb7eb-cc6f-4fa4-a2ee-a68efad8c224",
+      "name": "Temas de investigación",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://youtube.googleapis.com/youtube/v3/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet"
+            },
+            {
+              "name": "type",
+              "value": "video"
+            },
+            {
+              "name": "q",
+              "value": "={{ $json.q }}"
+            },
+            {
+              "name": "maxResults",
+              "value": "10"
+            },
+            {
+              "name": "order",
+              "value": "viewCount"
+            },
+            {
+              "name": "publishedAfter",
+              "value": "={{ $json.publishedAfter }}"
+            },
+            {
+              "name": "regionCode",
+              "value": "ES"
+            },
+            {
+              "name": "relevanceLanguage",
+              "value": "es"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "386184a7-c6cb-43c6-9034-79ef07ad5b4e",
+      "name": "Buscar vídeos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Unifica IDs de todas las búsquedas. No calcula métricas derivadas.\nconst found = new Map();\nfor (const item of $input.all()) {\n  if (!Array.isArray(item.json.items)) throw new Error('Respuesta inesperada de YouTube Search');\n  for (const v of item.json.items) {\n    const id = v.id?.videoId;\n    if (typeof id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(id)) found.set(id, true);\n  }\n}\nconst ids = [...found.keys()].slice(0, 40);\nif (!ids.length) return [];\nreturn [{json: {ids: ids.join(',')}}];\n"
+      },
+      "id": "bfcc33f7-b6eb-4664-9696-3d489b492616",
+      "name": "Unificar vídeos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://youtube.googleapis.com/youtube/v3/videos",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet,contentDetails,statistics"
+            },
+            {
+              "name": "id",
+              "value": "={{ $json.ids }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "0df57030-670b-43b4-a214-874cb5042fb4",
+      "name": "Consultar estadísticas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Solo datos proporcionados por la API; no estima Shorts ni ratios.\nconst output = [];\nconst fetchedAt = new Date().toISOString();\nfor (const item of $input.all()) {\n  if (!Array.isArray(item.json.items)) throw new Error('Respuesta inesperada de YouTube Videos');\n  for (const v of item.json.items) {\n    if (!v.id || !v.snippet) continue;\n    const s = v.snippet;\n    const st = v.statistics ?? {};\n    output.push({json: {\n      video_id: v.id,\n      url: 'https://www.youtube.com/watch?v=' + v.id,\n      title: s.title ?? null,\n      channel: s.channelTitle ?? null,\n      channel_id: s.channelId ?? null,\n      published_at: s.publishedAt ?? null,\n      duration_iso8601: v.contentDetails?.duration ?? null,\n      views: st.viewCount ?? null,\n      likes: st.likeCount ?? null,\n      comments: st.commentCount ?? null,\n      thumbnail_url: s.thumbnails?.high?.url ?? s.thumbnails?.medium?.url ?? null,\n      fetched_at: fetchedAt\n    }});\n  }\n}\nreturn output;\n"
+      },
+      "id": "e12d97f3-f2e7-45a7-863c-54fb55a3e3a0",
+      "name": "Resultados",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## MIF · Investigación YouTube (solo lectura)\n1. Comprueba la credencial YouTube account en los dos nodos HTTP.\n2. Ejecuta manualmente. 4 búsquedas, hasta 40 vídeos únicos y 1 consulta de detalle.\n3. Abre Resultados → Table. Si no hay coincidencias, no se consulta detalle.\nNo publica, no modifica vídeos, no guarda resultados deliberadamente. No fijes datos (pin) ni guardes exportaciones sin gestionar su caducidad.",
+        "height": 250,
+        "width": 750
+      },
+      "id": "271d9589-8a51-4e24-ae86-d7405160ed14",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ]
+    }
+  ],
+  "connections": {
+    "Ejecutar manualmente": {
+      "main": [
+        [
+          {
+            "node": "Temas de investigación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Temas de investigación": {
+      "main": [
+        [
+          {
+            "node": "Buscar vídeos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar vídeos": {
+      "main": [
+        [
+          {
+            "node": "Unificar vídeos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unificar vídeos": {
+      "main": [
+        [
+          {
+            "node": "Consultar estadísticas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar estadísticas": {
+      "main": [
+        [
+          {
+            "node": "Resultados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}
