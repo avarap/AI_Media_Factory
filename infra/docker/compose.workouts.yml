@@ -17,6 +17,7 @@ services:
     tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
     volumes:
       - "${AMF_ROOT}/production/exports:/app/out:ro"
+      - "${AMF_ROOT}/brand/audio_clips:/app/channels/MuscleInFrames/brand/audio_clips:ro"
       - type: bind
         source: "${AMF_ROOT}/filebrowser/MuscleInFrames"
         target: /filebrowser-mif

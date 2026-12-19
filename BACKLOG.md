@@ -167,3 +167,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [x] Contexto de Dockerfile.workouts corregido para 5 COPY excluidos. Pendiente reconstrucción en GEEKOM.
 
 - [x] Producciones integra automáticamente MP4 de Filebrowser en lectura, con ver y descargar. Pendiente comprobar permisos del montaje real en GEEKOM.
+
+- [x] Perfil Coach ES local, tres flexiones de pared en 12 s. Pendiente instalación y escucha en GEEKOM.

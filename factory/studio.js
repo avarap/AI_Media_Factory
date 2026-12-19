@@ -291,7 +291,9 @@ function confirmJob(slug,name){
 $('generate').onclick=()=>confirmJob(null,draft.title);
 $('shortGenerate').onclick=()=>authenticate(async()=>{
  try{
-  const profiles=await (await api('/short-templates')).json();
+  const response=await api('/short-templates');
+  const hasCoach=response.headers.get('X-AMF-Coach')==='1';
+  const profiles=await response.json();
   const c=show('Generar Short');
   const form=document.createElement('section');
   form.innerHTML=`<div class="timing"><label>Ejercicio<select id="exercise"></select></label>
@@ -306,7 +308,9 @@ $('shortGenerate').onclick=()=>authenticate(async()=>{
    const r=options();
    $('challengeImage').src='/gallery/'+r.exercise+'?animated=true';
    $('challengeCount').textContent=r.hud==='checks'?'✓ '+'○ '.repeat(r.reps-1):'1/'+r.reps;
-   $('shortInfo').textContent='Vista del HUD · '+(r.reps*4+2)+' s · Borrador'
+   const coach=r.exercise==='wall'&&r.reps===3;
+   $('voice').options[0].textContent=coach&&hasCoach?'Coach · Español':'Dora · Español';
+   $('shortInfo').textContent='Vista del HUD · '+(coach&&(hasCoach||!r.narration)?12:r.reps*4+2)+' s · Borrador'
   };
   if($('exercise').options.length){
    form.onchange=update;update();
