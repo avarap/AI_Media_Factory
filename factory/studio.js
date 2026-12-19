@@ -113,7 +113,7 @@ async function api(path,body){
  if(!r.ok){if(r.status===401){disconnect()}throw Error(({401:'Sesión caducada. Vuelve a conectar.',422:'Comprueba el nombre y los tiempos.',409:'La clave corresponde a otra rutina.'})[r.status]||'No se pudo completar la petición ('+r.status+').')}
  return r
 }
-function disconnect(){fileRequest++;$('files').replaceChildren();connected=false;state();home();$('jobs').replaceChildren();references.clear();revItems=[];revCurrent=null;$('revList').replaceChildren();$('revVideo').removeAttribute('src');delete $('revVideo').dataset.clip;$('revVideo').load();$('revNote').value=''}
+function disconnect(){fileRequest++;jobRequest++;prodJobs=[];prodFiles=[];$('prodFolder').length=1;clearProductionFilters();$('files').replaceChildren();connected=false;state();home();$('jobs').replaceChildren();references.clear();revItems=[];revCurrent=null;$('revList').replaceChildren();$('revVideo').removeAttribute('src');delete $('revVideo').dataset.clip;$('revVideo').load();$('revNote').value=''}
 async function session(method,secret){
  const headers={'X-AMF-Studio':'1'};
  if(secret)headers.Authorization='Bearer '+secret;
@@ -339,55 +339,90 @@ $('shortGenerate').onclick=()=>authenticate(async()=>{
  }catch(err){toast(err.message)}
 });
 
-let fileRequest=0;
-async function showFiles(jobs){
- const request=++fileRequest, list=$('files');
+let fileRequest=0,jobRequest=0,prodJobs=[],prodFiles=[],prodPage=1;
+function normalizeSearch(value){
+ return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
+}
+function renderProductions(){
+ const query=normalizeSearch($('prodQuery').value),origin=$('prodOrigin').value,state=$('prodState').value;
+ const folder=$('prodFolder').value;
+ const size=Number($('prodSize').value);
+ const known=new Set(prodJobs.filter(j=>j.state==='succeeded').map(j=>j.digest));
+ const byDigest=new Map(prodFiles.map(f=>[f.id,f]));
+ const rows=prodJobs.map(j=>{
+  const copy=j.status==='ready'&&byDigest.get(j.digest);
+  return copy?{...j,folder:copy.folder,tracks:copy.tracks}:j
+ }).concat(prodFiles.filter(f=>!known.has(f.id))).filter(row=>
+  (!folder||(row.folder??null)!==null&&(row.folder||'/')===folder)&&
+  (!origin||origin===row.origin)&&(!state||state===row.status)&&
+  (!query||normalizeSearch(row.title+' '+(row.folder||'')).includes(query))
+ ).sort((a,b)=>b.time-a.time);
+ const pages=Math.max(1,Math.ceil(rows.length/size));
+ prodPage=Math.min(pages,Math.max(1,prodPage));
+ const start=(prodPage-1)*size;
+ $('prodPrev').disabled=prodPage===1;
+ $('prodNext').disabled=prodPage===pages;
+ $('prodCount').textContent=rows.length?
+  (start+1)+'–'+Math.min(start+size,rows.length)+' de '+rows.length+' · Página '+prodPage+' de '+pages:'Sin resultados';
+ $('jobs').replaceChildren();
+ for(const j of rows.slice(start,start+size)){
+  const el=document.createElement('article');el.className='job';el.innerHTML='<div><h3></h3><p></p></div>';
+  el.querySelector('h3').textContent=j.title;
+  const detail=j.external?[(j.bytes/1048576).toFixed(1)+' MB']:
+   [({queued:'En cola',running:'Generando…',succeeded:'Borrador listo',failed:'Error de montaje'})[j.state]||j.state];
+  el.querySelector('p').textContent=[j.origin,j.folder,...detail,
+   j.tracks?.audio&&'Audio '+j.tracks.audio.join(', '),j.tracks?.subs&&'Subtítulos '+j.tracks.subs.join(', '),new Date(j.time).toLocaleString('es-ES')].filter(Boolean).join(' · ');
+  if(j.kind==='workout_custom'&&j.recipe)el.append(button('Editar copia',()=>{draft=structuredClone(j.recipe);save();fill();home()},'line'));
+  if(j.status==='ready')el.append(button('Ver',()=>preview(j,false),'line','play'),button('Descargar',()=>preview(j,true),'line','download'));
+  $('jobs').append(el)
+ }
+}
+function clearProductionFilters(){
+ for(const id of ['prodQuery','prodOrigin','prodFolder','prodState'])$(id).value='';
+ prodPage=1;renderProductions()
+}
+$('prodClear').onclick=clearProductionFilters;
+$('prodNext').onclick=()=>{prodPage++;renderProductions()};
+$('prodPrev').onclick=()=>{prodPage--;renderProductions()};
+for(const id of ['prodQuery','prodOrigin','prodFolder','prodState','prodSize']){
+ $(id).oninput=()=>{prodPage=1;renderProductions()}
+}
+async function showFiles(){
+ const request=++fileRequest,list=$('files');
  list.textContent='Buscando vídeos en Filebrowser…';
  try{
   const result=await (await api('/filebrowser/videos')).json();
   if(request!==fileRequest||$('productions').hidden||!connected)return;
-  list.replaceChildren();
-  if(!result.available){list.textContent='Filebrowser no disponible.';return}
-  const known=new Set(jobs.filter(j=>j.state==='succeeded').map(j=>j.result?.sha256));
-  const items=result.items.filter(f=>!known.has(f.id));
-  if(items.length)$('noJobs')?.remove();
-  for(const f of items){
-   const el=document.createElement('article');el.className='job';
-   const info=document.createElement('div'),title=document.createElement('h3'),meta=document.createElement('p');
-   title.textContent=f.name;
-   meta.textContent=['Filebrowser',f.folder,(f.bytes/1048576).toFixed(1)+' MB',new Date(f.modified).toLocaleString('es-ES')].filter(Boolean).join(' · ');
-   const job={id:f.id,recipe:{title:f.name},external:true};
-   info.append(title,meta);
-   el.append(info,button('Ver',()=>preview(job,false),'line','play'),button('Descargar',()=>preview(job,true),'line','download'));
-   list.append(el)
+  prodFiles=result.items.map(f=>({...f,title:f.name,origin:'Filebrowser',external:true,status:'ready',time:Date.parse(f.modified)}));
+  const folders=$('prodFolder'),selected=folders.value;
+  folders.replaceChildren(new Option('Todas las carpetas',''));
+  for(const name of [...new Set(prodFiles.map(f=>f.folder||'/'))].sort()){
+   folders.add(new Option(name==='/'?'Carpeta raíz':name,name,false,selected===name))
   }
-  if(result.skipped)list.append(document.createTextNode('Archivos o carpetas omitidos: '+result.skipped));
- }catch(e){if(request===fileRequest)list.textContent='No se pudo leer Filebrowser. Pulsa Actualizar.'}
+  list.textContent=!result.available?'Filebrowser no disponible.':result.skipped?'Archivos o carpetas omitidos: '+result.skipped:'';
+  renderProductions()
+ }catch(e){if(request===fileRequest){prodFiles=[];renderProductions();list.textContent='No se pudo leer Filebrowser. Pulsa Actualizar.'}}
 }
 
 async function preview(job,download){
  try{
   const blob=await (await api(job.external?'/filebrowser/videos/'+job.id:'/'+job.id+'/preview')).blob();
   const url=URL.createObjectURL(blob);
-  if(download){const a=document.createElement('a');a.href=url;a.download=(job.recipe?.title||job.kind)+'.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return}
-  blobUrl=url;const c=show(job.recipe?.title||'Vista previa',true);const v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=true;c.append(v)
+  if(download){const a=document.createElement('a');a.href=url;a.download=(job.title||job.kind)+'.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return}
+  blobUrl=url;const c=show(job.title||'Vista previa',true);const v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=true;c.append(v)
  }catch(err){toast(err.message)}
 }
 async function refresh(scanFiles=true){
  clearTimeout(timer);
+ const request=++jobRequest;
+ if(scanFiles)showFiles();
  try{
-  const jobs=await (await api('')).json();if($('productions').hidden)return;
-  $('jobs').replaceChildren();
-  if(!jobs.length)$('jobs').innerHTML='<p id="noJobs">Todavía no hay trabajos de Estudio.</p>';
-  for(const j of jobs){
-   const el=document.createElement('article');el.className='job';el.innerHTML='<div><h3></h3><p></p></div>';
-   el.querySelector('h3').textContent=j.recipe?.title||({workout_fullbody:'Full Body',workout_hombros:'Hombros',render_curl_demo:'Curl'})[j.kind]||j.kind;
-   el.querySelector('p').textContent=({queued:'En cola',running:'Generando…',succeeded:'Borrador listo',failed:'Error de montaje'})[j.state]+' · '+new Date(j.created_at).toLocaleString('es-ES');
-   if(j.kind==='workout_custom'&&j.recipe)el.append(button('Editar copia',()=>{draft=structuredClone(j.recipe);save();fill();home()},'line'));
-   if(j.state==='succeeded')el.append(button('Ver',()=>preview(j,false),'line','play'),button('Descargar',()=>preview(j,true),'line','download'));
-   $('jobs').append(el)
-  }
-  if(scanFiles)showFiles(jobs);
+  const jobs=await (await api('/productions/list')).json();
+  if(request!==jobRequest||$('productions').hidden||!connected)return;
+  prodJobs=jobs.map(j=>({...j,origin:'Estudio',time:Date.parse(j.created_at),
+   status:j.state==='succeeded'?'ready':j.state,
+   title:j.title||({workout_fullbody:'Full Body',workout_hombros:'Hombros',render_curl_demo:'Curl'})[j.kind]||j.kind}));
+  renderProductions();
   if(jobs.some(j=>['queued','running'].includes(j.state)))timer=setTimeout(()=>refresh(false),5000)
  }catch(err){toast(err.message)}
 }

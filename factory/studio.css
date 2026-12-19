@@ -151,3 +151,13 @@ video{width:100%;border-radius:10px;max-height:65vh}
 .challengeDemo{justify-content:center;border-radius:16px;background:#f7f5eb;color:#00884e;font-size:28px;margin-top:16px}
 .challengeDemo img{width:120px;height:120px;object-fit:contain}
 #files{overflow-wrap:anywhere;color:var(--muted);font-size:14px}#files h3{color:var(--ink)}
+
+.prodTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin:18px 0}
+.prodTools>*{min-height:42px}
+#prodQuery{flex:1 1 260px}
+#prodCount{margin-right:auto;min-height:auto;color:var(--muted)}
+#productions #jobs{overflow-wrap:anywhere;margin-top:0}
+.pager button:disabled{opacity:.5;cursor:default}
+@media(max-width:680px){.prodTools select,.prodTools button{flex:1 1 42%;width:0}#prodCount,#prodQuery{flex-basis:100%}}
+
+#prodFolder{max-width:250px}

@@ -2,6 +2,7 @@
 import hashlib
 import os
 import stat
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Lock
@@ -36,6 +37,26 @@ def open_video(relative):
         os.close(directory)
 
 
+def companions(files, parent):
+    """Recognize title.es.srt or title.en.m4a by name, without opening media."""
+    tracks = {}
+    for name in files:
+        if name.startswith("."):
+            continue
+        match = re.fullmatch(r"(.+)\.([a-z]{2,3}(?:-[a-z]{2})?)\.(srt|vtt|m4a|wav|mp3)", name, re.I)
+        if not match:
+            continue
+        stem, lang, extension = match.groups()
+        try:
+            info = os.stat(name, dir_fd=parent, follow_symlinks=False)
+        except OSError:
+            continue
+        if stat.S_ISREG(info.st_mode) and info.st_size:
+            key = "subs" if extension.lower() in ("srt", "vtt") else "audio"
+            tracks.setdefault(stem, {}).setdefault(key, set()).add(lang.upper())
+    return {stem: {k: sorted(v) for k, v in group.items()} for stem, group in tracks.items()}
+
+
 def scan():
     global _cache, _index
     errors = []
@@ -46,6 +67,7 @@ def scan():
             return {"available": False, "items": [], "skipped": 0}
         for folder, dirs, files, parent in os.fwalk(ROOT, onerror=errors.append):
             dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+            tracks = companions(files, parent)
             for name in sorted(files):
                 if name.startswith(".") or not name.lower().endswith(".mp4"):
                     continue
@@ -65,7 +87,8 @@ def scan():
                     if digest in index:
                         continue
                     index[digest] = (path, key)
-                    rows.append(dict(id=digest, name=path.stem, folder=str(path.parent)
+                    rows.append(dict(id=digest, name=path.stem, tracks=tracks.get(path.stem, {}),
+                                     folder=str(path.parent)
                                      if path.parent.parts else "", bytes=info.st_size,
                                      modified=datetime.fromtimestamp(info.st_mtime, timezone.utc)))
                 except (OSError, ValueError, OverflowError) as exc:

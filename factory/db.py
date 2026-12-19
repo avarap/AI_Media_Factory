@@ -40,6 +40,17 @@ def status(job_id):
         ).fetchone()
 
 
+def productions():
+    # Keep the existing 50-job API contract for workflow consumers.
+    with connection() as conn:
+        return conn.execute(
+            """SELECT id, kind, state, created_at, recipe->>'title' AS title,
+                      result->>'sha256' AS digest,
+                      CASE WHEN kind='workout_custom' THEN recipe END AS recipe
+               FROM ai_media_factory.jobs ORDER BY created_at DESC, id DESC"""
+        ).fetchall()
+
+
 def recent():
     with connection() as conn:
         return conn.execute(

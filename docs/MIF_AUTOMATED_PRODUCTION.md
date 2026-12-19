@@ -27,6 +27,11 @@ WF10 conserva las plantillas fijas. Para el reto editable seleccionar challenge-
 
 ## Producciones y Filebrowser
 
-Al abrir Producciones o pulsar Actualizar, la API indexa los MP4 en filebrowser/MuscleInFrames, incluidas subcarpetas. Solo lectura para usuarios autenticados del Estudio. Todos ellos podrán ver y descargar esos vídeos. Excluye ocultos, enlaces y archivos vacíos. Se agrupan copias por SHA-256 y se priorizan los trabajos completados que aparecen en la pantalla (últimos 50 trabajos). La primera lectura puede tardar. Los hashes se cachean en memoria hasta que cambien los archivos o reinicie la API. Una eliminación en disco desaparece al refrescar. No se crean trabajos, copias, aprobaciones ni filas en PostgreSQL. El reproductor descarga el archivo completo.
+Al abrir Producciones o pulsar Actualizar, la API indexa los MP4 en filebrowser/MuscleInFrames, incluidas subcarpetas. Solo lectura para usuarios autenticados del Estudio. Todos ellos podrán ver y descargar esos vídeos. Excluye ocultos, enlaces y archivos vacíos. Se agrupan copias por SHA-256 y se priorizan los trabajos completados que aparecen en la pantalla (historial completo). La primera lectura puede tardar. Los hashes se cachean en memoria hasta que cambien los archivos o reinicie la API. Una eliminación en disco desaparece al refrescar. No se crean trabajos, copias, aprobaciones ni filas en PostgreSQL. El reproductor descarga el archivo completo.
 
 En la instalación GEEKOM actual, con la cola vacía y sin lanzar nuevos trabajos durante la actualización, ejecutar bash infra/scripts/upgrade-workouts.sh desde la raíz tras actualizar main. El script usa git archive del commit, verifica versión previa, construye la imagen, actualiza API y worker, comprueba el montaje y registra la versión. Ante fallo de las comprobaciones intenta restaurar ambos servicios. No aplica migraciones.
+
+### Organización por idioma
+Una carpeta por pieza y versión, por ejemplo Shorts/flexiones-pared-3/v1/. Usar reto.mp4, reto.es.srt, reto.en.srt y reto.en.m4a en la misma carpeta. El índice reconoce sufijos de idioma en SRT, VTT, M4A, WAV y MP3 por nombre. No inspecciona el idioma real ni pistas internas. No crea traducciones, carpetas ni copias. Mantener el WAV de instalación de Coach en la raíz hasta instalarlo.
+
+Producciones mezcla ambos orígenes por fecha y pagina los metadatos en el navegador (10, 25 o 50). El resumen autenticado incluye todos los trabajos, sin modificar el límite de /v1/jobs para n8n. La primera lectura de Filebrowser sigue recorriendo el directorio completo.

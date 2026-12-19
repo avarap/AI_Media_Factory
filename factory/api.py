@@ -218,6 +218,11 @@ def workout(recipe: Literal["fullbody", "hombros"], request: DemoRequest):
     return public(row)
 
 
+@app.get("/v1/jobs/productions/list", dependencies=[Depends(authorize)])
+def production_list():
+    return db.productions()
+
+
 @app.get("/v1/jobs", dependencies=[Depends(authorize)])
 def jobs():
     return [public(r) for r in db.recent()]

@@ -30,7 +30,19 @@
 <button id="presets" class="text" data-icon="layers">Usar una plantilla</button>
 </aside>
 </div>
-<section id="productions" hidden><div class="top"><h1>Producciones</h1><button id="refresh" class="line" data-icon="refresh">Actualizar</button></div><div id="jobs"></div><div id="files" aria-live="polite"></div></section>
+<section id="productions" hidden><div class="top"><h1>Producciones</h1><button id="refresh" class="line" data-icon="refresh">Actualizar</button></div>
+<div class="prodTools">
+<input class="field" id="prodQuery" type="search" aria-label="Buscar por título o carpeta" placeholder="Buscar por título o carpeta">
+<select id="prodOrigin" aria-label="Origen"><option value="">Todos los orígenes</option><option>Estudio</option><option>Filebrowser</option></select>
+<select id="prodFolder" aria-label="Carpeta de Filebrowser"><option value="">Todas las carpetas</option></select>
+<select id="prodState" aria-label="Estado"><option value="">Todos los estados</option><option value="ready">Disponibles</option><option value="queued">En cola</option><option value="running">Generando</option><option value="failed">Con error</option></select>
+<select id="prodSize" aria-label="Resultados por página"><option value="10">10 por página</option><option value="25">25 por página</option><option value="50">50 por página</option></select>
+<button class="line" id="prodClear">Limpiar</button>
+</div>
+<div id="files" role="status"></div>
+<div class="prodTools pager"><span id="prodCount" role="status"></span>
+<button class="line" id="prodPrev">Anterior</button><button class="line" id="prodNext">Siguiente</button></div>
+<div id="jobs"></div></section>
 <section id="screening" hidden>
 <div class="top rev-topbar"><div><h1>Revisión de movimientos V3</h1><p id="revSummary"></p><p class="rev-cycle">Ciclo: 1. Revisar clips → 2. Pasar aprobados a <b>final/</b> → 3. Generar placas RGBA para <b>Estudio</b></p></div><div class="rev-top-right"><span id="revFinalInfo" class="rev-final-info"></span><button id="revPromote" class="primary">Pasar aprobados a final</button></div></div>
 <div class="rev-layout">

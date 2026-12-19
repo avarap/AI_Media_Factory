@@ -169,3 +169,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [x] Producciones integra automáticamente MP4 de Filebrowser en lectura, con ver y descargar. Pendiente comprobar permisos del montaje real en GEEKOM.
 
 - [x] Perfil Coach ES local, tres flexiones de pared en 12 s. Pendiente instalación y escucha en GEEKOM.
+
+- [x] Producciones con búsqueda, paginación, carpeta, estado, origen y detección de pistas externas.
+- [ ] Exportar automáticamente una carpeta por versión con vídeo base y audios y subtítulos por idioma, sin sobrescribir material.
