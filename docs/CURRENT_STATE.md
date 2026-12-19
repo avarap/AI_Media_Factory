@@ -162,4 +162,7 @@ GEEKOM confirmó versión 47a705e activa y Coach instalado. VoxCPM2 en entorno C
 - **Renders reales completos (1m27s total, `312` frames, `13 s`, `DRAFT`, placas reales + VoxCPM2):**
   - **ES:** `MIF-3x-Vox-ES-13s.mp4` (`2,7 MB`, SHA-256 `5c87a12cbd708dbcd8df2a7e48fa8756f270b8bc7a0f0c78b945f732614081da`, SRT `04e6718384b4b567fb6b7845154f66e836670fb7ce4ca4e72be9b32ff724c39a`).
   - **EN:** `MIF-3x-Vox-EN-13s.mp4` (`2,7 MB`, SHA-256 `137037d3150a948fb3834c88d7c2ccc316e8a6a8e5734e6aff23b58a0ee7508c`, SRT `8dafde75eece43d6455e81a563349733ac8fc5333ee755535b1b97be742ae6b7`).
-- Copiados a Filebrowser (`/srv/projects/ai-media-factory/filebrowser/MuscleInFrames/vox-pilot-20261219-13s/`). Pendiente escucha humana ES/EN, revisión técnica/derechos y subida privada vía WF 11 (OAuth `youtube.force-ssl` en n8n; `pack_short.py` sigue fijado al SHA del piloto anterior).
+- Copiados a Filebrowser (`/srv/projects/ai-media-factory/filebrowser/MuscleInFrames/vox-pilot-20261219-13s/`), más pista de audio inglesa `MIF-3x-Vox-EN-13s.m4a` (`308 KB`, AAC 48 kHz estéreo, `13,000 s`).
+- **ES v2 (normalización RMS por frase, 49 s):** `MIF-3x-Vox-ES-13s-v2.mp4` (`2,7 MB`, SHA-256 `4eee7a2b44fbbd775cec995359e730d2c37d4ab879546fc66e4e4ea2e23f84b7`). Revisada por Toni (19/12): *«es mejorable pero bien»*.
+- **VoiceStudio web (`Guardar como…`):** parche JS local reversible montado `:ro` en `/srv/stacks/voicestudio/compose.yml` (`patches/save-audio-button-v2bhPvs5.js`, respaldo `.orig` y `compose.yml.bak-20261219`).
+- Pendiente: empaquetar/importar WF 11 privado con ES v2, fusionar PR #53 y reconstruir AMF en GEEKOM cuando Toni confirme.
