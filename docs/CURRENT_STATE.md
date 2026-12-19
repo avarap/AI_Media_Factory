@@ -154,3 +154,12 @@ Historial unificado, paginación local, filtros y pistas externas. Sin DDL. Prue
 
 ## 19/12 · VoxCPM2 desde 47a705e
 GEEKOM confirmó versión 47a705e activa y Coach instalado. VoxCPM2 en entorno CPU independiente, muestra española 8,91 s en 45,9 s. Adaptador basado en código VoiceStudio v0.5.7. Ver MIF_AUTOMATED_PRODUCTION.md. Pruebas locales 90 Python correctas, 5 omitidas PostgreSQL, 22 Node y Chromium con API simulada. FFmpeg validado con vídeo universal y muestra real española dividida en cuatro, reutilizada para verificar el etiquetado EN. Pendiente instalar en GEEKOM, comprobar conectividad y perfil, sintetizar y escuchar ES/EN. Sin publicación.
+
+## 19/12 · fix/mif-vox-duration-13s (prueba real ES/EN en GEEKOM)
+- `python3 -m factory.vox` en `ai-media-factory-amf-worker-1` (`amf-workouts:23627b9a7961`) → `VoiceStudio OK MIF-Coach-ES-01`.
+- Primera prueba real (`12 s`) falló en P4 en **ambos idiomas** (`VoiceStudio phrase 4 exceeds slot`: hueco `1,73 s` frente a `2,06 s` ES y `2,24 s` EN).
+- Fix mínimo en `config/shorts/wall-vox-v1.json`: `duration: 12 → 13` (mantiene checks en `3,5 / 7,0 / 10,5 s` y da `2,73 s` a P4).
+- **Renders reales completos (1m27s total, `312` frames, `13 s`, `DRAFT`, placas reales + VoxCPM2):**
+  - **ES:** `MIF-3x-Vox-ES-13s.mp4` (`2,7 MB`, SHA-256 `5c87a12cbd708dbcd8df2a7e48fa8756f270b8bc7a0f0c78b945f732614081da`, SRT `04e6718384b4b567fb6b7845154f66e836670fb7ce4ca4e72be9b32ff724c39a`).
+  - **EN:** `MIF-3x-Vox-EN-13s.mp4` (`2,7 MB`, SHA-256 `137037d3150a948fb3834c88d7c2ccc316e8a6a8e5734e6aff23b58a0ee7508c`, SRT `8dafde75eece43d6455e81a563349733ac8fc5333ee755535b1b97be742ae6b7`).
+- Copiados a Filebrowser (`/srv/projects/ai-media-factory/filebrowser/MuscleInFrames/vox-pilot-20261219-13s/`). Pendiente escucha humana ES/EN, revisión técnica/derechos y subida privada vía WF 11 (OAuth `youtube.force-ssl` en n8n; `pack_short.py` sigue fijado al SHA del piloto anterior).
