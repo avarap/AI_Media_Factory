@@ -1,5 +1,11 @@
 **
 !factory/**
+!channels/MuscleInFrames/brand/channel_voice.json
+!channels/MuscleInFrames/brand/seo_template.md
+!channels/MuscleInFrames/catalog/exercises.csv
+!channels/MuscleInFrames/routines/*.json
+!channels/MuscleInFrames/scripts/*.py
+!config/shorts/*.json
 !channels/MuscleInFrames/motion_catalog.csv
 !tests/**
 !channels/MuscleInFrames/renderer/render.py
