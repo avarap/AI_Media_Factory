@@ -160,6 +160,6 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 ## 19/12 — auditoría Studio y servidores
 - [x] G08: snapshot sanitizado [2026-12-19T0922+0100.json](channels/MuscleInFrames/analytics/2026-12-19T0922+0100.json) (sin gasto de campaña) y comprobación en vivo de GEEKOM, HP y Atlantis.
-- [ ] P0 G07: limpiar descripción pública del Short `¿Haces bien el curl de bíceps?` (459 vistas; texto `DRAFT` y aviso Meshy visibles) y confirmar licencia comercial Meshy.
+- [ ] P0 G07: limpiar descripción pública del Short `¿Haces bien el curl de bíceps?` (459 vistas; texto `DRAFT` visible). Permiso de uso de **Meshy** confirmado por Toni el 19/12 (`D09`).
 - [ ] P1 G01/G08: añadir Días 4–7 a la playlist `21 días para empezar en casa | Semana 1`, decidir visibilidad pública y revisar retención/fuentes del Short curl (459 vistas) y del largo promocionado (461 vistas, 3 vistas sucesivas).
-- [ ] P1 G08/V03: evaluar automatización de métricas con YouTube Data API v3 + YouTube Analytics API v2 (OAuth de solo lectura) separando campaña pagada y YPP manuales.
+- [x] P1 G08/V03: plantilla **WF 12** de analítica/auditoría solo lectura importada inactiva en `geekom-n8n` (ID `9kugOgm4aLcSkFqq`, `56 → 57` workflows). Pendiente vincular OAuth local (`yt-analytics.readonly`) y prueba manual.
