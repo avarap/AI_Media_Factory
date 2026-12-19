@@ -141,3 +141,6 @@ Rutinas y temas locales, preview de secuencia autenticada, HUD de largos y reto 
 ## 19/12 · fix/mif-workouts-context desde 491c290
 
 GEEKOM confirmó copia restaurada en amf_test y migraciones 004/005 en producción. La compilación falló antes de reiniciar. dd9657270f32 sigue como última versión activa conocida. No repetir DDL. Ajustado .dockerignore para incluir solo los archivos de ejecución necesarios. Prueba local con @balena/dockerignore sobre git ls-files y Dockerfile.workouts, 5 orígenes vacíos antes y 0 después. No hay Docker local. Siguiente paso: recompilar en GEEKOM, verificar imagen antes de cambiar servicios.
+
+## 19/12 · feat/mif-filebrowser desde ea2cdea
+Toni confirmó despliegue ea2cdea y primer borrador de tres flexiones desde Estudio. Nuevo índice de Filebrowser sin DDL. Pruebas locales 84 Python, cinco omitidas de base de datos, 21 Node. Chromium con API local, MP4 real y trabajos simulados. Verificada descarga, detección de copias y actualización. Script de actualización probado con Docker y curl simulados, incluida recuperación. Pendiente desplegar y verificar lectura real del montaje en GEEKOM. Ver MIF_AUTOMATED_PRODUCTION.md.

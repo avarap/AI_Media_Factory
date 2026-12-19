@@ -165,3 +165,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [x] P1 G08/V03: plantilla **WF 12** (`9kugOgm4aLcSkFqq`) validada **en vivo en ambas ramas** en `geekom-n8n` (19/12): Data API v3 (27 vídeos, `L88fjJ-SXh0` detectado) y Analytics API v2 (14–16/12: 251 vistas, 377 min, +11 subs, coincide con Studio). Pendiente opcional: programar ejecución diaria y persistir en PostgreSQL (`video_metrics`).
 
 - [x] Contexto de Dockerfile.workouts corregido para 5 COPY excluidos. Pendiente reconstrucción en GEEKOM.
+
+- [x] Producciones integra automáticamente MP4 de Filebrowser en lectura, con ver y descargar. Pendiente comprobar permisos del montaje real en GEEKOM.

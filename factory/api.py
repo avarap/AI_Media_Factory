@@ -305,3 +305,25 @@ def screening_review(clip_id: str, request: ScreeningReviewRequest):
         raise HTTPException(404, "Clip not found")
     return result
 
+
+
+@app.get("/v1/jobs/filebrowser/videos", dependencies=[Depends(authorize)])
+def filebrowser_videos():
+    from factory.filebrowser import scan
+    return scan()
+
+
+@app.get("/v1/jobs/filebrowser/videos/{digest}", dependencies=[Depends(authorize)])
+def filebrowser_preview(digest: str):
+    from factory.filebrowser import video
+    from fastapi.responses import StreamingResponse
+    from starlette.background import BackgroundTask
+
+    try:
+        stream, length = video(digest)
+    except OSError:
+        raise HTTPException(404, "Refresh Filebrowser inventory")
+    return StreamingResponse(iter(lambda: stream.read(256 * 1024), b""),
+                             media_type="video/mp4", background=BackgroundTask(stream.close),
+                             headers={"Content-Length": str(length), "Cache-Control": "no-store",
+                                      "X-Content-Type-Options": "nosniff"})
