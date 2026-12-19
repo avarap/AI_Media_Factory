@@ -27,7 +27,7 @@ class VoxTest(unittest.TestCase):
             profiles = json.dumps([dict(name=cfg["voice"], kind="design", id="abc")])
             with patch.object(vox, "request", side_effect=[profiles]+[wav()]*4) as req:
                 samples, cues = vox.synth(cfg)
-                self.assertEqual(len(samples), 12*48000)
+                self.assertEqual(len(samples), 13*48000)
                 self.assertEqual(len(cues), 4)
                 for idx, call in enumerate(req.call_args_list[1:]):
                     route, fields = call.args
