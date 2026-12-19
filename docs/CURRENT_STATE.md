@@ -165,4 +165,9 @@ GEEKOM confirmó versión 47a705e activa y Coach instalado. VoxCPM2 en entorno C
 - Copiados a Filebrowser (`/srv/projects/ai-media-factory/filebrowser/MuscleInFrames/vox-pilot-20261219-13s/`), más pista de audio inglesa `MIF-3x-Vox-EN-13s.m4a` (`308 KB`, AAC 48 kHz estéreo, `13,000 s`).
 - **ES v2 (normalización RMS por frase, 49 s):** `MIF-3x-Vox-ES-13s-v2.mp4` (`2,7 MB`, SHA-256 `4eee7a2b44fbbd775cec995359e730d2c37d4ab879546fc66e4e4ea2e23f84b7`). Revisada por Toni (19/12): *«es mejorable pero bien»*.
 - **VoiceStudio web (`Guardar como…`):** parche JS local reversible montado `:ro` en `/srv/stacks/voicestudio/compose.yml` (`patches/save-audio-button-v2bhPvs5.js`, respaldo `.orig` y `compose.yml.bak-20261219`).
-- Pendiente: empaquetar/importar WF 11 privado con ES v2, fusionar PR #53 y reconstruir AMF en GEEKOM cuando Toni confirme.
+- **Piloto privado YouTube completado (WF 11, 19/12):** workflow `Oq9mWUS1A7u14fz8` (`MIF · 11 · YouTube privado ES EN · Vox 13s v2`) ejecutado en vivo en `geekom-n8n`:
+  - Vídeo ID: `121uJJCJ-mw` · `status: processed` · `privacy: private` · `verified: true`
+  - Subtítulos: `es` → `serving`, `en` → `serving`
+  - Studio: `https://studio.youtube.com/video/121uJJCJ-mw/edit`
+  - Pendiente humano: añadir manualmente `MIF-3x-Vox-EN-13s.m4a` (`308 KB`, `13,000 s` en Filebrowser) en Studio → *Idiomas → Inglés → Audio*, revisar ambos idiomas y decidir si publicar.
+- Pendiente técnico: fusionar **PR #53** (ya marcada *ready*) y reconstruir AMF en GEEKOM para aplicar `duration: 13` + normalización RMS en producción.
