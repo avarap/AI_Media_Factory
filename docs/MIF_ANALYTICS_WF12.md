@@ -25,3 +25,8 @@ Automatizar en n8n la lectura diaria/manual del canal propio **sin modificar ví
    - `https://www.googleapis.com/auth/youtube.readonly`
    - `https://www.googleapis.com/auth/yt-analytics.readonly` (para la rama inferior)
 4. Ejecutar manualmente y comprobar salidas antes de plantear programación diaria o persistencia en PostgreSQL.
+
+## Validación real en GEEKOM (19/12/2026)
+- Importado inactivo en `geekom-n8n` (v2.49.9, ID `9kugOgm4aLcSkFqq`, `56 → 57` workflows).
+- **Data API v3 (`08:36:20Z`):** 27 ítems reales (26 públicos + 1 privado). Auditoría automática marcó `needs_review: true` únicamente en `L88fjJ-SXh0` (5 códigos de texto `DRAFT`) y dejó los otros 26 limpios.
+- **YouTube Analytics API v2 (`08:44:30Z`):** 27 filas (`2026-11-20`→`2026-12-16`). Suma consolidada 14–16/12: **251 vistas, 377 min (6,28 h), +11 subs netos, 7 likes, 17 shares** — coincide exactamente con el corte de Studio del 18/12.
