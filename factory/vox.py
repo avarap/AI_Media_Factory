@@ -52,7 +52,13 @@ def take(data):
     active = np.flatnonzero(np.abs(samples) > .005)
     if len(active) < 1200 or active[-1]-active[0] < 12000:
         raise ValueError("Missing or short speech")
-    return samples[max(0, active[0]-1920):active[-1]+3841]
+    clip = samples[max(0, active[0]-1920):active[-1]+3841]
+    speech = clip[np.abs(clip) > .005]
+    rms = float(np.sqrt(np.mean(speech * speech)))
+    if rms > 0:
+        gain = min(0.12 / rms, 0.95 / max(float(np.max(np.abs(clip))), 1e-6))
+        clip = clip * gain
+    return clip
 
 
 def synth(cfg):
