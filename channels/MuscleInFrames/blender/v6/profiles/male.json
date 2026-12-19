@@ -1,0 +1,99 @@
+{
+  "schema_version": "mif.v6.character.1",
+  "id": "male_v6",
+  "display_name": "MIF_Male_V6",
+  "sex": "male",
+  "license": "CC0",
+  "mpfb": {
+    "rig": "default",
+    "subdiv_levels": 2,
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.50,
+      "muscle": 0.87,
+      "weight": 0.47,
+      "proportions": 0.60,
+      "height": 0.68,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "race": {
+        "caucasian": 0.72,
+        "african": 0.16,
+        "asian": 0.12
+      }
+    },
+    "targets": [
+      {"target": "measure-shoulder-dist-incr", "value": 0.26},
+      {"target": "torso-muscle-dorsi-incr", "value": 0.50},
+      {"target": "torso-muscle-pectoral-incr", "value": 0.48},
+      {"target": "measure-waist-circ-decr", "value": 0.28},
+      {"target": "stomach-tone-incr", "value": 0.52},
+      {"target": "l-upperarm-shoulder-muscle-incr", "value": 0.50},
+      {"target": "r-upperarm-shoulder-muscle-incr", "value": 0.50},
+      {"target": "l-upperarm-muscle-incr", "value": 0.54},
+      {"target": "r-upperarm-muscle-incr", "value": 0.54},
+      {"target": "l-lowerarm-muscle-incr", "value": 0.34},
+      {"target": "r-lowerarm-muscle-incr", "value": 0.34},
+      {"target": "l-upperleg-muscle-incr", "value": 0.44},
+      {"target": "r-upperleg-muscle-incr", "value": 0.44},
+      {"target": "l-lowerleg-muscle-incr", "value": 0.34},
+      {"target": "r-lowerleg-muscle-incr", "value": 0.34},
+      {"target": "chin-bones-incr", "value": 0.36},
+      {"target": "chin-width-incr", "value": 0.22},
+      {"target": "l-cheek-bones-incr", "value": 0.26},
+      {"target": "r-cheek-bones-incr", "value": 0.26},
+      {"target": "mouth-angles-up", "value": 0.08},
+      {"target": "mouth-lowerlip-middle-up", "value": 0.48},
+      {"target": "mouth-upperlip-middle-down", "value": 0.36}
+    ],
+    "skin_mhmat": "toigo_light_skin_male_bronze/toigo_light_skin_male_bronze.mhmat",
+    "skin_material_type": "ENHANCED_SSS",
+    "eyes": "high-poly/high-poly.mhclo",
+    "eyes_material_type": "PROCEDURAL_EYES",
+    "eyes_material_settings": {
+      "IrisMajorColor": [0.060, 0.024, 0.008, 1.0],
+      "IrisMinorColor": [0.145, 0.068, 0.020, 1.0],
+      "IrisRingColor": [0.014, 0.005, 0.002, 1.0],
+      "ScleraColor": [0.88, 0.85, 0.82, 1.0]
+    },
+    "eyebrows": "mindfront_eyebrows_06/mindfront_eyebrows_06.mhclo",
+    "eyelashes": "eyelashes01/eyelashes01.mhclo",
+    "hair": "culturalibre_hair_05/culturalibre_hair_05.mhclo",
+    "shoes": "shoes05/shoes05.mhclo"
+  },
+  "styling": {
+    "skin_roughness": 0.44,
+    "hair_tint": [0.032, 0.014, 0.007],
+    "hair_roughness": 0.50,
+    "eyebrow_tint": [0.009, 0.004, 0.002],
+    "beard_stubble": {
+      "enabled": true,
+      "color": [0.008, 0.004, 0.002],
+      "strength": 0.90
+    },
+    "shoes_trim_sock_z": 0.112,
+    "shoes_color_key": "sneaker_ivory",
+    "shoes_sole_key": "sneaker_sole",
+    "tank_top": {
+      "style": "athletic_male",
+      "color_key": "petrol_teal",
+      "trim_color_key": "petrol_teal_trim",
+      "solidify_thickness": 0.0032,
+      "offset_normal": 0.0038,
+      "waist_drop_below_navel": 0.112,
+      "bust_smooth_strength": 0.55,
+      "roughness": 0.64
+    },
+    "bottoms": {
+      "style": "joggers",
+      "color_key": "charcoal_joggers",
+      "cuff_color_key": "charcoal_cuff",
+      "solidify_thickness": 0.0034,
+      "offset_normal": 0.0068,
+      "waist_above_hips": 0.090,
+      "ankle_cut_z": 0.128,
+      "cuff_height": 0.056,
+      "roughness": 0.78
+    }
+  }
+}

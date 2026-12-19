@@ -1,0 +1,94 @@
+{
+  "schema_version": "mif.v6.character.1",
+  "id": "female_v6",
+  "display_name": "MIF_Female_V6",
+  "sex": "female",
+  "license": "CC0",
+  "mpfb": {
+    "rig": "default",
+    "subdiv_levels": 2,
+    "phenotype": {
+      "gender": 0.0,
+      "age": 0.45,
+      "muscle": 0.75,
+      "weight": 0.43,
+      "proportions": 0.57,
+      "height": 0.56,
+      "cupsize": 0.48,
+      "firmness": 0.78,
+      "race": {
+        "caucasian": 0.72,
+        "african": 0.16,
+        "asian": 0.12
+      }
+    },
+    "targets": [
+      {"target": "l-upperarm-muscle-incr", "value": 0.42},
+      {"target": "r-upperarm-muscle-incr", "value": 0.42},
+      {"target": "l-upperarm-shoulder-muscle-incr", "value": 0.44},
+      {"target": "r-upperarm-shoulder-muscle-incr", "value": 0.44},
+      {"target": "l-lowerarm-muscle-incr", "value": 0.24},
+      {"target": "r-lowerarm-muscle-incr", "value": 0.24},
+      {"target": "measure-waist-circ-decr", "value": 0.28},
+      {"target": "torso-muscle-dorsi-incr", "value": 0.30},
+      {"target": "stomach-tone-incr", "value": 0.46},
+      {"target": "buttocks-volume-incr", "value": 0.32},
+      {"target": "l-upperleg-muscle-incr", "value": 0.44},
+      {"target": "r-upperleg-muscle-incr", "value": 0.44},
+      {"target": "l-lowerleg-muscle-incr", "value": 0.30},
+      {"target": "r-lowerleg-muscle-incr", "value": 0.30},
+      {"target": "head-oval", "value": 0.22},
+      {"target": "l-cheek-bones-incr", "value": 0.26},
+      {"target": "r-cheek-bones-incr", "value": 0.26},
+      {"target": "mouth-angles-up", "value": 0.10},
+      {"target": "mouth-lowerlip-volume-incr", "value": 0.12},
+      {"target": "mouth-lowerlip-middle-up", "value": 0.48},
+      {"target": "mouth-upperlip-middle-down", "value": 0.36}
+    ],
+    "skin_mhmat": "toigo_light_skin_female_bronze/toigo_light_skin_female_bronze.mhmat",
+    "skin_material_type": "ENHANCED_SSS",
+    "eyes": "high-poly/high-poly.mhclo",
+    "eyes_material_type": "PROCEDURAL_EYES",
+    "eyes_material_settings": {
+      "IrisMajorColor": [0.065, 0.026, 0.009, 1.0],
+      "IrisMinorColor": [0.155, 0.072, 0.022, 1.0],
+      "IrisRingColor": [0.016, 0.006, 0.002, 1.0],
+      "ScleraColor": [0.89, 0.86, 0.83, 1.0]
+    },
+    "eyebrows": "mindfront_eyebrows_10/mindfront_eyebrows_10.mhclo",
+    "eyelashes": "mindfront_eyelashes_02/mindfront_eyelashes_02.mhclo",
+    "hair": "elvs_reverse_french_braid_bun/elvs_reverse_french_braid_bun.mhclo",
+    "shoes": "shoes05/shoes05.mhclo"
+  },
+  "styling": {
+    "skin_roughness": 0.42,
+    "hair_tint": [0.036, 0.016, 0.008],
+    "hair_roughness": 0.50,
+    "eyebrow_tint": [0.009, 0.004, 0.002],
+    "beard_stubble": {
+      "enabled": false
+    },
+    "shoes_trim_sock_z": 0.102,
+    "shoes_color_key": "sneaker_ivory",
+    "shoes_sole_key": "sneaker_sole",
+    "tank_top": {
+      "style": "racerback",
+      "color_key": "petrol_teal",
+      "trim_color_key": "petrol_teal_trim",
+      "solidify_thickness": 0.0030,
+      "offset_normal": 0.0028,
+      "waist_drop_below_navel": 0.075,
+      "bust_smooth_strength": 1.0,
+      "roughness": 0.62
+    },
+    "bottoms": {
+      "style": "leggings",
+      "color_key": "charcoal_leggings",
+      "solidify_thickness": 0.0020,
+      "offset_normal": 0.0018,
+      "waist_above_hips": 0.135,
+      "ankle_cut_z": 0.140,
+      "roughness": 0.56
+    }
+  }
+}

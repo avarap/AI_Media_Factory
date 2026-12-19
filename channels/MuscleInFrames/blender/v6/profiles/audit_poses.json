@@ -1,0 +1,43 @@
+{
+  "schema_version": "mif.v6.audit_poses.1",
+  "samples": 32,
+  "resolution": [720, 1280],
+  "poses": [
+    {
+      "id": "press90",
+      "label": "Overhead Press 90 deg",
+      "camera_location": [0.22, -4.10, 1.12],
+      "camera_target": [0.0, 0.0, 1.05],
+      "lens": 64.0,
+      "dumbbells": ["R", "L"],
+      "glow": {"Delts_R": 0.95, "Delts_L": 0.95}
+    },
+    {
+      "id": "overhead180",
+      "label": "Overhead Reach 180 deg",
+      "camera_location": [0.18, -4.15, 1.18],
+      "camera_target": [0.0, 0.0, 1.12],
+      "lens": 64.0,
+      "dumbbells": [],
+      "glow": {}
+    },
+    {
+      "id": "deep_squat",
+      "label": "Deep Athletic Squat",
+      "camera_location": [2.45, -3.55, 0.85],
+      "camera_target": [0.0, -0.08, 0.72],
+      "lens": 56.0,
+      "dumbbells": [],
+      "glow": {"Quads_R": 0.95, "Quads_L": 0.95}
+    },
+    {
+      "id": "curl_grip_glow",
+      "label": "Bicep Curl with Circular Grip & Striated Glow",
+      "camera_location": [-1.15, -2.15, 1.24],
+      "camera_target": [-0.14, -0.06, 1.20],
+      "lens": 74.0,
+      "dumbbells": ["R"],
+      "glow": {"Biceps_R": 1.0}
+    }
+  ]
+}
