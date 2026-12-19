@@ -32,6 +32,10 @@ def coach_track(profile, rate):
         return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype("float32") / 32768
 
 
+def subtitle_file(cfg):
+    return "captions.en.srt" if cfg.get("lang") == "en" else "captions.es.srt"
+
+
 def voices(cfg, draft):
     if cfg["speech"]:
         import onnxruntime as ort
@@ -41,13 +45,17 @@ def voices(cfg, draft):
         session = ort.InferenceSession("/library/kokoro-v1.0.onnx", sess_options=options,
                                    providers=["CPUExecutionProvider"])
         engine = Kokoro.from_session(session, "/library/voices-v1.0.bin")
-    rate = 24000
+    rate = 48000 if cfg.get("vox") else 24000
     track = np.zeros(cfg["duration"] * rate, dtype="float32")
     captions = []
     srt = []
-    if cfg.get("coach"):
-        track = coach_track(cfg["coach"], rate)
-        captions = cfg["coach"]["captions"]
+    if cfg.get("coach") or cfg.get("vox"):
+        if cfg.get("vox"):
+            from factory.vox import synth
+            track, captions = synth(cfg)
+        else:
+            track = coach_track(cfg["coach"], rate)
+            captions = cfg["coach"]["captions"]
         for i, (a, b, line) in enumerate(captions, 1):
             srt.append(f"{i}\n{stamp(a)} --> {stamp(b)}\n{line}\n\n")
     for i, (start, line) in enumerate(cfg["speech"]):
@@ -72,7 +80,7 @@ def voices(cfg, draft):
         step = cfg.get("step_frames", 96)
         ends = range(step, cfg["reps"]*step+1, step)
         gain = .24 if captions else 1
-        if cfg.get("coach"):
+        if cfg.get("coach") or cfg.get("vox"):
             # Smooth transitions around the spoken lines, full beat between cues.
             t = np.arange(len(track)) / rate
             gain = np.ones_like(t)
@@ -86,7 +94,7 @@ def voices(cfg, draft):
     with wave.open("narration.wav", "wb") as w:
         w.setparams((1, 2, rate, 0, "NONE", ""))
         w.writeframes((np.clip(track, -1, 1) * 31500).astype("<i2").tobytes())
-    Path("captions.es.srt").write_text("".join(srt), encoding="utf8")
+    Path(subtitle_file(cfg)).write_text("".join(srt), encoding="utf8")
     return captions
 
 
@@ -224,17 +232,18 @@ def main():
     if cfg.get("hud") == "universal" or (cfg["source"] == "challenge-v3" and not cfg["voice"]):
         filters = ("volume=9,asoftclip=type=tanh,loudnorm=I=-16:TP=-4:LRA=7,"
                    "aresample=48000,alimiter=limit=0.56:level=0:latency=1,apad")
+    language = "eng" if cfg.get("lang") == "en" else "spa"
     for audio, output in outputs:
-        subs = (["-i", "captions.es.srt", "-map", "0:v", "-map", "1:a", "-map", "2:s",
-                 "-c:s", "mov_text", "-metadata:s:s:0", "language=spa", "-disposition:s:0", "default"]
-                if cfg.get("coach") and output == "short.mp4" else [])
+        subs = (["-i", subtitle_file(cfg), "-map", "0:v", "-map", "1:a", "-map", "2:s",
+                 "-c:s", "mov_text", "-metadata:s:s:0", f"language={language}", "-metadata:s:a:0", f"language={language}", "-disposition:s:0", "default"]
+                if (cfg.get("coach") or cfg.get("vox")) and output == "short.mp4" else [])
         sp.run(["ffmpeg","-v","error","-y","-i","picture.mp4","-i",audio,*subs,
                 "-af",filters,"-t",str(cfg["duration"]),
                 "-c:v","copy","-ar","48000","-c:a","aac","-b:a","160k","-movflags","+faststart",output],check=True)
         sp.run(["ffmpeg","-v","error","-xerror","-i",output,"-f","null","-"],check=True)
         info = json.loads(sp.check_output(["ffprobe","-v","error","-show_streams","-of","json",output]))
         if subs and [s["codec_name"] for s in info["streams"]] != ["h264", "aac", "mov_text"]:
-            raise ValueError("Missing Spanish captions")
+            raise ValueError("Missing captions")
         v,a = info["streams"][:2]
         if ((v["width"],v["height"],v["codec_name"],v["pix_fmt"],a["codec_name"]) !=
                 (1080,1920,"h264","yuv420p","aac") or int(v["nb_frames"]) != cfg["fps"]*cfg["duration"]
@@ -242,7 +251,7 @@ def main():
             raise ValueError("QA failed")
     report = dict(generated=int(time.time()*1000), source=draft["id"], status="DRAFT", frames=int(v["nb_frames"]),
                   duration=cfg["duration"], sha256=digest("short.mp4"),
-                  voice=cfg["voice"], captions=digest("captions.es.srt"), recipe=digest("recipe.json"))
+                  voice=cfg["voice"], captions=digest(subtitle_file(cfg)), recipe=digest("recipe.json"))
     Path("qa.tmp").write_text(json.dumps(report))
     Path("qa.tmp").replace("qa.json")
 

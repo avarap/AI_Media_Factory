@@ -20,12 +20,15 @@ class ShortSelection(BaseModel):
     exercise: Literal["wall", "squat"] = "wall"
     reps: int = Field(default=3, ge=2, le=4, strict=True)
     hud: Literal["checks", "counter"] = "checks"
+    vox: Literal["es", "en"] | None = None
     narration: bool = Field(default=True, strict=True)
 
     @model_validator(mode="after")
     def fixed_templates(self):
         if self.template_id != "challenge-v3" and self.model_fields_set != {"template_id"}:
             raise ValueError("Fixed template")
+        if self.vox and (self.exercise != "wall" or self.reps != 3 or not self.narration):
+            raise ValueError("Vox requires narrated 3 × wall")
         return self
 
 
@@ -57,12 +60,18 @@ def challenge(s):
                hud=s.hud, reps=s.reps, voice=data["voice"] if s.narration else None,
                lang="es", speed=1.03, beats={}, speech=speech if s.narration else [],
                cues=[data["cue"]], title=title)
-    if s.exercise == "wall" and s.reps == 3 and (not s.narration or coach_available()):
+    if s.vox:
+        profile = json.loads((ROOT / "config/shorts/wall-vox-v1.json").read_text())
+        title = profile[s.vox]["title"]
+        cfg.update(title=title, voice=profile["profile"], duration=profile["duration"],
+                   step_frames=profile["step_frames"], lang=s.vox, speech=[],
+                   vox=dict(starts=profile["starts"], lines=profile[s.vox]["lines"]))
+    elif s.exercise == "wall" and s.reps == 3 and (not s.narration or coach_available()):
         profile = coach_profile()
         cfg.update(duration=profile["duration"], step_frames=profile["step_frames"], speech=[])
         if s.narration:
             cfg.update(voice=profile["voice"], coach=profile)
-    return dict(template_id=s.template_id, selection=s.model_dump(), title=title,
+    return dict(template_id=s.template_id, selection=s.model_dump(exclude_none=True), title=title,
                 hud=s.hud, config=cfg, draft=dict(id=s.template_id, status="DRAFT", exercise=s.exercise))
 
 
@@ -108,9 +117,9 @@ def execute_short(job, output_root):
            if k not in ("DATABASE_URL", "AMF_API_TOKEN", "AMF_MIGRATION_URL", "WAIT_FOR_N8N")}
     env["PYTHONPATH"] = str(ROOT)
     subprocess.run([sys.executable, "-m", "factory.wall_short", "--final-only"],
-                   cwd=folder, env=env, timeout=600, check=True)
+                   cwd=folder, env=env, timeout=1050 if recipe["config"].get("vox") else 600, check=True)
     report = json.loads((folder / "qa.json").read_text())
-    video, captions = folder / "short.mp4", folder / "captions.es.srt"
+    video, captions = folder / "short.mp4", folder / ("captions.en.srt" if recipe["config"].get("lang") == "en" else "captions.es.srt")
     digest = sha(video)
     if (report.get("status") != "DRAFT" or report.get("source") != recipe["template_id"]
             or report.get("sha256") != digest

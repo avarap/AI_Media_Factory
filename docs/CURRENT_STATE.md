@@ -151,3 +151,6 @@ Local 85 Python correctas, 5 omitidas PostgreSQL, 21 Node. Instalador idempotent
 
 ## 19/12 · Producciones desde 8d4b729
 Historial unificado, paginación local, filtros y pistas externas. Sin DDL. Pruebas locales 86 Python correctas, 5 omitidas PostgreSQL, 21 Node. Chromium con 55 producciones simuladas y ancho de 375 px. Pendiente validar consulta real y despliegue GEEKOM. Convención de carpetas en MIF_AUTOMATED_PRODUCTION.md.
+
+## 19/12 · VoxCPM2 desde 47a705e
+GEEKOM confirmó versión 47a705e activa y Coach instalado. VoxCPM2 en entorno CPU independiente, muestra española 8,91 s en 45,9 s. Adaptador basado en código VoiceStudio v0.5.7. Ver MIF_AUTOMATED_PRODUCTION.md. Pruebas locales 90 Python correctas, 5 omitidas PostgreSQL, 22 Node y Chromium con API simulada. FFmpeg validado con vídeo universal y muestra real española dividida en cuatro, reutilizada para verificar el etiquetado EN. Pendiente instalar en GEEKOM, comprobar conectividad y perfil, sintetizar y escuchar ES/EN. Sin publicación.

@@ -299,18 +299,22 @@ $('shortGenerate').onclick=()=>authenticate(async()=>{
   form.innerHTML=`<div class="timing"><label>Ejercicio<select id="exercise"></select></label>
   <label>Repeticiones<select id="reps"><option>2</option><option selected>3</option><option>4</option></select></label></div>
   <div class="timing"><label>HUD<select id="shortHud"><option value="checks">Checks verdes</option><option value="counter">Contador</option></select></label>
-  <label>Audio<select id="voice"><option value="es">Dora · Español</option><option value="off">Solo ritmo</option></select></label></div>
+  <label>Audio<select id="voice"><option value="es">Dora · Español</option><option value="vox-es">VoxCPM2 · Español</option><option value="vox-en">VoxCPM2 · English</option><option value="off">Solo ritmo</option></select></label></div>
   <div class="challengeDemo"><img id="challengeImage" alt=""><b id="challengeCount"></b></div><p id="shortInfo" role="status"></p>`;
   c.append(form);
   for(const id of ['wall','squat'])if(Object.hasOwn(moves,id))$('exercise').add(new Option(moves[id][0],id));
-  const options=()=>({template_id:'challenge-v3',exercise:$('exercise').value,reps:Number($('reps').value),hud:$('shortHud').value,narration:$('voice').value==='es'});
+  const options=()=>({template_id:'challenge-v3',exercise:$('exercise').value,reps:Number($('reps').value),hud:$('shortHud').value,narration:$('voice').value!=='off',
+   ...($('voice').value.startsWith('vox-')?{vox:$('voice').value.slice(4)}:{})});
   const update=()=>{
+   const allowed=$('exercise').value==='wall'&&$('reps').value==='3';
+   for(const option of $('voice').options)if(option.value.startsWith('vox-'))option.disabled=!allowed;
+   if(!allowed&&$('voice').value.startsWith('vox-'))$('voice').value='es';
    const r=options();
    $('challengeImage').src='/gallery/'+r.exercise+'?animated=true';
    $('challengeCount').textContent=r.hud==='checks'?'✓ '+'○ '.repeat(r.reps-1):'1/'+r.reps;
    const coach=r.exercise==='wall'&&r.reps===3;
    $('voice').options[0].textContent=coach&&hasCoach?'Coach · Español':'Dora · Español';
-   $('shortInfo').textContent='Vista del HUD · '+(coach&&(hasCoach||!r.narration)?12:r.reps*4+2)+' s · Borrador'
+   $('shortInfo').textContent='Vista del HUD · '+(coach&&(hasCoach||!r.narration||r.vox)?12:r.reps*4+2)+' s · Borrador'
   };
   if($('exercise').options.length){
    form.onchange=update;update();

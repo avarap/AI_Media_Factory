@@ -1,0 +1,14 @@
+{
+  "profile": "MIF-Coach-ES-01",
+  "duration": 12,
+  "step_frames": 84,
+  "starts": [0.08, 3.38, 6.88, 10.27],
+  "es": {
+    "title": "3 × Flexiones de pared · Vox ES",
+    "lines": ["¡Sin excusas! Tres flexiones de pared.", "¡Una! Vamos, tú puedes.", "¡Dos! Una más, conmigo.", "¡Y tres! ¡Bien hecho!"]
+  },
+  "en": {
+    "title": "3 × Wall push-ups · Vox EN",
+    "lines": ["No excuses! Three wall push-ups.", "One! You've got this.", "Two! One more with me.", "Three! Well done!"]
+  }
+}

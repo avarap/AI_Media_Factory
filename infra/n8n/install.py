@@ -21,14 +21,15 @@ def run(*args):
     return subprocess.run(args, check=True, text=True, capture_output=True).stdout.strip()
 
 
-def batch(revision=None):
+def batch(revision=None, shorts_only=False):
     if revision is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}", revision):
         raise ValueError("Invalid revision (1–32 ASCII letters, digits, _ or -)")
     manifest = json.loads((ROOT / "manifest.json").read_text())
     if manifest["schema_version"] != 1:
         raise ValueError("Unsupported manifest")
     result = []
-    for filename in manifest["workflows"]:
+    filenames = ["10_dispatch_short.json"] if shorts_only else manifest["workflows"]
+    for filename in filenames:
         if not re.fullmatch(r"[a-zA-Z0-9_]+\.json", filename):
             raise ValueError("Invalid manifest filename")
         obj = json.loads((WF_ROOT / filename).read_text())
@@ -82,6 +83,7 @@ def verify(before, after, incoming):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shorts-only", action="store_true", help="Import only WF10, excluding the default batch")
     parser.add_argument("--container", default="geekom-n8n")
     parser.add_argument("--project-id", required=True)
     parser.add_argument("--revision", help="Create a separately named inactive batch; never overwrite existing workflows")
@@ -92,7 +94,7 @@ def main():
         if not re.fullmatch(r"[A-Za-z0-9_.-]+", s) or s.startswith("-"):
             parser.error("Invalid container or project ID")
     os.umask(0o077)
-    incoming = batch(args.revision)
+    incoming = batch(args.revision, args.shorts_only)
     docker = ("docker", "exec", "-u", "node", args.container)
     version = run(*docker, "n8n", "--version")
     help_text = run(*docker, "n8n", "import:workflow", "--help")

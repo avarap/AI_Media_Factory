@@ -35,3 +35,12 @@ En la instalación GEEKOM actual, con la cola vacía y sin lanzar nuevos trabajo
 Una carpeta por pieza y versión, por ejemplo Shorts/flexiones-pared-3/v1/. Usar reto.mp4, reto.es.srt, reto.en.srt y reto.en.m4a en la misma carpeta. El índice reconoce sufijos de idioma en SRT, VTT, M4A, WAV y MP3 por nombre. No inspecciona el idioma real ni pistas internas. No crea traducciones, carpetas ni copias. Mantener el WAV de instalación de Coach en la raíz hasta instalarlo.
 
 Producciones mezcla ambos orígenes por fecha y pagina los metadatos en el navegador (10, 25 o 50). El resumen autenticado incluye todos los trabajos, sin modificar el límite de /v1/jobs para n8n. La primera lectura de Filebrowser sigue recorriendo el directorio completo.
+
+### VoxCPM2 en GEEKOM, piloto de pared
+Con VoiceStudio 0.5.7 y VoxCPM2 instalado, guarda un único perfil de diseño MIF-Coach-ES-01. En la LAN privada, ambos servicios deben verse por geekom-services-shared. Solo el worker recibe la clave mediante un montaje de solo lectura. El transporte HTTP interno requiere una red de confianza.
+
+Con la cola vacía, ejecuta `bash infra/scripts/connect-vox.sh` como UID 1000. Introduce la clave API de VoiceStudio sin el prefijo Bearer en el prompt oculto local. Se guarda como voicestudio-client/token con permisos 0600 fuera de Git y Filebrowser. Usa --rotate para sustituirla. El script despliega y comprueba GET /profiles. Un error de perfil o de red tras la actualización no revierte la aplicación. La comprobación no sintetiza ni valida el timbre.
+
+Estudio → Generar un Short → Flexión de pared → 3 → VoxCPM2 Español o English. Cada idioma crea un borrador de 12 segundos. Se conservan las opciones anteriores. El worker llama cuatro veces a POST /generate con el perfil y motor explícitos. Un WAV incompleto, silencioso o demasiado largo detiene el trabajo. Comprueba pronunciación, palabras omitidas, coherencia entre tomas y técnica antes de aprobar. El perfil de diseño puede sonar distinto de la primera muestra.
+
+Para n8n usa `bash infra/n8n/install.sh --shorts-only --project-id PROYECTO --revision vox-v1 --apply`. Vincula la credencial Header Auth de AMF en Encolar DRAFT. En Parámetros indica confirm_enqueue=true, idempotency_key nueva por idioma, template_id=challenge-v3, exercise=wall, reps=3, narration=true, hud=checks y vox=es o en. El campo vox vacío conserva el funcionamiento anterior. El flujo manual devuelve el ID. Revisa el resultado en Producciones. No sube a YouTube.
