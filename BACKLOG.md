@@ -153,3 +153,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 
 - [ ] PR #44 · Probar wall-checks-v2 desde Estudio y WF10 en cola aislada con PostgreSQL, worker y placas originales. Revisar audio, técnica y derechos. Mantener publicación manual.
 - [ ] G03/#6: [HUD mínimo para Desde cero](docs/MIF_MINIMAL_HUD.md), prueba opt-in sobre placas existentes, sin textos de fase/cámara ni subtítulos incrustados; 4/4 tests y montaje de medios sintéticos. Pendiente render real, revisión de señales y legibilidad; conflictos de documentación reconciliados con #41/#43, 4/4 tests reejecutados. No sustituir originales ni fusionar sin validación real.
+
+- [ ] #45 · Validar WF11 privado en GEEKOM con OAuth y comprobar ES/EN en Studio. Ver docs/MIF_YOUTUBE_PRIVATE.md.
