@@ -118,3 +118,7 @@ Base e763af4e47138bb19271b7a88e320d82a251d720; rama chatgpt/mif-minimal-hud-2026
 
 ## 18/12 — reconciliación PR #42
 Main f032f50 incorpora #41 y #43; preservar ambos cambios y el registro DECISIONS.md. Se han reconciliado únicamente BACKLOG y CURRENT_STATE; compositor y tests originales sin cambios. Reejecutado `python -m unittest discover -s tests -p 'test_desde_cero*.py' -v` en scratch: 4/4, FFmpeg real sobre placas sintéticas simuladas. Pendiente prueba GEEKOM con placas reales y legibilidad; no sustituir maestros ni activar publicación. No confundir este HUD de largo con el nuevo HUD de microrretos, que sigue pendiente de implementación.
+
+## 19/12 — PR #45 · chatgpt/mif-private-youtube-pilot-20261219
+
+Plantilla WF11 bd932c1, empaquetador y pruebas para el piloto privado. JSON privado importado en n8n 2.49.9 local. Simulación, envío y recuperación de una pista probados contra HTTP local sin OAuth. Dos pruebas Node correctas. Sin subida real, despliegue ni publicación. Toni debe vincular OAuth del canal en GEEKOM y comprobar el vídeo privado y el audio EN en Studio. [Guía](MIF_YOUTUBE_PRIVATE.md).
