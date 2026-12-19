@@ -15,6 +15,7 @@ Fecha de revisión: 2026-12-18 (Europe/Madrid). Complementa BACKLOG.md (tareas) 
 | D07 | Incorporar una tirada de Shorts de microrretos y HUD moderno limpio. | Primer movimiento inmediato, una llamada a la acción, reutilizar animación propia. Duración 10–20 s y variantes Challenge/Timer/Follow Along son propuestas de piloto, no aprobación de publicación. |
 
 | D08 | Automatizar al máximo la producción desde Estudio con n8n y cola existentes; uno/dos orquestadores según convenga. | Tópicos y rutinas editables, duplicables y archivables, perfiles HUD seleccionables y preview; no Docker manual por pieza. Priorizar microrreto en español; sin auto-publicar. |
+| D09 | Toni confirma (19/12/2026) que dispone de permiso/licencia para usar los modelos base de Meshy (personaje V5 / Short curl). | Desbloquea la verificación comercial de Meshy para los assets V5; mantiene obligatoria la revisión técnica/editorial humana y la limpieza de la descripción pública del Short antes de nuevos lotes. |
 
 ## Pendientes de decisión o validación
 | ID | Pendiente | Recomendación / criterio de cierre | Responsable |
