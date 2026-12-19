@@ -20,6 +20,14 @@ class Filebrowser(unittest.TestCase):
         self.enterContext(patch.object(fb, "_cache", {}))
         self.enterContext(patch.object(fb, "_index", {}))
 
+    def test_companions(self):
+        for name in ("Flexión.es.srt", "Flexión.en.M4A", "Flexión.es.vtt", "Otro.fr.wav"):
+            (self.folder / name).write_bytes(b"test")
+        (self.folder / "Flexión.de.srt").symlink_to(self.clip)
+        (self.folder / "Flexión.fr.srt").touch()
+        item, = fb.scan()["items"]
+        self.assertEqual(item["tracks"], {"audio": ["EN"], "subs": ["ES"]})
+
     def test_inventory(self):
         for name in ("copy.mp4", ".hidden.mp4", "test.wav"):
             (self.root / name).write_bytes(b"clip" if name == "copy.mp4" else b"hidden")
@@ -61,6 +69,10 @@ class Filebrowser(unittest.TestCase):
         token = "x"*40
         headers = {"Authorization": "Bearer "+token}
         with patch.dict(os.environ, AMF_API_TOKEN=token):
+            history = "/v1/jobs/productions/list"
+            self.assertEqual(client.get(history).status_code, 401)
+            with patch("factory.api.db.productions", return_value=[{"title":"Short"}]*51):
+                self.assertEqual(len(client.get(history, headers=headers).json()), 51)
             item, = client.get(url, headers=headers).json()["items"]
             media = url + "/" + item["id"]
             self.assertEqual(client.get(media).status_code, 401)

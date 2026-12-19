@@ -148,3 +148,6 @@ Toni confirmó despliegue ea2cdea y primer borrador de tres flexiones desde Estu
 ## 19/12 · Coach ES desde 4d0701f
 Estudio y n8n usan wall-coach-es-v1 con WAV verificado. Perfil limitado a tres flexiones de pared. Sin WAV conserva Dora. Subir coach-wall-3-es.wav a la raíz MuscleInFrames de Filebrowser y, con cola vacía, ejecutar bash infra/scripts/install-coach.sh && bash infra/scripts/upgrade-workouts.sh. Esperar Coach · Español y 12 s. No publicar. Revisar derechos y técnica.
 Local 85 Python correctas, 5 omitidas PostgreSQL, 21 Node. Instalador idempotente. Mezcla y subtítulos probados con vídeo universal existente, 288 fotogramas, AAC y mov_text. Pendiente render desde placas y despliegue GEEKOM.
+
+## 19/12 · Producciones desde 8d4b729
+Historial unificado, paginación local, filtros y pistas externas. Sin DDL. Pruebas locales 86 Python correctas, 5 omitidas PostgreSQL, 21 Node. Chromium con 55 producciones simuladas y ancho de 375 px. Pendiente validar consulta real y despliegue GEEKOM. Convención de carpetas en MIF_AUTOMATED_PRODUCTION.md.
