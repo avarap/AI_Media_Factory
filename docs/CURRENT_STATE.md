@@ -137,3 +137,7 @@ Rutinas y temas locales, preview de secuencia autenticada, HUD de largos y reto 
   - Rama **Data API v3** (`08:36:20Z`): 27 ítems reales (26 públicos + 1 privado), canal `69` subs / `924` vistas; auditoría automática marcó **solo** `L88fjJ-SXh0` (`needs_review: true`, 5 alertas) y los otros 26 limpios.
   - Rama **YouTube Analytics API v2** (`08:44:30Z`): 27 días (`2026-11-20`→`2026-12-16`); `14/12`: 71 vistas / 129 min / +8 subs / 16 shares; `15/12`: 67 / 87 min / +1 sub; `16/12`: 113 / 161 min / +2 subs (total consolidado 14–16/12 = **251 vistas, 377 min [6,28 h], +11 subs, 17 shares**, coincide exactamente con Studio 18/12).
   - Próximo: limpiar descripción pública de `L88fjJ-SXh0` en Studio, ordenar playlist `21 días`, y decidir si añadir persistencia diaria de WF 12 a PostgreSQL (`video_metrics`).
+
+## 19/12 · fix/mif-workouts-context desde 491c290
+
+GEEKOM confirmó copia restaurada en amf_test y migraciones 004/005 en producción. La compilación falló antes de reiniciar. dd9657270f32 sigue como última versión activa conocida. No repetir DDL. Ajustado .dockerignore para incluir solo los archivos de ejecución necesarios. Prueba local con @balena/dockerignore sobre git ls-files y Dockerfile.workouts, 5 orígenes vacíos antes y 0 después. No hay Docker local. Siguiente paso: recompilar en GEEKOM, verificar imagen antes de cambiar servicios.
