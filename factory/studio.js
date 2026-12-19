@@ -113,7 +113,7 @@ async function api(path,body){
  if(!r.ok){if(r.status===401){disconnect()}throw Error(({401:'Sesión caducada. Vuelve a conectar.',422:'Comprueba el nombre y los tiempos.',409:'La clave corresponde a otra rutina.'})[r.status]||'No se pudo completar la petición ('+r.status+').')}
  return r
 }
-function disconnect(){connected=false;state();home();$('jobs').replaceChildren();references.clear();revItems=[];revCurrent=null;$('revList').replaceChildren();$('revVideo').removeAttribute('src');delete $('revVideo').dataset.clip;$('revVideo').load();$('revNote').value=''}
+function disconnect(){fileRequest++;$('files').replaceChildren();connected=false;state();home();$('jobs').replaceChildren();references.clear();revItems=[];revCurrent=null;$('revList').replaceChildren();$('revVideo').removeAttribute('src');delete $('revVideo').dataset.clip;$('revVideo').load();$('revNote').value=''}
 async function session(method,secret){
  const headers={'X-AMF-Studio':'1'};
  if(secret)headers.Authorization='Bearer '+secret;
@@ -335,20 +335,46 @@ $('shortGenerate').onclick=()=>authenticate(async()=>{
  }catch(err){toast(err.message)}
 });
 
+let fileRequest=0;
+async function showFiles(jobs){
+ const request=++fileRequest, list=$('files');
+ list.textContent='Buscando vídeos en Filebrowser…';
+ try{
+  const result=await (await api('/filebrowser/videos')).json();
+  if(request!==fileRequest||$('productions').hidden||!connected)return;
+  list.replaceChildren();
+  if(!result.available){list.textContent='Filebrowser no disponible.';return}
+  const known=new Set(jobs.filter(j=>j.state==='succeeded').map(j=>j.result?.sha256));
+  const items=result.items.filter(f=>!known.has(f.id));
+  if(items.length)$('noJobs')?.remove();
+  for(const f of items){
+   const el=document.createElement('article');el.className='job';
+   const info=document.createElement('div'),title=document.createElement('h3'),meta=document.createElement('p');
+   title.textContent=f.name;
+   meta.textContent=['Filebrowser',f.folder,(f.bytes/1048576).toFixed(1)+' MB',new Date(f.modified).toLocaleString('es-ES')].filter(Boolean).join(' · ');
+   const job={id:f.id,recipe:{title:f.name},external:true};
+   info.append(title,meta);
+   el.append(info,button('Ver',()=>preview(job,false),'line','play'),button('Descargar',()=>preview(job,true),'line','download'));
+   list.append(el)
+  }
+  if(result.skipped)list.append(document.createTextNode('Archivos o carpetas omitidos: '+result.skipped));
+ }catch(e){if(request===fileRequest)list.textContent='No se pudo leer Filebrowser. Pulsa Actualizar.'}
+}
+
 async function preview(job,download){
  try{
-  const blob=await (await api('/'+job.id+'/preview')).blob();
+  const blob=await (await api(job.external?'/filebrowser/videos/'+job.id:'/'+job.id+'/preview')).blob();
   const url=URL.createObjectURL(blob);
   if(download){const a=document.createElement('a');a.href=url;a.download=(job.recipe?.title||job.kind)+'.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return}
   blobUrl=url;const c=show(job.recipe?.title||'Vista previa',true);const v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=true;c.append(v)
  }catch(err){toast(err.message)}
 }
-async function refresh(){
+async function refresh(scanFiles=true){
  clearTimeout(timer);
  try{
   const jobs=await (await api('')).json();if($('productions').hidden)return;
   $('jobs').replaceChildren();
-  if(!jobs.length)$('jobs').textContent='Todavía no hay producciones.';
+  if(!jobs.length)$('jobs').innerHTML='<p id="noJobs">Todavía no hay trabajos de Estudio.</p>';
   for(const j of jobs){
    const el=document.createElement('article');el.className='job';el.innerHTML='<div><h3></h3><p></p></div>';
    el.querySelector('h3').textContent=j.recipe?.title||({workout_fullbody:'Full Body',workout_hombros:'Hombros',render_curl_demo:'Curl'})[j.kind]||j.kind;
@@ -357,7 +383,8 @@ async function refresh(){
    if(j.state==='succeeded')el.append(button('Ver',()=>preview(j,false),'line','play'),button('Descargar',()=>preview(j,true),'line','download'));
    $('jobs').append(el)
   }
-  if(jobs.some(j=>['queued','running'].includes(j.state)))timer=setTimeout(refresh,5000)
+  if(scanFiles)showFiles(jobs);
+  if(jobs.some(j=>['queued','running'].includes(j.state)))timer=setTimeout(()=>refresh(false),5000)
  }catch(err){toast(err.message)}
 }
 $('refresh').onclick=refresh;

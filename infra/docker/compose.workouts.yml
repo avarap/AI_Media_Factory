@@ -17,6 +17,12 @@ services:
     tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
     volumes:
       - "${AMF_ROOT}/production/exports:/app/out:ro"
+      - type: bind
+        source: "${AMF_ROOT}/filebrowser/MuscleInFrames"
+        target: /filebrowser-mif
+        read_only: true
+        bind:
+          create_host_path: false
       - "${AMF_ROOT}/library/releases/v3-7ede7e48/plates:/previews:ro"
       - "${AMF_ROOT}/motion/catalog/screening:/screening:ro"
       - "${AMF_ROOT}/motion/reviews:/reviews"
