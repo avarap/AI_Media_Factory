@@ -155,3 +155,5 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] G03/#6: [HUD mínimo para Desde cero](docs/MIF_MINIMAL_HUD.md), prueba opt-in sobre placas existentes, sin textos de fase/cámara ni subtítulos incrustados; 4/4 tests y montaje de medios sintéticos. Pendiente render real, revisión de señales y legibilidad; conflictos de documentación reconciliados con #41/#43, 4/4 tests reejecutados. No sustituir originales ni fusionar sin validación real.
 
 - [ ] #45 · Validar WF11 privado en GEEKOM con OAuth y comprobar ES/EN en Studio. Ver docs/MIF_YOUTUBE_PRIVATE.md.
+
+- [ ] Estudio y challenge-v3 implementados en rama. Validar en GEEKOM con PostgreSQL, Kokoro, placas reales de sentadilla y pared y los dos HUD. Sincronizar la biblioteca entre dispositivos si se requiere.

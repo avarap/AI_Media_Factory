@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from longform.audio import Kokoro, ort, stamp
+from longform.audio import stamp
 
 
 def read(name):
@@ -20,11 +20,14 @@ def digest(path):
 
 
 def voices(cfg, draft):
-    options = ort.SessionOptions()
-    options.intra_op_num_threads = 4
-    session = ort.InferenceSession("/library/kokoro-v1.0.onnx", sess_options=options,
+    if cfg["speech"]:
+        import onnxruntime as ort
+        from kokoro_onnx import Kokoro
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 4
+        session = ort.InferenceSession("/library/kokoro-v1.0.onnx", sess_options=options,
                                    providers=["CPUExecutionProvider"])
-    engine = Kokoro.from_session(session, "/library/voices-v1.0.bin")
+        engine = Kokoro.from_session(session, "/library/voices-v1.0.bin")
     rate = 24000
     track = np.zeros(cfg["duration"] * rate, dtype="float32")
     captions = []
@@ -46,6 +49,13 @@ def voices(cfg, draft):
         track[offset:offset+len(samples)] = samples
         captions.append((start, end, line))
         srt.append(f"{i+1}\n{stamp(start)} --> {stamp(end)}\n{line}\n\n")
+    if cfg["source"] == "challenge-v3":
+        from factory.challenge import beat
+        ends = range(96, cfg["reps"]*96+1, 96)
+        track += beat(rate, ends, cfg["duration"]) * (.24 if captions else 1)
+        track /= max(1.0, float(np.max(np.abs(track))))
+        if not captions:
+            srt.append(f"1\n{stamp(0)} --> {stamp(cfg['duration'])}\n{cfg['cues'][0]}\n")
     with wave.open("narration.wav", "wb") as w:
         w.setparams((1, 2, rate, 0, "NONE", ""))
         w.writeframes((np.clip(track, -1, 1) * 31500).astype("<i2").tobytes())
@@ -56,14 +66,21 @@ def voices(cfg, draft):
 def compose(cfg, draft, captions):
     fps = cfg["fps"]
     folder = Path("/library/plates") / cfg["exercise"] / "female"
-    plates = [Image.open(p).convert("RGBA").crop((120, 0, 700, 768)).resize((754, 998),
+    custom = cfg["source"] == "challenge-v3"
+    if custom:
+        plates = []
+        for k in range(37):
+            with Image.open(folder / f"{k:02}.png") as src:
+                plates.append(src.convert("RGBA").resize((998,998), Image.Resampling.LANCZOS))
+    else:
+        plates = [Image.open(p).convert("RGBA").crop((120, 0, 700, 768)).resize((754, 998),
               Image.Resampling.LANCZOS) for p in sorted(folder.glob("*.png"))]
     if len(plates) != 37:
         raise ValueError("Unexpected cycle")
     ink, ivory, mint, coral = "#112c35", "#f7f5eb", "#78ebc0", "#ffae85"
     fonts = {n: ImageFont.truetype("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf", n)
-             for n in (28, 32, 38, 42, 48, 54, 60, 74) if cfg.get("hud") != "universal"}
-    universal = cfg.get("hud") == "universal"
+             for n in (28, 32, 38, 42, 48, 54, 60, 74) if not custom and cfg.get("hud") != "universal"}
+    universal = custom or cfg.get("hud") == "universal"
     if universal:
         from factory.challenge import decorate, phase
         large = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 154)
@@ -87,6 +104,15 @@ def compose(cfg, draft, captions):
     with sp.Popen(args, stdin=sp.PIPE) as proc:
         for i in range(fps * cfg["duration"]):
             t = i / fps
+            if custom:
+                ends = range(96, cfg["reps"]*96+1, 96)
+                pos = min(i, ends[-1]) % 96 / 96
+                idx = round(18 * (1-math.cos(2*math.pi*pos)))
+                im = base.copy()
+                im.paste(plates[idx], (41,365), plates[idx])
+                decorate(im, i, large, ends, cfg["hud"] == "counter")
+                proc.stdin.write(im.tobytes())
+                continue
             if universal:
                 idx = round(18 * (1-math.cos(2*math.pi*phase(i))))
                 im = base.copy()
@@ -140,7 +166,7 @@ def main():
     args = parser.parse_args()
     cfg, draft = read("recipe.json"), read("draft.json")
     if (draft["id"] != cfg["source"] or draft["status"] != "DRAFT"
-            or cfg["exercise"] != draft["exercise"] or cfg["exercise"] != "wall"):
+            or cfg["exercise"] != draft["exercise"] or cfg["exercise"] not in (("wall","squat") if cfg["source"]=="challenge-v3" else ("wall",))):
         raise ValueError("Unreviewed source")
     import time
     import os
@@ -167,7 +193,7 @@ def main():
     if not args.final_only:
         outputs.insert(0, ("test.wav", "local-test.mp4"))
     filters = "loudnorm=I=-16:TP=-2:LRA=7,apad"
-    if cfg.get("hud") == "universal":
+    if cfg.get("hud") == "universal" or (cfg["source"] == "challenge-v3" and not cfg["voice"]):
         filters = ("volume=9,asoftclip=type=tanh,loudnorm=I=-16:TP=-4:LRA=7,"
                    "aresample=48000,alimiter=limit=0.56:level=0:latency=1,apad")
     for audio, output in outputs:

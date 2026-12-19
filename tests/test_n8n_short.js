@@ -16,3 +16,10 @@ test('manual draft only; same API contract as web',()=>{
  assert.throws(()=>run({...payload,confirm_enqueue:false}));
  assert.throws(()=>run({...payload,template_id:'../foo'}));
 });
+test('configurable challenge only accepts reviewed fields',()=>{
+ const f=new Function('$input',w.nodes.find(n=>n.name==='Validar encargo').parameters.jsCode);
+ const recipe={template_id:'challenge-v3',exercise:'squat',hud:'counter',reps:4,narration:false};
+ const run=patch=>f({first:()=>({json:{confirm_enqueue:true,idempotency_key:'short-022',...recipe,...patch}})});
+ assert.deepEqual(run({})[0].json.recipe,recipe);
+ for(const bad of [{exercise:'../'},{reps:5},{hud:'invalid'},{narration:'no'}])assert.throws(()=>run(bad));
+});

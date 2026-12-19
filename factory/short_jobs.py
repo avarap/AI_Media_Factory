@@ -7,7 +7,7 @@ import subprocess
 import sys
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from factory.qa import evaluate_ready_gate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,10 +16,39 @@ Template = Literal["wall-cta-v1", "wall-checks-v2"]
 
 class ShortSelection(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    template_id: Template
+    template_id: Template | Literal["challenge-v3"]
+    exercise: Literal["wall", "squat"] = "wall"
+    reps: int = Field(default=3, ge=2, le=4, strict=True)
+    hud: Literal["checks", "counter"] = "checks"
+    narration: bool = Field(default=True, strict=True)
+
+    @model_validator(mode="after")
+    def fixed_templates(self):
+        if self.template_id != "challenge-v3" and self.model_fields_set != {"template_id"}:
+            raise ValueError("Fixed template")
+        return self
+
+
+def challenge(s):
+    from factory.catalog import approved_moves
+    if s.exercise not in approved_moves():
+        raise ValueError("Exercise not approved")
+    data = json.loads((ROOT / "config/shorts/challenge-v3.json").read_text())
+    name = data["moves"][s.exercise]
+    title = f"{s.reps} × {name}"
+    hook = data["hook"].format(count=data["numbers"][s.reps-1].lower(), exercise=name.lower())
+    speech = [[0, hook]] + [[4*(i+1), "¡"+data["numbers"][i]+"!"] for i in range(s.reps)]
+    cfg = dict(source=s.template_id, exercise=s.exercise, fps=24, duration=s.reps*4+2,
+               hud=s.hud, reps=s.reps, voice=data["voice"] if s.narration else None,
+               lang="es", speed=1.03, beats={}, speech=speech if s.narration else [],
+               cues=[data["cue"]], title=title)
+    return dict(template_id=s.template_id, selection=s.model_dump(), title=title,
+                hud=s.hud, config=cfg, draft=dict(id=s.template_id, status="DRAFT", exercise=s.exercise))
 
 
 def snapshot(selection: ShortSelection) -> dict:
+    if selection.template_id == "challenge-v3":
+        return challenge(selection)
     filename = ROOT / "config" / "shorts" / (selection.template_id + ".json")
     recipe = json.loads(filename.read_text(encoding="utf-8"))
     cfg, draft = recipe["config"], recipe["draft"]
@@ -47,7 +76,7 @@ def sha(path):
 
 def execute_short(job, output_root):
     recipe = job["recipe"]
-    expected = snapshot(ShortSelection(template_id=recipe["template_id"]))
+    expected = snapshot(ShortSelection.model_validate(recipe.get("selection", {"template_id": recipe["template_id"]})))
     if recipe != expected:
         raise ValueError("Short snapshot no longer matches immutable template")
     folder = output_root / str(job["id"]) / str(job["lease_token"])

@@ -16,3 +16,11 @@ Decisión Toni 18/12: uno o dos orquestadores según convenga, nunca uno por ví
 
 ## Límites
 No garantía viral; comparar métricas orgánicas de piezas distintas cuando exista muestra suficiente. No segmentar por edad. Flujo de largos existente 06 y de Shorts 10 comparten API, cola y estado. Una sola actualización coordinada de API/worker tras pruebas; no pedir al operador comandos por cada vídeo.
+
+## Estudio · rutinas y retos configurables
+
+En Mi rutina, guardar conserva la selección en el almacenamiento local de ese navegador. Mis rutinas permite crear, abrir, duplicar o borrar y gestionar temas. Los cambios se guardan en la copia abierta al pulsar Guardar. Al borrar un tema se conservan las rutinas. No hay sincronización entre equipos ni aislamiento entre personas que compartan el navegador. Vista previa consulta POST /v1/jobs/custom/preview con sesión y devuelve el plan sin encolar. Muestra tiempos y miniaturas animadas. El vídeo final se revisa en Producciones.
+
+WF06 acepta la clave opcional hud (classic o minimal). Minimal reduce los rótulos, conserva temporizadores, subtítulos y créditos. La opción afecta a rutinas personalizadas. Los originales conservan su diseño.
+
+WF10 conserva las plantillas fijas. Para el reto editable seleccionar challenge-v3, exercise wall o squat, reps de 2 a 4, hud checks o counter, narration true para Kokoro ef_dora o false para ritmo solo. Un ciclo dura cuatro segundos y el cierre dos. Las señales se sincronizan al terminar cada repetición. El SRT se genera por separado. Cada combinación nueva requiere una clave de idempotencia nueva. Los dos workflows siguen inactivos y sin credenciales. Actualizar API y worker juntos antes de importar 06 y 10. Se usa la migración 005 existente. No hay subida ni publicación.

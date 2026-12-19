@@ -122,3 +122,7 @@ Main f032f50 incorpora #41 y #43; preservar ambos cambios y el registro DECISION
 ## 19/12 — PR #45 · chatgpt/mif-private-youtube-pilot-20261219
 
 Plantilla WF11 bd932c1, empaquetador y pruebas para el piloto privado. JSON privado importado en n8n 2.49.9 local. Simulación, envío y recuperación de una pista probados contra HTTP local sin OAuth. Dos pruebas Node correctas. Sin subida real, despliegue ni publicación. Toni debe vincular OAuth del canal en GEEKOM y comprobar el vídeo privado y el audio EN en Studio. [Guía](MIF_YOUTUBE_PRIVATE.md).
+
+## 19/12 · Estudio y retos · chatgpt/mif-studio-challenges desde 503ad75
+
+Rutinas y temas locales, preview de secuencia autenticada, HUD de largos y reto configurable en API, render y WF06/10. Ver MIF_AUTOMATED_PRODUCTION.md. Pruebas locales con AMF_TEST_SERVICE=1 (81 correctas, 5 omitidas por PostgreSQL), Node (18), Chromium con API local y envío interceptado, FFmpeg real sin voz con placas de pared reconstruidas (240 y 432 fotogramas). Corregido test antiguo de compilación que desempaquetaba un diccionario como tupla. Pendiente validación integral con activos originales, voz y cola real del GEEKOM. Sin despliegue.
