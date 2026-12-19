@@ -1,0 +1,7 @@
+{
+  "moves": {"wall":"Flexiones de pared", "squat":"Sentadillas"},
+  "numbers":["Una","Dos","Tres","Cuatro"],
+  "hook":"Sin excusas. {count} {exercise}.",
+  "cue":"[Ritmo y señales de repetición]",
+  "voice":"ef_dora"
+}

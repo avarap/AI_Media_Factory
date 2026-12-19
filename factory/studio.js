@@ -27,7 +27,7 @@ const optional=id=>optionalMoves.has(id);
 const initial={title:'Full Body',moves:['squat','row','wall','press','bridge'],work:40,rest:20,music:true};
 let draft=structuredClone(initial),filter='Todos',connected=false,timer,toastTimer,dragIndex,blobUrl,requestKey,submitting=false;
 try{const d=JSON.parse(localStorage.getItem('mif-studio-1'));if(d&&Array.isArray(d.moves)&&d.moves.every(id=>Object.hasOwn(moves,id)))draft=d}catch{}
-function save(){try{localStorage.setItem('mif-studio-1',JSON.stringify(draft))}catch{}requestKey=null}
+function save(){try{localStorage.setItem("mif-open",current);localStorage.setItem("mif-topic",$("topic").value);localStorage.setItem('mif-studio-1',JSON.stringify(draft))}catch{}requestKey=null}
 function toast(text){clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=text;toastTimer=setTimeout(()=>$('toast').hidden=true,3600)}
 function button(text,action,cls='',glyph=''){
  const b=document.createElement('button');b.className=cls;b.textContent=text;b.onclick=action;
@@ -93,7 +93,7 @@ function render(){
  $('generate').disabled=!n||submitting;
 }
 function fill(){
- $('title').value=draft.title;$('music').checked=draft.music;$('work').value=draft.work;$('rest').value=draft.rest;render()
+ $('hud').value=draft.hud||'classic';$('title').value=draft.title;$('music').checked=draft.music;$('work').value=draft.work;$('rest').value=draft.rest;render()
 }
 for(const id of ['work','rest']){
  for(const t of id==='work'?[20,30,40,50,60]:[10,20,30,40])$(id).add(new Option(t+' s',t));
@@ -105,7 +105,7 @@ $('clear').onclick=()=>{const c=show('¿Vaciar la rutina?');c.append(button('Qui
 $('presets').onclick=()=>{
  const c=show('Plantillas');c.innerHTML='<p class="help">Carga una secuencia editable o genera uno de los vídeos originales de 15 minutos.</p>';
  for(const [slug,name,items] of [['fullbody','Full Body',['squat','row','wall','press','squat','row','wall','bridge']],['hombros','Hombros',['press','lateral','press','lateral','press','lateral','press','lateral']]]){
-  const p=document.createElement('p');p.className='help';p.textContent=name;c.append(p,button('Cargar rutina',()=>{draft={...initial,title:name,moves:items};save();fill();closeModal()},'line'),button('Generar original',()=>confirmJob(slug,name),'text','play'))
+  const p=document.createElement('p');p.className='help';p.textContent=name;c.append(p,button('Cargar rutina',()=>{loadRoutine({id:'',topic:'',recipe:{...initial,title:name,moves:items}})},'line'),button('Generar original',()=>confirmJob(slug,name),'text','play'))
  }
 };
 async function api(path,body){
@@ -293,6 +293,33 @@ $('shortGenerate').onclick=()=>authenticate(async()=>{
  try{
   const profiles=await (await api('/short-templates')).json();
   const c=show('Generar Short');
+  const form=document.createElement('section');
+  form.innerHTML=`<div class="timing"><label>Ejercicio<select id="exercise"></select></label>
+  <label>Repeticiones<select id="reps"><option>2</option><option selected>3</option><option>4</option></select></label></div>
+  <div class="timing"><label>HUD<select id="shortHud"><option value="checks">Checks verdes</option><option value="counter">Contador</option></select></label>
+  <label>Audio<select id="voice"><option value="es">Dora · Español</option><option value="off">Solo ritmo</option></select></label></div>
+  <div class="challengeDemo"><img id="challengeImage" alt=""><b id="challengeCount"></b></div><p id="shortInfo" role="status"></p>`;
+  c.append(form);
+  for(const id of ['wall','squat'])if(Object.hasOwn(moves,id))$('exercise').add(new Option(moves[id][0],id));
+  const options=()=>({template_id:'challenge-v3',exercise:$('exercise').value,reps:Number($('reps').value),hud:$('shortHud').value,narration:$('voice').value==='es'});
+  const update=()=>{
+   const r=options();
+   $('challengeImage').src='/gallery/'+r.exercise+'?animated=true';
+   $('challengeCount').textContent=r.hud==='checks'?'✓ '+'○ '.repeat(r.reps-1):'1/'+r.reps;
+   $('shortInfo').textContent='Vista del HUD · '+(r.reps*4+2)+' s · Borrador'
+  };
+  if($('exercise').options.length){
+   form.onchange=update;update();
+   const launch=button('Generar reto',async()=>{
+    if(submitting)return;
+    const recipe=options(),route=JSON.stringify(recipe),info=$('shortInfo');
+    if(requestKey?.route!==route)requestKey={route,key:newKey()};
+    submitting=true;launch.disabled=true;
+    try{await api('/short',{idempotency_key:requestKey.key,recipe});requestKey=null;closeModal();historyPage()}
+    catch(e){info.textContent=e.message}
+    finally{submitting=false;launch.disabled=false}
+   },'primary','play');form.append(launch)
+  }else form.remove();
   for(const profile of profiles){
    const info=document.createElement('p');info.textContent=profile.title+' · '+profile.duration+' s · HUD '+profile.hud+' · DRAFT';
    const launch=button('Enviar a producción',async()=>{
@@ -353,6 +380,93 @@ async function loadCatalog(){
   }
  }catch{}
 }
+const shelfKey='mif-routines-v1';
+function shelf(){
+ const data=JSON.parse(localStorage.getItem(shelfKey)||'{"items":[],"topics":[]}');
+ return data
+}
+function persist(data){
+ try{localStorage.setItem(shelfKey,JSON.stringify(data));return true}
+ catch{alert('No se pudo guardar en este navegador.');return false}
+}
+function selectTopics(value=''){
+ const el=$('topic');el.replaceChildren(new Option('Sin tema',''));
+ for(const topic of shelf().topics)el.add(new Option(topic,topic));
+ el.value=value; if(el.selectedIndex<0)el.value=''
+}
+function loadRoutine(item){
+ draft=structuredClone(item.recipe);current=item.id;selectTopics(item.topic);save();fill();closeModal()
+}
+let current='';
+try{current=localStorage.getItem('mif-open')||''}catch{}
+try{selectTopics(localStorage.getItem('mif-topic')||'')}catch{toast('Almacenamiento local no disponible.')}
+$('topic').onchange=save;
+$('hud').onchange=()=>{draft.hud=$('hud').value;save()};
+$('saveRoutine').onclick=()=>{
+ if(!draft.title.trim()||!draft.moves.length)return toast('Añade un nombre y al menos un ejercicio.');
+ const data=shelf(), item=data.items.find(x=>x.id===current)||{id:newKey()};
+ if(!current||item.id!==current)data.items.push(item);
+ item.recipe=structuredClone(draft);item.topic=$('topic').value;
+ if(persist(data)){current=item.id;save();toast('Rutina guardada en este navegador.')}
+};
+function manage(){
+ const c=show('Mis rutinas'),data=shelf();
+ c.innerHTML='<p class="help">Guardadas en este navegador. Guarda los cambios antes de abrir otra rutina.</p>';
+ c.append(button('Nueva rutina',()=>loadRoutine({id:'',topic:'',recipe:{...initial,title:'',moves:[]}}),'primary'),
+ button('Gestionar temas',topics,'line'));
+ for(const item of data.items){
+  const row=document.createElement('section'),title=document.createElement('h3');
+  title.textContent=[item.recipe.title,item.topic].filter(Boolean).join(' · ');
+  row.append(title,button('Editar',()=>{
+   if(item.recipe.moves.some(m=>!Object.hasOwn(moves,m)))return alert('Hay ejercicios fuera del catálogo aprobado.');
+   loadRoutine(item)
+  },'line'),button('Duplicar',()=>{
+   const copy=structuredClone(item);copy.id=newKey();copy.recipe.title=copy.recipe.title.slice(0,26)+' copia';
+   data.items.push(copy);if(persist(data))manage()
+  },'text'),button('Borrar',()=>{
+   if(!confirm('¿Borrar '+item.recipe.title+'?'))return;
+   data.items=data.items.filter(x=>x.id!==item.id);
+   if(persist(data)){if(current===item.id){current='';save()}manage()}
+  },'text'));c.append(row)
+ }
+}
+function topics(){
+ const c=show('Temas'),data=shelf();
+ function change(old,next){
+  if(next===null)return;
+  next=next.trim();
+  if(next===old)return;
+  if(!next&&!old)return;
+  if(next.length>40||data.topics.some(x=>clean(x)===clean(next)))return alert('Elige un tema único de hasta 40 caracteres.');
+  if(old&&!next&&!confirm('¿Quitar este tema de todas las rutinas?'))return;
+  data.topics=data.topics.filter(x=>x!==old);if(next)data.topics.push(next);
+  if(old)for(const item of data.items)if(item.topic===old)item.topic=next;
+  if(persist(data)){selectTopics($('topic').value===old?next:$('topic').value);save();topics()}
+ }
+ c.append(button('Añadir tema',()=>change('',prompt('Nombre del tema')),'primary'),button('Volver',manage,'text'));
+ for(const t of data.topics){
+  const row=document.createElement('p');row.textContent=t;
+  row.append(button('Editar',()=>change(t,prompt('Nombre del tema',t)),'text'),button('Borrar',()=>change(t,''),'text'));c.append(row)
+ }
+}
+$('routines').onclick=manage;
+$('plan').onclick=()=>authenticate(async()=>{
+ try{
+  const plan=await (await api('/custom/preview',draft)).json();
+  const c=show('Vista previa · '+plan.title);
+  let t=0;
+  for(const block of plan.blocks){
+   const row=document.createElement('div');row.className='planRow';
+   if(Object.hasOwn(moves,block.scene)){
+    const img=new Image();img.src='/gallery/'+block.scene+'?animated=true';img.alt=moves[block.scene][0];row.append(img)
+   }
+   const time=new Date(t*1000).toISOString().slice(14,19);
+   row.append(document.createTextNode(time+' · '+block.title+' · '+block.seconds+' s'));c.append(row);
+   t+=block.seconds
+  }
+ }catch(e){toast(e.message)}
+});
+
 cards();fill();loadCatalog();
 
 for(const id of ['access','history','reviewTab','generate'])$(id).disabled=true;

@@ -51,6 +51,7 @@ class CatalogAndAutoPromoteTests(unittest.TestCase):
             ):
                 screening.save_review("19-curl", "approved", "ok")
                 r = routines.Routine(title="Brazos", moves=["curl", "squat"])
-                blocks, speech = routines.compile_routine(r)
+                plan = routines.compile_routine(r)
+                blocks, speech = plan["blocks"], plan["speech"]
                 self.assertTrue(any(b["scene"] == "curl" for b in blocks))
                 self.assertTrue(any("Curl de bíceps" in s["text"] for s in speech))

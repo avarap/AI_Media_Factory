@@ -46,7 +46,7 @@ def main():
     print("Animation")
     visual.render(plan, root, recipe["title"], recipe)
     print("Master")
-    assembly.assemble(plan, captions)
+    assembly.assemble(plan, captions, hud=recipe.get("hud", "classic"))
     print("Mix")
     assembly.mix(root, duration, music)
     Path("credits.txt").write_text(

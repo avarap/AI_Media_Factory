@@ -18,6 +18,7 @@ class Routine(BaseModel):
     moves: list[str] = Field(min_length=1, max_length=12)
     work: Literal[20, 30, 40, 50, 60] = 40
     rest: Literal[10, 20, 30, 40] = 20
+    hud: Literal["classic", "minimal"] = "classic"
     music: bool = Field(default=True, strict=True)
 
     @field_validator("moves")
@@ -108,5 +109,6 @@ def compile_routine(r):
         "duration": t,
         "music": r.music,
         "custom": True,
+        "hud": r.hud,
     }
 

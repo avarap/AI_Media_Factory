@@ -104,6 +104,8 @@ def draw(mode, k, library, title, recipe):
                 im.alpha_composite(
                     plate_img, (x - plate_img.width // 2, 8 if m == "bridge" else 92)
                 )
+            if recipe.get("hud") == "minimal":
+                continue
             box(x - 159, 569, 318, 38, teal)
             text(x, 588, label, 19, "white", "mm")
     else:
