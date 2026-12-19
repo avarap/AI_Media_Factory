@@ -1,0 +1,319 @@
+{
+  "name": "MIF · Analítica y auditoría YouTube · OAuth · Solo lectura",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "12000000-0000-4000-8000-000000000001",
+      "name": "Ejecutar manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://youtube.googleapis.com/youtube/v3/channels",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet,contentDetails,statistics"
+            },
+            {
+              "name": "mine",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "12000000-0000-4000-8000-000000000002",
+      "name": "Consultar canal propio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.first()?.json?.items;\nif (!Array.isArray(items) || !items.length) {\n  throw new Error('No se encontró el canal propio en YouTube Data API.');\n}\nconst ch = items[0];\nconst uploads = ch.contentDetails?.relatedPlaylists?.uploads;\nif (!uploads) {\n  throw new Error('Falta relatedPlaylists.uploads en la respuesta del canal.');\n}\nconst end = new Date(Date.now() - 2 * 86400000);\nconst start = new Date(end.getTime() - 27 * 86400000);\nconst fmt = d => d.toISOString().slice(0, 10);\nreturn [{json: {\n  channel_id: ch.id,\n  channel_title: ch.snippet?.title ?? null,\n  uploads_playlist_id: uploads,\n  subscriber_count: ch.statistics?.subscriberCount ?? null,\n  view_count_total: ch.statistics?.viewCount ?? null,\n  video_count_total: ch.statistics?.videoCount ?? null,\n  analytics_start_date: fmt(start),\n  analytics_end_date: fmt(end)\n}}];\n"
+      },
+      "id": "12000000-0000-4000-8000-000000000003",
+      "name": "Extraer playlist uploads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://youtube.googleapis.com/youtube/v3/playlistItems",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "contentDetails"
+            },
+            {
+              "name": "playlistId",
+              "value": "={{ $json.uploads_playlist_id }}"
+            },
+            {
+              "name": "maxResults",
+              "value": "50"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "12000000-0000-4000-8000-000000000004",
+      "name": "Listar vídeos del canal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const found = new Map();\nfor (const item of $input.all()) {\n  if (!Array.isArray(item.json.items)) {\n    throw new Error('Respuesta inesperada de playlistItems.');\n  }\n  for (const row of item.json.items) {\n    const id = row.contentDetails?.videoId;\n    if (typeof id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(id)) found.set(id, true);\n  }\n}\nconst ids = [...found.keys()].slice(0, 50);\nif (!ids.length) return [];\nreturn [{json: {ids: ids.join(',')}}];\n"
+      },
+      "id": "12000000-0000-4000-8000-000000000005",
+      "name": "Unificar IDs del canal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://youtube.googleapis.com/youtube/v3/videos",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet,contentDetails,statistics,status"
+            },
+            {
+              "name": "id",
+              "value": "={{ $json.ids }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "12000000-0000-4000-8000-000000000006",
+      "name": "Consultar detalle vídeos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const draftPatterns = [\n  { code: 'DRAFT_STATUS', re: /\\*{0,2}estado\\s*:?\\*{0,2}\\s*draft/i },\n  { code: 'DO_NOT_PUBLISH_NOTE', re: /no\\s+publicar\\s+sin\\s+aprobaci[oó]n/i },\n  { code: 'SUGGESTED_DESCRIPTION_HEADER', re: /##\\s*descripci[oó]n\\s+sugerida/i },\n  { code: 'LICENSE_PENDING_NOTE', re: /verificaci[oó]n\\s+de\\s+licencia\\s+meshy/i },\n  { code: 'MARKDOWN_HEADING', re: /^\\s*#{1,3}\\s+\\S+/m }\n];\nconst fetchedAt = new Date().toISOString();\nconst output = [];\nfor (const item of $input.all()) {\n  if (!Array.isArray(item.json.items)) {\n    throw new Error('Respuesta inesperada de videos.');\n  }\n  for (const v of item.json.items) {\n    const s = v.snippet ?? {};\n    const st = v.statistics ?? {};\n    const status = v.status ?? {};\n    const desc = typeof s.description === 'string' ? s.description : '';\n    const privacy = status.privacyStatus ?? null;\n    const flags = privacy === 'public'\n      ? draftPatterns.filter(p => p.re.test(desc)).map(p => p.code)\n      : [];\n    output.push({json: {\n      video_id: v.id ?? null,\n      title: s.title ?? null,\n      published_at: s.publishedAt ?? null,\n      privacy_status: privacy,\n      duration_iso8601: v.contentDetails?.duration ?? null,\n      views: st.viewCount !== undefined ? Number(st.viewCount) : null,\n      likes: st.likeCount !== undefined ? Number(st.likeCount) : null,\n      comments: st.commentCount !== undefined ? Number(st.commentCount) : null,\n      description_alerts: flags,\n      needs_review: flags.length > 0,\n      fetched_at: fetchedAt\n    }});\n  }\n}\nreturn output;\n"
+      },
+      "id": "12000000-0000-4000-8000-000000000007",
+      "name": "Auditar y estructurar snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://youtubeanalytics.googleapis.com/v2/reports",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ids",
+              "value": "channel==MINE"
+            },
+            {
+              "name": "startDate",
+              "value": "={{ $json.analytics_start_date }}"
+            },
+            {
+              "name": "endDate",
+              "value": "={{ $json.analytics_end_date }}"
+            },
+            {
+              "name": "metrics",
+              "value": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,subscribersLost,likes,shares"
+            },
+            {
+              "name": "dimensions",
+              "value": "day"
+            },
+            {
+              "name": "sort",
+              "value": "day"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "12000000-0000-4000-8000-000000000008",
+      "name": "YouTube Analytics 28d",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const resp = $input.first()?.json ?? {};\nif (!Array.isArray(resp.columnHeaders) || !Array.isArray(resp.rows)) {\n  throw new Error('Respuesta inesperada de YouTube Analytics API.');\n}\nconst cols = resp.columnHeaders.map(h => h.name);\nconst fetchedAt = new Date().toISOString();\nreturn resp.rows.map(row => {\n  const obj = { fetched_at: fetchedAt };\n  for (let i = 0; i < cols.length; i++) obj[cols[i]] = row[i] ?? null;\n  return { json: obj };\n});\n"
+      },
+      "id": "12000000-0000-4000-8000-000000000009",
+      "name": "Normalizar Analytics 28d",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## MIF · Analítica y auditoría YouTube (solo lectura)\n1. Importar inactivo y seleccionar la credencial local **YouTube OAuth2** en los 4 nodos HTTP (sin guardar tokens en Git).\n2. Para la rama inferior (`YouTube Analytics 28d`) el OAuth debe incluir el scope `https://www.googleapis.com/auth/yt-analytics.readonly`.\n3. La rama superior lista los últimos 50 vídeos del canal y marca `needs_review: true` si un vídeo **público** contiene texto `DRAFT`, `## Descripción sugerida` o notas internas.\n4. **Límites oficiales:** no devuelve coste de Promociones, impresiones/CTR en tiempo real (requiere Reporting API bulk) ni contadores exactos de elegibilidad YPP.\nSolo lectura; no publica ni modifica vídeos.",
+        "height": 260,
+        "width": 780
+      },
+      "id": "12000000-0000-4000-8000-000000000010",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ]
+    }
+  ],
+  "connections": {
+    "Ejecutar manualmente": {
+      "main": [
+        [
+          {
+            "node": "Consultar canal propio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar canal propio": {
+      "main": [
+        [
+          {
+            "node": "Extraer playlist uploads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer playlist uploads": {
+      "main": [
+        [
+          {
+            "node": "Listar vídeos del canal",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "YouTube Analytics 28d",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Listar vídeos del canal": {
+      "main": [
+        [
+          {
+            "node": "Unificar IDs del canal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unificar IDs del canal": {
+      "main": [
+        [
+          {
+            "node": "Consultar detalle vídeos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar detalle vídeos": {
+      "main": [
+        [
+          {
+            "node": "Auditar y estructurar snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube Analytics 28d": {
+      "main": [
+        [
+          {
+            "node": "Normalizar Analytics 28d",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

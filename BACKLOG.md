@@ -157,3 +157,9 @@ Decisión inicial de render con Python/Pillow/FFmpeg CPU y RTX opcional. El comp
 - [ ] #45 · Validar WF11 privado en GEEKOM con OAuth y comprobar ES/EN en Studio. Ver docs/MIF_YOUTUBE_PRIVATE.md.
 
 - [ ] Estudio y challenge-v3 implementados en rama. Validar en GEEKOM con PostgreSQL, Kokoro, placas reales de sentadilla y pared y los dos HUD. Sincronizar la biblioteca entre dispositivos si se requiere.
+
+## 19/12 — auditoría Studio y servidores
+- [x] G08: snapshot sanitizado [2026-12-19T0922+0100.json](channels/MuscleInFrames/analytics/2026-12-19T0922+0100.json) (sin gasto de campaña) y comprobación en vivo de GEEKOM, HP y Atlantis.
+- [ ] P0 G07: limpiar descripción pública del Short `¿Haces bien el curl de bíceps?` (459 vistas; texto `DRAFT` y aviso Meshy visibles) y confirmar licencia comercial Meshy.
+- [ ] P1 G01/G08: añadir Días 4–7 a la playlist `21 días para empezar en casa | Semana 1`, decidir visibilidad pública y revisar retención/fuentes del Short curl (459 vistas) y del largo promocionado (461 vistas, 3 vistas sucesivas).
+- [ ] P1 G08/V03: evaluar automatización de métricas con YouTube Data API v3 + YouTube Analytics API v2 (OAuth de solo lectura) separando campaña pagada y YPP manuales.

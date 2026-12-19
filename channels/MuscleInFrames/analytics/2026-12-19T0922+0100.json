@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "channel": "muscle-in-frames",
+  "observed_at": "2026-12-19T09:22:00+01:00",
+  "source": "User-provided Studio screenshots 09:21–09:22; manual transcription; no API",
+  "historical_period": {
+    "start": "2026-11-20",
+    "end": "2026-12-17",
+    "views": 587,
+    "views_longs": 377,
+    "views_shorts": 210,
+    "watch_hours_total": 13.3,
+    "watch_hours_ypp_valid": null,
+    "net_subscribers": 33,
+    "net_subscribers_by_format": {
+      "longs": 9,
+      "shorts": 0
+    },
+    "monthly_audience": 258,
+    "new_viewers_by_format": {
+      "longs": 101,
+      "shorts": 21
+    },
+    "regular_viewers_by_format": {
+      "longs": 0,
+      "shorts": 0
+    },
+    "channel_traffic_pct": {
+      "youtube_advertising": 45.1,
+      "suggested": 21.0,
+      "search": 13.8,
+      "browse_features": 5.8,
+      "other": 14.3
+    },
+    "audience_pct": {
+      "new": 99.2,
+      "occasional": 0.8,
+      "regular": 0.0
+    },
+    "watch_time_device_pct": {
+      "mobile": 55.7,
+      "tv": 39.2,
+      "computer": 4.2,
+      "tablet": 0.4
+    },
+    "tv_co_viewing_rate": 1.23,
+    "watch_time_subscriber_pct": {
+      "subscribed": 4.4,
+      "not_subscribed": 95.6
+    },
+    "captions_pct": {
+      "none": 86.0,
+      "spanish": 14.0
+    },
+    "top_regions_pct": {
+      "ES": 48.0,
+      "MX": 8.5
+    },
+    "demographics_note": "Early small sample biased by active promotion; not used to restrict target age.",
+    "gender_pct": {
+      "female": 56.8,
+      "male": 43.2,
+      "user_specified": 0.0
+    },
+    "age_pct": {
+      "65_plus": 100.0
+    }
+  },
+  "realtime": {
+    "views_48h": 1010,
+    "subscribers_total": 69,
+    "top_videos_48h": [
+      {
+        "title": "¿Haces bien el curl de bíceps? El error de la bajada",
+        "views": 466,
+        "format": "short"
+      },
+      {
+        "title": "Full Body de pie en casa | 15 min desde cero",
+        "views": 426,
+        "format": "long",
+        "promoted": true
+      },
+      {
+        "title": "Abdomen y coordinación de pie | 15 min para principiantes - Día 6",
+        "views": 24,
+        "format": "long"
+      }
+    ]
+  },
+  "recent_long": {
+    "title": "Espalda y hombros en casa | 15 min para principiantes - Día 5",
+    "age": "21h17m",
+    "views": 5,
+    "ctr_pct": 0.0,
+    "average_view_duration": "0:49"
+  },
+  "promoted_long_detail": {
+    "title": "Full Body de pie en casa | 15 min desde cero, sin saltos ni esterilla",
+    "published_at": "2026-12-16T12:17:00+01:00",
+    "views": 461,
+    "views_reach_tab": 462,
+    "views_48h": 426,
+    "watch_hours_total": 14.2,
+    "subscribers_gained": 2,
+    "impressions": 1000,
+    "impressions_funnel": 966,
+    "ctr_pct": 2.7,
+    "ctr_funnel_pct": 2.9,
+    "engaged_views_from_impressions": 28,
+    "average_view_duration": "2:38",
+    "average_percentage_viewed": 17,
+    "retention_key_moments": {
+      "average_view_duration": "2:29",
+      "average_percentage_viewed": 16,
+      "still_watching_at_0_30_pct": 43.3
+    },
+    "likes": 3,
+    "shares": 4,
+    "comments": 0,
+    "unique_viewers": 125,
+    "traffic_pct": {
+      "youtube_advertising": 88.1,
+      "suggested": 7.6,
+      "channel_pages": 2.2,
+      "browse_features": 1.5,
+      "other": 0.7
+    },
+    "device_watch_time_pct": {
+      "mobile": 86.6,
+      "tv": 12.2,
+      "tablet": 0.8,
+      "computer": 0.3
+    },
+    "captions_pct": {
+      "none": 83.3,
+      "spanish": 16.7
+    },
+    "regions_pct": {
+      "ES": 74.5
+    }
+  },
+  "catalog": {
+    "longs": {
+      "public": 9,
+      "private": 0
+    },
+    "shorts": {
+      "public": 17,
+      "private": 1,
+      "total": 18
+    },
+    "playlists": {
+      "public": 2,
+      "private": 1
+    }
+  },
+  "promotions": {
+    "status": "active",
+    "objective": "audience_growth",
+    "start_date": "2026-12-16",
+    "promoted_title": "Full Body de pie en casa",
+    "spend_redacted": true,
+    "impressions": 5543,
+    "views": 252,
+    "subscribers": 62,
+    "subsequent_views": 3,
+    "organic_views": null,
+    "organic_subscribers": null
+  },
+  "ypp_display": {
+    "current_valid_watch_hours": null,
+    "current_valid_shorts_views": null,
+    "current_eligible_subscribers": null
+  },
+  "alerts": [
+    "Public Short '¿Haces bien el curl de bíceps? El error de la bajada' (459 views in list) displays raw draft Markdown text in its public description including Meshy license warning.",
+    "Playlist '21 días para empezar en casa | Semana 1' remains Private with 3 videos while Days 4–7 are already Public.",
+    "Four long videos published on Dec 18; Days 4 and 7 show 0 views so far."
+  ],
+  "limitations": [
+    "Historical panels end on Dec 17; realtime and promotion windows differ; do not subtract or sum across panels.",
+    "Campaign financial spend is omitted from versioned JSON per privacy policy.",
+    "Promoted views, hours and subscribers do not count toward YPP eligibility.",
+    "No direct DB write performed; no screenshots, usernames or credentials included."
+  ]
+}
