@@ -1,0 +1,16 @@
+{
+  "voice": "coach-wall-3-es",
+  "sha256": "0cd868654da20795a7b1bd9c89ab1408362352c13cd76e73d53fd4e12649045e",
+  "duration": 12,
+  "step_frames": 84,
+  "captions": [
+    [0.18,1.33,"¡Sin excusas!"],
+    [1.38,2.95,"Tres flexiones de pared."],
+    [3.45,4.23,"¡Una!"],
+    [4.48,6.02,"¡Vamos, tú puedes!"],
+    [6.9,7.64,"¡Dos!"],
+    [8,9.65,"Una más, conmigo."],
+    [10.24,11.09,"¡Y tres!"],
+    [11.1,11.99,"¡Bien hecho!"]
+  ]
+}

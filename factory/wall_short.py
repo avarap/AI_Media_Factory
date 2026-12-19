@@ -19,6 +19,19 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+CLIPS = Path(__file__).resolve().parents[1] / "channels/MuscleInFrames/brand/audio_clips"
+
+
+def coach_track(profile, rate):
+    path = CLIPS / "coach-wall-3-es.wav"
+    if path.is_symlink() or not path.is_file() or digest(path) != profile["sha256"]:
+        raise ValueError("Install verified coach-wall-3-es.wav in brand/audio_clips")
+    with wave.open(str(path), "rb") as w:
+        if w.getparams()[:4] != (1, 2, rate, rate * profile["duration"]):
+            raise ValueError("Invalid coach recording")
+        return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype("float32") / 32768
+
+
 def voices(cfg, draft):
     if cfg["speech"]:
         import onnxruntime as ort
@@ -32,6 +45,11 @@ def voices(cfg, draft):
     track = np.zeros(cfg["duration"] * rate, dtype="float32")
     captions = []
     srt = []
+    if cfg.get("coach"):
+        track = coach_track(cfg["coach"], rate)
+        captions = cfg["coach"]["captions"]
+        for i, (a, b, line) in enumerate(captions, 1):
+            srt.append(f"{i}\n{stamp(a)} --> {stamp(b)}\n{line}\n\n")
     for i, (start, line) in enumerate(cfg["speech"]):
         if line == "$hook":
             line = draft["hook"]
@@ -51,8 +69,17 @@ def voices(cfg, draft):
         srt.append(f"{i+1}\n{stamp(start)} --> {stamp(end)}\n{line}\n\n")
     if cfg["source"] == "challenge-v3":
         from factory.challenge import beat
-        ends = range(96, cfg["reps"]*96+1, 96)
-        track += beat(rate, ends, cfg["duration"]) * (.24 if captions else 1)
+        step = cfg.get("step_frames", 96)
+        ends = range(step, cfg["reps"]*step+1, step)
+        gain = .24 if captions else 1
+        if cfg.get("coach"):
+            # Smooth transitions around the spoken lines, full beat between cues.
+            t = np.arange(len(track)) / rate
+            gain = np.ones_like(t)
+            for a, b, _ in captions:
+                distance = np.maximum(a-t, t-b)
+                gain = np.minimum(gain, .58 + .42*np.clip(distance/.12, 0, 1))
+        track += beat(rate, ends, cfg["duration"]) * gain
         track /= max(1.0, float(np.max(np.abs(track))))
         if not captions:
             srt.append(f"1\n{stamp(0)} --> {stamp(cfg['duration'])}\n{cfg['cues'][0]}\n")
@@ -105,11 +132,12 @@ def compose(cfg, draft, captions):
         for i in range(fps * cfg["duration"]):
             t = i / fps
             if custom:
-                ends = range(96, cfg["reps"]*96+1, 96)
-                pos = min(i, ends[-1]) % 96 / 96
+                step = cfg.get("step_frames", 96)
+                ends = range(step, cfg["reps"]*step+1, step)
+                pos = min(i, ends[-1]) % step / step
                 idx = round(18 * (1-math.cos(2*math.pi*pos)))
                 im = base.copy()
-                im.paste(plates[idx], (41,365), plates[idx])
+                im.paste(plates[idx], (0 if cfg.get("step_frames") else 41,365), plates[idx])
                 decorate(im, i, large, ends, cfg["hud"] == "counter")
                 proc.stdin.write(im.tobytes())
                 continue
@@ -197,12 +225,17 @@ def main():
         filters = ("volume=9,asoftclip=type=tanh,loudnorm=I=-16:TP=-4:LRA=7,"
                    "aresample=48000,alimiter=limit=0.56:level=0:latency=1,apad")
     for audio, output in outputs:
-        sp.run(["ffmpeg","-v","error","-y","-i","picture.mp4","-i",audio,
+        subs = (["-i", "captions.es.srt", "-map", "0:v", "-map", "1:a", "-map", "2:s",
+                 "-c:s", "mov_text", "-metadata:s:s:0", "language=spa", "-disposition:s:0", "default"]
+                if cfg.get("coach") and output == "short.mp4" else [])
+        sp.run(["ffmpeg","-v","error","-y","-i","picture.mp4","-i",audio,*subs,
                 "-af",filters,"-t",str(cfg["duration"]),
                 "-c:v","copy","-ar","48000","-c:a","aac","-b:a","160k","-movflags","+faststart",output],check=True)
         sp.run(["ffmpeg","-v","error","-xerror","-i",output,"-f","null","-"],check=True)
         info = json.loads(sp.check_output(["ffprobe","-v","error","-show_streams","-of","json",output]))
-        v,a = info["streams"]
+        if subs and [s["codec_name"] for s in info["streams"]] != ["h264", "aac", "mov_text"]:
+            raise ValueError("Missing Spanish captions")
+        v,a = info["streams"][:2]
         if ((v["width"],v["height"],v["codec_name"],v["pix_fmt"],a["codec_name"]) !=
                 (1080,1920,"h264","yuv420p","aac") or int(v["nb_frames"]) != cfg["fps"]*cfg["duration"]
                 or any(abs(float(s["duration"])-cfg["duration"]) > .05 for s in (v,a))):

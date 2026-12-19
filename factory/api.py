@@ -168,7 +168,9 @@ class ShortRequest(DemoRequest):
 
 
 @app.get("/v1/jobs/short-templates", dependencies=[Depends(authorize)])
-def short_templates():
+def short_templates(response: Response):
+    from factory.short_jobs import coach_available
+    response.headers["X-AMF-Coach"] = "1" if coach_available() else "0"
     return templates()
 
 

@@ -144,3 +144,7 @@ GEEKOM confirmó copia restaurada en amf_test y migraciones 004/005 en producci�
 
 ## 19/12 · feat/mif-filebrowser desde ea2cdea
 Toni confirmó despliegue ea2cdea y primer borrador de tres flexiones desde Estudio. Nuevo índice de Filebrowser sin DDL. Pruebas locales 84 Python, cinco omitidas de base de datos, 21 Node. Chromium con API local, MP4 real y trabajos simulados. Verificada descarga, detección de copias y actualización. Script de actualización probado con Docker y curl simulados, incluida recuperación. Pendiente desplegar y verificar lectura real del montaje en GEEKOM. Ver MIF_AUTOMATED_PRODUCTION.md.
+
+## 19/12 · Coach ES desde 4d0701f
+Estudio y n8n usan wall-coach-es-v1 con WAV verificado. Perfil limitado a tres flexiones de pared. Sin WAV conserva Dora. Subir coach-wall-3-es.wav a la raíz MuscleInFrames de Filebrowser y, con cola vacía, ejecutar bash infra/scripts/install-coach.sh && bash infra/scripts/upgrade-workouts.sh. Esperar Coach · Español y 12 s. No publicar. Revisar derechos y técnica.
+Local 85 Python correctas, 5 omitidas PostgreSQL, 21 Node. Instalador idempotente. Mezcla y subtítulos probados con vídeo universal existente, 288 fotogramas, AAC y mov_text. Pendiente render desde placas y despliegue GEEKOM.

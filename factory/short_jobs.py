@@ -29,6 +29,21 @@ class ShortSelection(BaseModel):
         return self
 
 
+CLIP = ROOT / "channels/MuscleInFrames/brand/audio_clips/coach-wall-3-es.wav"
+
+
+def coach_profile():
+    return json.loads((ROOT / "config/shorts/wall-coach-es-v1.json").read_text())
+
+
+def coach_available():
+    try:
+        return (not CLIP.is_symlink() and CLIP.is_file() and CLIP.stat().st_size == 576078
+                and sha(CLIP) == coach_profile()["sha256"])
+    except OSError:
+        return False
+
+
 def challenge(s):
     from factory.catalog import approved_moves
     if s.exercise not in approved_moves():
@@ -42,6 +57,11 @@ def challenge(s):
                hud=s.hud, reps=s.reps, voice=data["voice"] if s.narration else None,
                lang="es", speed=1.03, beats={}, speech=speech if s.narration else [],
                cues=[data["cue"]], title=title)
+    if s.exercise == "wall" and s.reps == 3 and (not s.narration or coach_available()):
+        profile = coach_profile()
+        cfg.update(duration=profile["duration"], step_frames=profile["step_frames"], speech=[])
+        if s.narration:
+            cfg.update(voice=profile["voice"], coach=profile)
     return dict(template_id=s.template_id, selection=s.model_dump(), title=title,
                 hud=s.hud, config=cfg, draft=dict(id=s.template_id, status="DRAFT", exercise=s.exercise))
 
